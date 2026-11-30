@@ -1,0 +1,188 @@
+{
+  "agent": {
+    "default_view": "runtime",
+    "delta": {
+      "path": "references/agent-delta.json",
+      "sha256": "571b3625111958026b22ace1aa07e7fa794412645518a601457de9d85a2d76c2"
+    },
+    "skill": {
+      "path": "SKILL.md",
+      "sha256": "b6db32690fa82c700ea440a2cf7568d9322c518c3b51ca079a58e33b0bfde3fa"
+    },
+    "views": {
+      "developer": {
+        "includes_runtime": true,
+        "mode": "developer",
+        "skill": "SKILL.md"
+      },
+      "runtime": {
+        "mode": "runtime",
+        "skill": "SKILL.md"
+      }
+    }
+  },
+  "artifact": {
+    "bytes": 115315,
+    "format": "core-wasm",
+    "path": "artifact.wasm",
+    "sha256": "6082e9be76cef36aaf0f6d2e0b5a1cf578eae2fce50a84a46c57c123c2288c24"
+  },
+  "bindings": {
+    "rust_component": {
+      "artifact_sha256": "6082e9be76cef36aaf0f6d2e0b5a1cf578eae2fce50a84a46c57c123c2288c24",
+      "cargo_toml": {
+        "path": "bindings/rust-component/Cargo.toml",
+        "sha256": "2969e06522e3e6f834d8eec6b27aa3ea9a8d0d4465d316e4b012df78d9c9d430"
+      },
+      "component_sha256": "34e83778b103e91003c9f061ff99693383ba21f4fad12ef30b4677099e388a55",
+      "crate": "wasmc-crypto-component",
+      "functions": 37,
+      "path": "bindings/rust-component",
+      "runtime": "wasmtime-component",
+      "schema": "wasmc.lib-rust-component-sdk/v0",
+      "source": {
+        "path": "bindings/rust-component/src/lib.rs",
+        "sha256": "d761a019d0a994be13021aaa80584097eea2e49ad205d7a5f992b7b874f57a5e"
+      },
+      "wit_sha256": "81c0f50f59234ac3ddb27c2aee9eaaba314850f32a86a7d47acf5225f3bf1dad",
+      "world": "crypto"
+    },
+    "rust_core": {
+      "artifact_sha256": "6082e9be76cef36aaf0f6d2e0b5a1cf578eae2fce50a84a46c57c123c2288c24",
+      "cargo_toml": {
+        "path": "bindings/rust-core/Cargo.toml",
+        "sha256": "6ae24ebc583d865d0882ccdb631f0c90734e3b6923916bc4a9788d06ccb56e70"
+      },
+      "crate": "wasmc-crypto-core",
+      "functions": 37,
+      "import_module": "wasmc:lib/wasmc-crypto@0.0.2",
+      "path": "bindings/rust-core",
+      "schema": "wasmc.lib-rust-canonical-core-sdk/v1",
+      "source": {
+        "path": "bindings/rust-core/src/lib.rs",
+        "sha256": "2df6069116b42f087053f72b1fcfbdcca7460ea869a21aa625487e5fec562ba6"
+      },
+      "wit_sha256": "81c0f50f59234ac3ddb27c2aee9eaaba314850f32a86a7d47acf5225f3bf1dad"
+    }
+  },
+  "build": {
+    "inputs": [
+      {
+        "kind": "cargo-lock",
+        "path": "crates/wasmc-crypto/Cargo.lock",
+        "sha256": "f8edad1e0751e29d7d83c8e29d6aa79ebdc875f550a0c386710b8f7690d347e8"
+      }
+    ],
+    "language": "rust",
+    "locked": true,
+    "offline": true,
+    "profile": "release",
+    "target": "wasm32-unknown-unknown",
+    "toolchain": {
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "cargo_version_verbose_sha256": "7325fa79f79f89eaceae5ee57920caf61b813ade023b1e50457ee0902b2d7222",
+      "encoded_rustflags": "-Cstrip=symbols",
+      "host": "aarch64-apple-darwin",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "rustc_version_verbose_sha256": "c8884d5d5936b36facd062e0e669e6fefe9944611dfafa0f2b1ee56d96157cbe",
+      "schema": "wasmc.rust-toolchain-fingerprint/v2",
+      "sha256": "2c183caac36979b889b8ba6296d5d800eb9c6c4089931fda1572af85061a246c",
+      "source_path_remapping": {
+        "mappings_in_order": [
+          {
+            "from": "selected-rustc-sysroot",
+            "to": "/wasmc/rust"
+          },
+          {
+            "from": "selected-cargo-home",
+            "to": "/wasmc/cargo"
+          },
+          {
+            "from": "workspace-root",
+            "to": "/wasmc/workspace"
+          },
+          {
+            "from": "relative-src",
+            "to": "/wasmc/source/src"
+          }
+        ],
+        "resolution": "canonical-workspace-shared-flags",
+        "schema": "wasmc.rust-source-path-remapping/v2",
+        "scope": "rustc-all-default"
+      },
+      "target": "wasm32-unknown-unknown"
+    }
+  },
+  "closure": {
+    "build_dependencies": "linked-into-artifact",
+    "public_exports": "root-wit-only",
+    "public_lib_dependencies": [],
+    "schema": "wasmc.lib-closure/v0"
+  },
+  "compatibility": {
+    "abi_epoch": 1,
+    "wasmc_min": "0.0.1"
+  },
+  "component": {
+    "bytes": 129045,
+    "format": "component-wasm",
+    "path": "component.wasm",
+    "sha256": "34e83778b103e91003c9f061ff99693383ba21f4fad12ef30b4677099e388a55"
+  },
+  "core_abi": {
+    "bytes": 17145,
+    "path": "core-abi.json",
+    "schema": "wasmc.lib-core-abi/v0",
+    "sha256": "62ab1659949b27e31b4d7c4af30e1af15939b7b0cff55934a886052a692d9aac"
+  },
+  "id": "wasmc-crypto",
+  "schema": "wasmc.lib/v2",
+  "version": "0.0.2",
+  "wit": {
+    "package": "wasmc:crypto@0.0.2",
+    "path": "lib.wit",
+    "sha256": "81c0f50f59234ac3ddb27c2aee9eaaba314850f32a86a7d47acf5225f3bf1dad",
+    "world": "crypto"
+  },
+  "license": {
+    "schema": "wasmc.lib-license/v1",
+    "identifier": "WAsmC Research-Only Non-Commercial License 1.0",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 3823,
+        "sha256": "7bca2d5818178e0bc14546700d39bf113d15139b1c3b6d1e62f621d4a276d6e3"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-001.txt",
+        "bytes": 245760,
+        "sha256": "5a24fb20459bf1b3fb3d779ffa270a1e672037702ce21e4b95de24fe8b7b8add"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-002.txt",
+        "bytes": 245760,
+        "sha256": "c8d90f76538406ad5e825cd70139621d235b6580cb77fb4ccbb4ebc69865e77c"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-003.txt",
+        "bytes": 245760,
+        "sha256": "5516dad29ab2d0d49dff662b6ca14b6d2b67279ae8f53c56bd0e5ac4a8a261a7"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-004.txt",
+        "bytes": 245760,
+        "sha256": "3fa31b977e69c7648e375485970eff070f8431ae418e797f4a3a21b21720f2d7"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-005.txt",
+        "bytes": 245760,
+        "sha256": "52a94681a238d279674c0f2f8be5281d5fcce86ab0de383bcb28535adf8c0bf6"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-006.txt",
+        "bytes": 196869,
+        "sha256": "d36b53f0c37231636695efec12dab9f73b95fd0120a61c861e9c8feb3ca72da9"
+      }
+    ]
+  }
+}

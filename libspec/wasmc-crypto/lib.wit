@@ -1,0 +1,75 @@
+package wasmc:crypto@0.0.2;
+
+// Import-free byte-oriented cryptographic primitives. Every key, nonce,
+// salt and random value is supplied explicitly by the caller; this Lib has no
+// entropy, clock, file, network or key-storage authority.
+interface primitives {
+  enum crypto-error {
+    input-too-large,
+    invalid-length,
+    invalid-key,
+    invalid-nonce,
+    invalid-private-key,
+    invalid-public-key,
+    invalid-signature,
+    authentication-failed,
+  }
+
+  sha256: func(data: list<u8>) -> result<list<u8>, crypto-error>;
+  sha384: func(data: list<u8>) -> result<list<u8>, crypto-error>;
+  sha512: func(data: list<u8>) -> result<list<u8>, crypto-error>;
+
+  hmac-sha256: func(key: list<u8>, data: list<u8>) -> result<list<u8>, crypto-error>;
+  hmac-sha256-verify: func(key: list<u8>, data: list<u8>, tag: list<u8>) -> result<bool, crypto-error>;
+
+  hkdf-sha256: func(salt: list<u8>, ikm: list<u8>, info: list<u8>, length: u32) -> result<list<u8>, crypto-error>;
+  hkdf-sha256-extract: func(salt: list<u8>, ikm: list<u8>) -> result<list<u8>, crypto-error>;
+  hkdf-sha256-expand: func(prk: list<u8>, info: list<u8>, length: u32) -> result<list<u8>, crypto-error>;
+
+  aes-gcm-encrypt: func(key: list<u8>, nonce: list<u8>, aad: list<u8>, plaintext: list<u8>) -> result<list<u8>, crypto-error>;
+  aes-gcm-decrypt: func(key: list<u8>, nonce: list<u8>, aad: list<u8>, sealed: list<u8>) -> result<list<u8>, crypto-error>;
+
+  p256-public-key: func(private-key: list<u8>) -> result<list<u8>, crypto-error>;
+  p256-ecdh: func(private-key: list<u8>, peer-public-key: list<u8>) -> result<list<u8>, crypto-error>;
+  p256-ecdsa-sign: func(private-key: list<u8>, message: list<u8>) -> result<list<u8>, crypto-error>;
+  p256-ecdsa-verify: func(public-key: list<u8>, message: list<u8>, signature: list<u8>) -> result<bool, crypto-error>;
+  p256-signature-to-der: func(signature: list<u8>) -> result<list<u8>, crypto-error>;
+  p256-signature-from-der: func(der: list<u8>) -> result<list<u8>, crypto-error>;
+
+  // Ordinary WAsmC source forms. Current ordinary source can bind scalar
+  // result payloads but not owned list payloads, so each list-returning
+  // function has one -or form returning exactly the caller fallback on any
+  // error. The result forms above stay the complete-error API.
+  sha256-or: func(data: list<u8>, fallback: list<u8>) -> list<u8>;
+  sha384-or: func(data: list<u8>, fallback: list<u8>) -> list<u8>;
+  sha512-or: func(data: list<u8>, fallback: list<u8>) -> list<u8>;
+  hmac-sha256-or: func(key: list<u8>, data: list<u8>, fallback: list<u8>) -> list<u8>;
+  hkdf-sha256-or: func(salt: list<u8>, ikm: list<u8>, info: list<u8>, length: u32, fallback: list<u8>) -> list<u8>;
+  hkdf-sha256-extract-or: func(salt: list<u8>, ikm: list<u8>, fallback: list<u8>) -> list<u8>;
+  hkdf-sha256-expand-or: func(prk: list<u8>, info: list<u8>, length: u32, fallback: list<u8>) -> list<u8>;
+  aes-gcm-encrypt-or: func(key: list<u8>, nonce: list<u8>, aad: list<u8>, plaintext: list<u8>, fallback: list<u8>) -> list<u8>;
+  aes-gcm-decrypt-or: func(key: list<u8>, nonce: list<u8>, aad: list<u8>, sealed: list<u8>, fallback: list<u8>) -> list<u8>;
+  p256-public-key-or: func(private-key: list<u8>, fallback: list<u8>) -> list<u8>;
+  p256-ecdh-or: func(private-key: list<u8>, peer-public-key: list<u8>, fallback: list<u8>) -> list<u8>;
+  p256-ecdsa-sign-or: func(private-key: list<u8>, message: list<u8>, fallback: list<u8>) -> list<u8>;
+  p256-signature-to-der-or: func(signature: list<u8>, fallback: list<u8>) -> list<u8>;
+  p256-signature-from-der-or: func(der: list<u8>, fallback: list<u8>) -> list<u8>;
+
+  // Ok(false) means a well-formed key, nonce and tag that do not authenticate.
+  aes-gcm-authenticate: func(key: list<u8>, nonce: list<u8>, aad: list<u8>, sealed: list<u8>) -> result<bool, crypto-error>;
+
+  // Byte helpers for ordinary source, which has no slicing or concatenation.
+  bytes-concat: func(first: list<u8>, second: list<u8>) -> list<u8>;
+  bytes-slice-or: func(data: list<u8>, start: u32, end: u32, fallback: list<u8>) -> list<u8>;
+  bytes-equal: func(first: list<u8>, second: list<u8>) -> bool;
+
+  // Length-prefixed frames carry several byte inputs or outputs in one list:
+  // each field is a 4-byte big-endian length followed by that many bytes.
+  frame-field-or: func(frame: list<u8>, index: u32, fallback: list<u8>) -> list<u8>;
+  frame-u32-or: func(frame: list<u8>, index: u32, fallback: u32) -> u32;
+  frame-append: func(frame: list<u8>, field: list<u8>) -> list<u8>;
+}
+
+world crypto {
+  export primitives;
+}
