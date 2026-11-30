@@ -2,7 +2,9 @@ The scoped Canonical Host transaction package uses the immutable
 `canonical-table-wire-v1` delivery identity. See its
 [download and pins](../host/qualification/canonical-table-wire-v1/README.md).
 The existing v0.0.31 product route remains the default. Preserve separate
-checked-read and table-transaction profile selections.
+checked-read and table-transaction profile selections. The original checked
+transaction preparation receipt is linked from the package, pinned to the
+frozen transfer, Root and Host bindings.
 
 v0.0.31 is GitHub Latest and the public default. Its exact tag,
 20 anonymous asset checks and installed Std verification are recorded in
