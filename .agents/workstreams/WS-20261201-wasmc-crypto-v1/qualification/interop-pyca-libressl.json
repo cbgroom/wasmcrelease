@@ -1,0 +1,36 @@
+{
+ "schema": "wasmc-crypto.interop/v1",
+ "accepted": true,
+ "artifact_sha256": "dd4aa0a7b38a54116ccaea53d82ec094bb1202e7ae5499d52e7f63db8090baa9",
+ "pyca_side": {
+  "oracle_rfc8291_body_equal": true,
+  "lib_webpush_decrypted_by_pyca": 32,
+  "lib_jwt_verified_by_pyca": 32,
+  "failures": [],
+  "pyca": {
+   "cryptography": "46.0.3",
+   "openssl": "OpenSSL 3.5.4 30 Sep 2025",
+   "python": "3.9.6"
+  },
+  "accepted": true
+ },
+ "lib_side": {
+  "pyca_webpush_decrypted_by_lib": 32,
+  "pyca_webpush_tamper_rejected_by_lib": 32,
+  "pyca_jwt_verified_by_lib": 32,
+  "pyca_jwt_tamper_rejected_by_lib": 32,
+  "failures": [],
+  "accepted": true
+ },
+ "libressl_cli": {
+  "version": "LibreSSL 3.3.6 (/usr/bin/openssl, macOS)",
+  "lib_jwt_signature": "Verified OK",
+  "tampered_input": "Error Verifying Data"
+ },
+ "pyca_script": {
+  "path": "maintainer custody (repository forbids active Python files)",
+  "sha256": "03f4f296814f778fdbf204620a20382db0e00b4a84e3a06c790e26047979921e"
+ },
+ "lib_side_script_sha256": "26da2288b222475dbc283cc704f8fa08dbb540a7966393371d255154f327ca2d",
+ "synthetic_inputs_only": true
+}

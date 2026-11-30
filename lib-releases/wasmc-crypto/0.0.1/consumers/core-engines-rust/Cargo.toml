@@ -1,0 +1,18 @@
+[package]
+name = "wasmc-crypto-core-engines-consumer"
+version = "0.0.1"
+edition = "2024"
+publish = false
+license-file = "../../root/LICENSE"
+description = "Executes the wasmc-crypto 0.0.1 Core artifact on Wasmi and Wasmtime at the wasmc-core-runtime pinned versions."
+
+# Run from a repository checkout: the inspection step uses the product's public
+# Core Runtime SDK; byte-buffer calls use its exact pinned engine versions.
+[dependencies]
+wasmc-core-runtime = { path = "../../../../../sdk/wasmc-core-runtime" }
+wasmi = { version = "=2.0.0", default-features = false, features = ["std", "validate", "auto-dispatch"] }
+wasmtime = { version = "=49.0.2", default-features = false, features = ["runtime", "cranelift"] }
+serde_json = "=1.0.151"
+sha2 = "=0.10.9"
+
+[workspace]
