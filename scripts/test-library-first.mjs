@@ -30,7 +30,7 @@ for(const command of commands) {
   const m=command.match(/^node scripts\/wasmc-lib\.mjs search "([a-z0-9 ]+)" --catalog-sha256 ([0-9a-f]{64}) --limit ([1-8])$/);
   assert.ok(m,'unsafe or unsupported teaching command');assert.equal(m[2],catalogPin);
   const result=JSON.parse(execFileSync(process.execPath,['scripts/wasmc-lib.mjs','search',m[1],'--catalog-sha256',m[2],'--limit',m[3]],{cwd:root,timeout:10000,encoding:'utf8'}));
-  assert.equal(result.schema,catalog.version==='0.0.31'?'wasmc.public-current-lib-search/json-overlay-v1':'wasmc.public-current-lib-search/v3');
+  assert.equal(result.schema,['0.0.31','0.0.32'].includes(catalog.version)?'wasmc.public-current-lib-search/json-overlay-v1':'wasmc.public-current-lib-search/v3');
   assert.equal(result.catalog_sha256,catalogPin);assert.equal(result.selection_authority,false);
   assert.equal(result.result.tag,'ok');const selected=result.result.value;
   assert.ok(selected.length>0&&selected.length<=Number(m[3]));

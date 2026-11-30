@@ -50,8 +50,8 @@ assert.equal(json(model.agent_learning_protocol.path).schema,model.agent_learnin
 assert.equal(model.lib_ecosystem_control_plane.path,'lib-ecosystem-control-plane.json');
 assert.equal(model.lib_ecosystem_control_plane.schema,'wasmc.lib-ecosystem-control-plane/v3');
 assert.equal(ecosystem.schema,model.lib_ecosystem_control_plane.schema);
-assert.equal(ecosystem.inventory.packages,43);assert.equal(ecosystem.inventory.native_source_packages,catalog.version==='0.0.31'?17:14);
-const expectedRoutes=catalog.version==='0.0.31'?289:277;
+assert.equal(ecosystem.inventory.packages,43);assert.equal(ecosystem.inventory.native_source_packages,['0.0.31','0.0.32'].includes(catalog.version)?17:14);
+const expectedRoutes=['0.0.31','0.0.32'].includes(catalog.version)?289:277;
 assert.equal(closure.release_bindings.length,43);
 assert.equal(closure.search_index.api_routes,expectedRoutes);assert.equal(closure.search_index.entries,43+expectedRoutes);
 assert.equal(ecosystem.route_closure.api_routes,expectedRoutes);assert.equal(ecosystem.route_closure.entries,43+expectedRoutes);

@@ -575,7 +575,7 @@ export function currentCandidateClosure(candidate,read){
   if(compiler.schema!=='wasmc.current-compiler/v2'||compiler.version!==candidate.version||
      compiler.source_commit!==candidate.compiler_source_authority||compiler.source_branch!=='master')
     throw Error('canonical compiler source/version authority drift');
-  if(candidate.version==='0.0.31')
+  if(['0.0.31','0.0.32'].includes(candidate.version))
     validateCheckedChunkAdmission(JSON.parse(exact('admission/checked-chunk-v0'+candidate.version.split('.')[2]+'.json')),compiler,exact);
   const compatibility=JSON.parse(exact(currentCompatibilityPath(candidate.version)));
   assert.equal(compatibility.schema,'wasmc.core-compatibility/v1');assert.equal(compatibility.candidate_version,candidate.version);
@@ -622,6 +622,10 @@ const mixedCreationFlags={
 const jsonCreationFlags={'--json-operator-repo':'operatorRepo','--json-operator-commit':'operatorCommit','--json-operator-sha256':'operatorSha','--json-private-root':'privateRoot','--json-catalog-sha256':'catalogSha','--json-prior-catalog-sha256':'oldSha','--json-receipt-sha256':'receiptSha','--json-wit-tool':'witPath','--json-wit-tool-sha256':'witSha','--json-authority-commit':'commit'};
 const jsonDerivedCreationFlags={'--derived-json-operator-repo':'operatorRepo','--derived-json-operator-commit':'operatorCommit','--derived-json-operator-sha256':'operatorSha','--derived-json-private-root':'privateRoot','--derived-json-catalog-sha256':'catalogSha','--derived-json-prior-catalog-sha256':'oldSha','--derived-json-receipt-sha256':'receiptSha','--derived-json-wit-tool':'witPath','--derived-json-wit-tool-sha256':'witSha','--derived-json-authority-commit':'commit','--derived-json-producer':'producerPath','--derived-json-producer-sha256':'producerSha','--derived-json-source-repo':'sourceRepo','--derived-json-source-commit':'buildSource'};
 export async function currentCandidateArguments(argv){
+  if(argv[0]==='--retain-v031-libs'){
+    assert.equal(argv.length,2,'one frozen v0.0.31 checkout required');
+    return {kind:'retain-v031-libs',checkout:argv[1]};
+  }
   if(argv.some(value=>Object.hasOwn(jsonDerivedCreationFlags,value))){
     assert.equal(argv.length,Object.keys(jsonDerivedCreationFlags).length*2,'all independent derived JSON inputs required');
     const options={kind:'json-derived'};for(let i=0;i<argv.length;i+=2){const key=jsonDerivedCreationFlags[argv[i]];
@@ -694,10 +698,43 @@ export async function verifyCurrentCandidateMixed(repo,options){
   assert.equal(closure.catalog_sha256,qualification.catalog_sha256);
   return {qualification,closure,product_inputs:[...productInputs].sort()};
 }
+// This successor changes the compiler only. Reopen the full Lib evidence from
+// the exact v0.0.31 tag and compare every retained input before reusing it.
+function retainV031Libs(repo,checkout,version,libSource){
+  assert.equal(version,'0.0.32');
+  assert.ok(isAbsolute(checkout),'absolute frozen checkout required');
+  const frozen='d4e5eed30ca2cf60250aaf0b61eb8bf6481c34b0';
+  const head=spawnSync('git',['-C',checkout,'rev-parse','HEAD'],{encoding:'utf8'});
+  assert.equal(head.status,0);assert.equal(head.stdout.trim(),frozen);
+  const readOld=currentProductReader(checkout),readNew=currentProductReader(repo);
+  const bytes=readOld('channels/candidates/0.0.31.json');
+  assert.equal(hash(bytes),'a68e1f9ac4e9e8f832c662b9b78a9c8b94f7ce0b9859cd5caef9515217259e90');
+  const previous=JSON.parse(bytes);
+  assert.equal(previous.lib_source_authority,libSource);
+  const before=readOld(previous.current_catalog.path);
+  const original=checkedCurrentCatalog(before,previous.current_catalog.sha256);
+  verifyPublicJsonOverlayPinned(before,previous.current_catalog.sha256,readOld,currentProductPaths(checkout));
+  const next=readNew(previous.current_catalog.path);
+  const nextSha=hash(next);
+  assert.deepEqual(checkedCurrentCatalog(next,nextSha),{...original,version});
+  const retained=previous.product_files.filter(row=>/^(?:current-libs|libspec|licenses|standard|sdk\/wasmc-core-runtime|admission\/json-overlay-)/.test(row.path));
+  for(const row of retained){
+    assert.equal(hash(readOld(row.path)),row.sha256,row.path);
+    assert.equal(hash(readNew(row.path)),row.sha256,row.path);
+  }
+  const closure=verifyPublicJsonOverlayPinned(next,nextSha,readNew,currentProductPaths(repo));
+  return {catalog_sha256:nextSha,index_entries:closure.index_entries,
+    public_input_paths:retained.map(row=>row.path),derived:previous.derived_source_admission};
+}
+
 export async function createCurrentCandidate(repo,{compilerSource,libSource,version,currentOptions}){
   const mixed=currentOptions?.kind==='mixed'?await verifyCurrentCandidateMixed(repo,currentOptions):null;
   let jsonOverlay=null;
   let derivedSource=null;
+  if(currentOptions?.kind==='retain-v031-libs'){
+    jsonOverlay=retainV031Libs(repo,currentOptions.checkout,version,libSource);
+    derivedSource=jsonOverlay.derived;
+  }
   if(currentOptions?.kind==='json-derived'){
     const {verifyJsonDerivedSource}=await import('./json-derived-source-admission-v1.mjs');
     derivedSource=verifyJsonDerivedSource({sourceRepo:currentOptions.sourceRepo,buildSource:currentOptions.buildSource,producerSha256:currentOptions.producerSha});
@@ -734,7 +771,7 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
   const catalogBytes=read('catalog/libs-current-v2.json'),catalog=checkedCurrentCatalog(catalogBytes,hash(catalogBytes));
   const variant=currentProductVariant(catalogBytes,hash(catalogBytes),read);
   if(mixed){assert.equal(variant,'mixed');assert.equal(mixed.qualification.catalog_sha256,hash(catalogBytes));}
-  if(jsonOverlay){assert.equal(variant,currentOptions.kind);assert.equal(jsonOverlay.catalog_sha256,hash(catalogBytes));}
+  if(jsonOverlay){assert.equal(variant,currentOptions.kind==='retain-v031-libs'?'json-derived':currentOptions.kind);assert.equal(jsonOverlay.catalog_sha256,hash(catalogBytes));}
   const directories=['current','dist','package','examples/current','examples/base64','examples/agent-quickstart','examples/lib-search','examples/agent-start','standard','sdk','runtime',...((composed||mixed||jsonOverlay)?catalog.packages.map(row=>row.root):['current-libs']),'licenses',
     ...(Number(version.split('.')[2])>=29?['lib-releases/wasmc-json/0.0.7/root','lib-releases/wasmc-json/0.0.7/host']:[]),
     'skills',

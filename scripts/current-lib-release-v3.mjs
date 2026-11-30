@@ -17,7 +17,8 @@ const fail = message => {throw Error('current product: '+message);};
 const exactKeys = (value,keys) => assert.deepEqual(Object.keys(value).sort(),sorted(keys),'closed current schema');
 const catalogReleasePins = new Map([
   ['0.0.30', 'e12684efb3e475ad551eddabda12bc4c196f19edb48e7ace9069fda1ef5e7871'],
-  ['0.0.31', 'ac32312f3e06f7ca2b3f8e20d66ecd4914f1ffd10ad45ae1cef4ff06a9628192']
+  ['0.0.31', 'ac32312f3e06f7ca2b3f8e20d66ecd4914f1ffd10ad45ae1cef4ff06a9628192'],
+  ['0.0.32', '6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d']
 ]);
 
 export function pinnedCurrentCatalog(bytes) {

@@ -12,7 +12,7 @@ assert.equal(check(q), true);
 // Validator-only synthetic successor: real execution receipts are produced separately.
 const successor = structuredClone(q); successor.version = '0.0.31';
 for (const run of successor.runs) {
-  if (run.args.at(-1) === 'scripts/test-canonical-host-sdk.mjs') {
+  if (['scripts/test-canonical-host-sdk.mjs',currentHostQualificationScript(compiler.version)].includes(run.args.at(-1))) {
     run.args[run.args.length-1] = currentHostQualificationScript('0.0.31');
     run.result.native_parity = 'ad89b3431f9cc402bf09006dc9bc3846e98c09f38007dce7d3e7e1e4147833bb';
   }

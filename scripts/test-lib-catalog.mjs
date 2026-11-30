@@ -9,7 +9,7 @@ const bytes=readFileSync(join(root,'catalog/libs-current-v2.json'));
 const {catalog,sha256:pin}=pinnedCurrentCatalog(bytes);
 const read=currentProductReader(root);
 const nativePackages=catalog.packages.filter(row=>row.delivery.kind==='native-source').length;
-assert.equal(nativePackages,catalog.version==='0.0.31'?17:14);
+assert.equal(nativePackages,['0.0.31','0.0.32'].includes(catalog.version)?17:14);
 const request=r=>({id:r.id,version:r.version,manifest_sha256:r.manifest_sha256,root_inventory_sha256:r.root_inventory_sha256});
 assert.equal(catalog.packages.length,43);
 for(const row of catalog.packages){

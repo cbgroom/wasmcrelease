@@ -12,7 +12,8 @@ const lock=resolveCurrentPackage(catalogBytes,catalogSha256,{id:row.id,version:r
 const lockBytes=Buffer.from(JSON.stringify(lock,null,2)+'\n');
 const lockPins=new Map([
   ['0.0.30','f0c10b63f9f26bae3e71f31546f0ff37b5cff54316fa0403f35335113b52670b'],
-  ['0.0.31','bdcce45fef79c1cd7bd7e146b7f3d00353c4f1dee3a8fad9f9364f5471b34734']
+  ['0.0.31','bdcce45fef79c1cd7bd7e146b7f3d00353c4f1dee3a8fad9f9364f5471b34734'],
+  ['0.0.32','c1e42dfee4d580d731f4a9d83494a5f2e8a8896265b36a45987872a74e980978']
 ]);
 if(hash(lockBytes)!==lockPins.get(catalog.version))throw Error('independent approved Std lock drift');
 const mirror=process.argv[2]??'github',fixture=mkdtempSync(join(tmpdir(),'wasmc-current-live-install-'));
