@@ -1,0 +1,24 @@
+{
+  "schema": "wasmc.lib-refresh-rust-policy/v2",
+  "toolchain": "1.96.0",
+  "target": "wasm32-unknown-unknown",
+  "edition": "2021",
+  "wit_bindgen": "\"=0.62.0\"",
+  "dependencies": {
+    "aes-gcm": "{ version = \"=0.10.3\", default-features = false, features = [\"aes\", \"alloc\", \"zeroize\"] }",
+    "ecdsa": "{ version = \"=0.16.9\", default-features = false, features = [\"der\"] }",
+    "hkdf": "\"=0.12.4\"",
+    "hmac": "\"=0.12.1\"",
+    "p256": "{ version = \"=0.13.2\", default-features = false, features = [\"arithmetic\", \"ecdh\", \"ecdsa\", \"alloc\"] }",
+    "sha2": "\"=0.10.9\"",
+    "zeroize": "{ version = \"=1.9.1\", default-features = false, features = [\"alloc\"] }"
+  },
+  "release_profile": {
+    "opt_level": "z",
+    "lto": true,
+    "codegen_units": 1,
+    "panic": "abort",
+    "strip": "symbols"
+  },
+  "shared_modules": {}
+}

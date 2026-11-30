@@ -1,0 +1,76 @@
+name: Crypto001 standalone Lib
+on:
+  push:
+    branches: [main, work/WS-20261201-wasmc-crypto-v1]
+    paths: ['lib-releases/wasmc-crypto/0.0.1/**', '.github/workflows/crypto-lib-v001.yml', 'scripts/qualify-wasmc-crypto-v001.mjs', 'scripts/extract-wasmc-crypto-kat-v001.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  BUNDLE: lib-releases/wasmc-crypto/0.0.1
+jobs:
+  consumer-verify:
+    name: verify ${{ matrix.runtime }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, runtime: node }
+          - { os: ubuntu-24.04-arm, runtime: node }
+          - { os: macos-15, runtime: node }
+          - { os: windows-2025, runtime: node }
+          - { os: windows-11-arm, runtime: node }
+          - { os: ubuntu-24.04, runtime: deno }
+          - { os: ubuntu-24.04, runtime: bun }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '26.5.1'
+      - if: matrix.runtime == 'bun'
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.3.14
+      - if: matrix.runtime == 'deno'
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed
+        with:
+          deno-version: 2.9.4
+      - if: matrix.runtime == 'node'
+        run: node ${{ env.BUNDLE }}/verify.mjs --perf
+      - if: matrix.runtime == 'deno'
+        run: deno run --allow-read=${{ env.BUNDLE }} ${{ env.BUNDLE }}/verify.mjs --perf
+      - if: matrix.runtime == 'bun'
+        run: bun run ${{ env.BUNDLE }}/verify.mjs --perf
+  q1-wycheproof-openssl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '26.5.1'
+      - name: Fetch pinned C2SP Wycheproof
+        run: |
+          git init -q "$RUNNER_TEMP/wycheproof"
+          git -C "$RUNNER_TEMP/wycheproof" fetch -q --depth 1 https://github.com/C2SP/wycheproof.git c0cfeee0654850a5f407628a00381e6e685227cd
+          git -C "$RUNNER_TEMP/wycheproof" checkout -q FETCH_HEAD
+      - run: node scripts/qualify-wasmc-crypto-v001.mjs --bundle "$GITHUB_WORKSPACE/$BUNDLE" --wycheproof "$RUNNER_TEMP/wycheproof" --out "$RUNNER_TEMP/q1.json"
+  rust-engines:
+    name: rust component + core engines on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: rustup toolchain install 1.96.0 --profile minimal && rustup default 1.96.0
+      - name: Component through generated Rust Component SDK (Wasmtime 49 component model)
+        working-directory: ${{ env.BUNDLE }}/consumers/component-rust
+        run: cargo run --locked --release --target-dir "$RUNNER_TEMP/component" -- ../..
+      - name: Core artifact on Wasmi 2.0.0 and Wasmtime 49.0.2
+        working-directory: ${{ env.BUNDLE }}/consumers/core-engines-rust
+        run: cargo run --locked --release --target-dir "$RUNNER_TEMP/core" -- ../..

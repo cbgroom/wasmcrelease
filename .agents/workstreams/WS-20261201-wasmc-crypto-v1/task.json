@@ -1,0 +1,47 @@
+{
+  "schema": "wasmc-public-lib-release-workstream/v1",
+  "task_id": "WS-20261201-wasmc-crypto-v1",
+  "owner": "claude-session-019DDjVhRJkJSYjDEMJXuyjU",
+  "state": "qualified-pending-public-ci",
+  "base": "f961d37d4d38cf1a8909b34f2f1091e2079247fe",
+  "release_tag": "wasmc-crypto-v0.0.1",
+  "scope": [
+    "lib-releases/wasmc-crypto/0.0.1",
+    ".agents/workstreams/WS-20261201-wasmc-crypto-v1",
+    ".github/workflows/crypto-lib-v001.yml",
+    "scripts/standalone-lib-notices-from-lock-v1.mjs",
+    "scripts/extract-wasmc-crypto-kat-v001.mjs",
+    "scripts/qualify-wasmc-crypto-v001.mjs",
+    "scripts/freeze-wasmc-crypto-v001.mjs",
+    "SHA256SUMS"
+  ],
+  "boundaries": [
+    "v0.0.31 product files, current catalog, LibSearch index, libspec registry/policy/lock, compiler, CoreLib, Host contracts, TLS Roots, channels and existing tags unchanged",
+    "no LRIGIT Core, production route, push service, real VAPID key or subscription",
+    "no private compiler source publication; producer built from admitted Source 05696756 in maintainer custody"
+  ],
+  "lib": { "id": "wasmc-crypto", "version": "0.0.1", "profile": "value", "apis": 16, "imports": 0 },
+  "identities": {
+    "root_manifest_sha256": "ee96bd4f0d9777306efcb40f39450fced5fce46e896efbdf5997387ecc782ec8",
+    "root_inventory_sha256": "0f78759436faa43a98be1b57aa826497ebcbedf0d23d11001c90ee00c182b8a6",
+    "core_sha256": "dd4aa0a7b38a54116ccaea53d82ec094bb1202e7ae5499d52e7f63db8090baa9",
+    "core_bytes": 105779,
+    "component_sha256": "58b6c13cfad4c1049a9a8915a2b2c438bbdce5c2ad19c613711868d7fc941f4c",
+    "component_bytes": 111885,
+    "producer_sha256": "389c057ab8261bac99fa3e078a5ae45346d79dd3b9d648a280c86f5062aca010",
+    "producer_source_commit": "05696756c6a5252e62ab18a0fdfce34e63c37658"
+  },
+  "qualification": {
+    "q0_refresh_reproducible_root_files": 18,
+    "q1_wycheproof_openssl_coreCaller_fuzz": "11681/11681",
+    "verify_node_26_12_1": "13/13",
+    "verify_bun_1_3_14": "13/13",
+    "component_wasmtime_49_0_0": "33 checks, 3000 persistent calls",
+    "core_wasmi_2_0_0": "25 checks",
+    "core_wasmtime_49_0_2": "25 checks",
+    "pyca_cryptography_46_0_3_bidirectional": "128/128 + RFC 8291 oracle",
+    "libressl_3_3_6_cli": "Verified OK, tamper rejected",
+    "public_ci": "pending"
+  },
+  "formal_release": null
+}

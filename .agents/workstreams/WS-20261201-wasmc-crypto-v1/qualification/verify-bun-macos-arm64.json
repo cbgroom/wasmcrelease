@@ -1,0 +1,103 @@
+{
+ "schema": "wasmc-crypto.verify/v1",
+ "runtime": "bun 1.3.14",
+ "artifact_sha256": "dd4aa0a7b38a54116ccaea53d82ec094bb1202e7ae5499d52e7f63db8090baa9",
+ "imports": 0,
+ "checks": 13,
+ "passed": 13,
+ "failed": 0,
+ "results": [
+  {
+   "name": "bundle-sha256sums",
+   "pass": true
+  },
+  {
+   "name": "root-manifest-identity",
+   "pass": true
+  },
+  {
+   "name": "imports-empty",
+   "pass": true
+  },
+  {
+   "name": "fips180-sha2-abc",
+   "pass": true
+  },
+  {
+   "name": "rfc4231-hmac-sha256",
+   "pass": true
+  },
+  {
+   "name": "rfc5869-hkdf-sha256",
+   "pass": true
+  },
+  {
+   "name": "rfc6979-p256-ecdsa",
+   "pass": true
+  },
+  {
+   "name": "rfc8291-section5-byte-exact",
+   "pass": true
+  },
+  {
+   "name": "rfc8291-tamper-rejection",
+   "pass": true
+  },
+  {
+   "name": "rfc8292-vapid-example",
+   "pass": true
+  },
+  {
+   "name": "vapid-sign-synthetic",
+   "pass": true
+  },
+  {
+   "name": "boundary-rejections",
+   "pass": true
+  },
+  {
+   "name": "persistent-instance-stability",
+   "pass": true
+  }
+ ],
+ "timing": {
+  "compile_ms": 3.545,
+  "instantiate_ms": 0.673,
+  "sha256_1KiB": {
+   "us_per_op": 4.94,
+   "ops_per_s": 202510
+  },
+  "sha256_64KiB": {
+   "us_per_op": 269.57,
+   "ops_per_s": 3710
+  },
+  "hmac_sha256_1KiB": {
+   "us_per_op": 7.35,
+   "ops_per_s": 136109
+  },
+  "hkdf_sha256_32B": {
+   "us_per_op": 4.69,
+   "ops_per_s": 213316
+  },
+  "aes128gcm_encrypt_3993B": {
+   "us_per_op": 65.09,
+   "ops_per_s": 15362
+  },
+  "p256_ecdh": {
+   "us_per_op": 437.75,
+   "ops_per_s": 2284
+  },
+  "es256_sign_vapid": {
+   "us_per_op": 918.06,
+   "ops_per_s": 1089
+  },
+  "es256_verify_vapid": {
+   "us_per_op": 946.77,
+   "ops_per_s": 1056
+  },
+  "webpush_rfc8291_encrypt_3993B": {
+   "us_per_op": 913.4,
+   "ops_per_s": 1095
+  }
+ }
+}
