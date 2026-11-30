@@ -1,11 +1,11 @@
 {
   "schema": "wasmc-public-release/v2",
   "name": "wasmc",
-  "version": "0.0.32",
-  "tag": "v0.0.32",
+  "version": "0.0.33",
+  "tag": "v0.0.33",
   "stage": "prod",
-  "lib_source_authority": "f0166ba76b8613f6decd1ab7c362ca8a9cd90031",
-  "staged_product_manifest": "channels/candidates/0.0.32.json",
+  "lib_source_authority": "6ab985bfc232dd5a26e83c80824c1823f439d271",
+  "staged_product_manifest": "channels/candidates/0.0.33.json",
   "staged_qualification": "channels/main.json",
   "source_available": false,
   "compiler_source_available": false,
@@ -20,7 +20,7 @@
   },
   "source_commit": "f5596196fa6115cdfe93339a92867b1139d45e4e",
   "source_tree": "22db1cf23a31bcab0ea78af7ea0bb434ec1823a1",
-  "cdn": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@v0.0.32",
+  "cdn": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@v0.0.33",
   "capabilities": [
     "package-manager-free Runtime compiler bootstrap on Node/Deno/Bun adapters",
     "compiler-owned structured diagnostics for Runtime repair loops",
@@ -49,10 +49,11 @@
     "Generic existing checked unit Result matches support terminal and continuing control flow, malformed status cleanup and same-instance recovery without a new Host ABI.",
     "Existing typed checked u32/unit Result composition with managed error Variants through the generic canonical SDK, exact argument windows and malformed-return cleanup; matched checked-profile assets, multi-memory App.",
     "Growable CoreLib String, bytes, List and Map storage with no per-collection entry ceiling. Allocations remain subject to runtime memory.",
-    "43 selected Lib Roots, 289 exported WIT API routes and 332 compiled search index identities, including Std 1.5.2, JSON 0.2.4 and LibSearch 0.6.0.",
+    "44 selected Lib Roots, 326 exported WIT API routes and 370 compiled search index identities, including Std 1.5.2, JSON 0.2.4, LibSearch 0.6.0 and wasmc-crypto 0.0.2.",
     "Rust 2024 Host SDK with WAsmC ordinary-call JSON and copied-byte memory bindings.",
     "Whole-product Native CLI qualified on the five supported desktop targets.",
-    "Canonical Host table transactions carry the exact cold-export parameter counts for native composition"
+    "Canonical Host table transactions carry the exact cold-export parameter counts for native composition",
+    "Import-free wasmc-crypto 0.0.2 (SHA-2, HMAC, HKDF, AES-128-GCM, P-256 ECDH and deterministic ECDSA) usable from ordinary WAsmC through the Canonical Host SDK, with RFC 8291/8292 byte-exact qualification."
   ],
   "nonclaims": [
     "private compiler source",
@@ -67,7 +68,8 @@
     "general exactly-once external effects, external-effect rollback, clustered Gateway consensus or fleet scheduling",
     "public Client/Gateway service deployment or mobile/physical-device qualification",
     "Node18 execution of current Std requiring function-references and tail-call",
-    "execution or device qualification of seventeen native-source packages"
+    "execution or device qualification of seventeen native-source packages",
+    "cryptographic key custody, Web Push delivery or subscription management"
   ],
   "compatibility": {
     "byte_frozen": false,
@@ -81,7 +83,7 @@
     "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
     "product_candidate_commit": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
     "product_candidate_repository": "cbgroom/wasmcrelease",
-    "evidence_commit": "1d5e66273771b64d36abcf85333e07bc09a4929a",
+    "evidence_commit": "442e6fcf88f6153bfd565ec509c899f2b576ce18",
     "source_free_archive_sha256": "00e99abb2e20f26995dde18cab463fa6c12c517d46fa0052ddda3579c1b370e3",
     "host_providers": [
       "node",
@@ -97,8 +99,8 @@
   "artifact_inventory": {
     "path": "manifest.json",
     "integrity": "SHA256SUMS",
-    "artifacts": 1658
+    "artifacts": 1708
   },
-  "product_candidate_commit": "5fd4a3ce5130515f007df0caca567fc34aaa0290",
-  "evidence_commit": "1d5e66273771b64d36abcf85333e07bc09a4929a"
+  "product_candidate_commit": "73b307a38a624867cfb803a7ee9c5fe9306e8996",
+  "evidence_commit": "442e6fcf88f6153bfd565ec509c899f2b576ce18"
 }
