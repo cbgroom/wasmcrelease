@@ -23,7 +23,8 @@ const libBytes=installed?readFileSync(resolve(installed,root,'artifact.wasm')):
 const providerPins=new Map([
   ['0.0.30','1fac280b1d3f2d82399e61e49fcb47f1c6ffc6c3d5b3b27e5d98059952fefabd'],
   ['0.0.31','8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e'],
-  ['0.0.32','8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e']
+  ['0.0.32','8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e'],
+  ['0.0.33','8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e']
 ]);
 assert.equal(createHash('sha256').update(providerBytes).digest('hex'),providerPins.get(catalog.version));
 assert.equal(createHash('sha256').update(libBytes).digest('hex'),std.delivery.artifact.sha256);

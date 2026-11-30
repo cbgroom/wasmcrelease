@@ -9,9 +9,9 @@ const bytes=readFileSync(join(root,'catalog/libs-current-v2.json'));
 const {catalog,sha256:pin}=pinnedCurrentCatalog(bytes);
 const read=currentProductReader(root);
 const nativePackages=catalog.packages.filter(row=>row.delivery.kind==='native-source').length;
-assert.equal(nativePackages,['0.0.31','0.0.32'].includes(catalog.version)?17:14);
+assert.equal(nativePackages,['0.0.31','0.0.32','0.0.33'].includes(catalog.version)?17:14);
 const request=r=>({id:r.id,version:r.version,manifest_sha256:r.manifest_sha256,root_inventory_sha256:r.root_inventory_sha256});
-assert.equal(catalog.packages.length,43);
+assert.equal(catalog.packages.length,catalog.version==='0.0.33'?44:43);
 for(const row of catalog.packages){
  const lock=resolveCurrentPackage(bytes,pin,request(row),read);
  assert.deepEqual(lock,resolveCurrentPackage(bytes,pin,request(row),read));
@@ -32,4 +32,4 @@ reject(()=>resolveCurrentPackage(bytes,pin,req,p=>p.endsWith('/artifact.wasm')?n
 const fixture=mkdtempSync(join(tmpdir(),'wasmc-current-catalog-'));
 try{symlinkSync(join(root,'README.md'),join(fixture,'escape'));reject(()=>currentProductReader(fixture)('escape'));}
 finally{rmSync(fixture,{recursive:true});}
-console.log(JSON.stringify({accepted:true,current_packages:43,native_source_packages:nativePackages,negative_tests:10,selection:'unique exact complete-Root lock',network_access:false}));
+console.log(JSON.stringify({accepted:true,current_packages:catalog.packages.length,native_source_packages:nativePackages,negative_tests:10,selection:'unique exact complete-Root lock',network_access:false}));

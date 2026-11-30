@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {currentProductReader,currentProductPaths} from './current-lib-release-v3.mjs';
-import {verifyPublicJsonOverlayPinned} from './json-overlay-public-v1.mjs';
+import {verifyCurrentOverlayPinned} from './crypto-additive-overlay-v1.mjs';
 
 const opts={};const args=process.argv.slice(2);
 for(let i=0;i<args.length;i+=2){assert.ok(['--product','--catalog-sha256','--out','--mode'].includes(args[i])&&!opts[args[i]]&&args[i+1]);opts[args[i]]=args[i+1];}
@@ -11,7 +11,7 @@ assert.ok(opts['--product']);assert.match(opts['--catalog-sha256']??'',/^[a-f0-9
 const mode=opts['--mode']??'product';assert.ok(['product','notices'].includes(mode));
 const root=resolve(opts['--product']),read=currentProductReader(root),bytes=read('catalog/libs-current-v2.json');
 const catalog=JSON.parse(bytes),paths=currentProductPaths(root),pin=opts['--catalog-sha256'];
-const verify=(get=read,hash=pin,inventory=paths)=>verifyPublicJsonOverlayPinned(bytes,hash,get,inventory);
+const verify=(get=read,hash=pin,inventory=paths)=>verifyCurrentOverlayPinned(bytes,hash,get,inventory);
 const result=verify();assert.equal(result.accepted,true);assert.equal(result.private_provenance_verified,false);assert.equal(result.release,false);
 assert.throws(()=>verify(read,'0'.repeat(64)));
 if(mode==='product'){

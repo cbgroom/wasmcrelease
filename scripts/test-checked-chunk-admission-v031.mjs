@@ -24,7 +24,7 @@ bad(a=>{a.canonical_provider.bytes++;},/input bytes/);
 bad(a=>{a.native_sealed_modules=7;});
 const readProduct=path=>readFileSync(new URL('../'+path,import.meta.url));
 const product=JSON.parse(readProduct('current/compiler-release.json'));
-const selectedVersion=['0.0.31','0.0.32'].includes(product.version)?product.version:'0.0.31';
+const selectedVersion=['0.0.31','0.0.32','0.0.33'].includes(product.version)?product.version:'0.0.31';
 const actualAdmission=JSON.parse(readProduct('admission/checked-chunk-v0'+selectedVersion.split('.')[2]+'.json'));
 const successor=product.version===selectedVersion&&product.test_only!==true;
 if(successor){
@@ -38,4 +38,5 @@ assert(currentProductInputsForVersion('0.0.31','json-derived').includes('scripts
 assert(!currentProductInputsForVersion('0.0.30','v3').includes('scripts/test-checked-chunk-admission-v031.mjs'));
 assert.equal(checkedChunkAdmissionCheck('0.0.30'),null);assert.equal(checkedChunkAdmissionCheck('0.0.32').id,'checked-chunk-admission-contract');assert.equal(checkedChunkAdmissionCheck('0.0.31').id,'checked-chunk-admission-contract');
 assert(currentProductInputsForVersion('0.0.32','v3').includes('scripts/test-checked-chunk-admission-v031.mjs'));
+assert.equal(checkedChunkAdmissionCheck('0.0.33').id,'checked-chunk-admission-contract');assert(currentProductInputsForVersion('0.0.33','crypto-additive').includes('admission/checked-chunk-v033.json'));
 console.log(JSON.stringify({accepted:true,synthetic_admission:true,negative_controls:successor?8:9,actual_admission:successor,formal_release:false}));

@@ -3,12 +3,12 @@
 Read [the exact current catalog](README.md). Resolve the selected Root using
 its independent catalog, manifest and Root inventory pins. The following lock
 is bound to Std 1.5.2 at public artifact commit
-`f0166ba76b8613f6decd1ab7c362ca8a9cd90031`:
+`6ab985bfc232dd5a26e83c80824c1823f439d271`:
 
 ```sh
 wasmc_install_demo=$(mktemp -d)
-node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d > "$wasmc_install_demo/lock.json"
-node scripts/wasmc-lib.mjs install "$wasmc_install_demo/lock.json" "$wasmc_install_demo/lib" --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --lock-sha256 c1e42dfee4d580d731f4a9d83494a5f2e8a8896265b36a45987872a74e980978 --mirror github
+node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950 --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d > "$wasmc_install_demo/lock.json"
+node scripts/wasmc-lib.mjs install "$wasmc_install_demo/lock.json" "$wasmc_install_demo/lib" --catalog-sha256 d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950 --lock-sha256 c1e42dfee4d580d731f4a9d83494a5f2e8a8896265b36a45987872a74e980978 --mirror github
 node examples/base64/run.mjs --installed "$wasmc_install_demo/lib"
 ```
 

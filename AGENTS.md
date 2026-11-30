@@ -1,6 +1,6 @@
 # WAsmC public Agent entrypoint
 
-This file is frozen inside the v0.0.32
+This file is frozen inside the v0.0.33
 product set; product presence is not lifecycle authority. Start with
 `agent-quickstart.json`. For release orientation, read the validated compact
 `agent-release-orientation.json` and run its named check. Open the full artifact inventory
@@ -40,15 +40,15 @@ Compiler implementation source is private. Reviewed compiler Wasm and public
 Host/runtime/SDK/CLI integration glue may be distributed. Compiler modification
 permission does not grant compiler-source publication permission.
 
-## v0.0.32 product capability contract
+## v0.0.33 product capability contract
 
 The product uses one portable Core Wasm compiler, CoreLib 4.12.0-candidate.1, Std 1.5.2,
-LibSearch 0.6.0 and 43 current Lib identities. `current/compiler-release.json`
+LibSearch 0.6.0 and 44 current Lib identities. `current/compiler-release.json`
 binds the compiler carriers and source build; validate them with
 `node scripts/current-compiler-integrity.mjs --require-qualification`.
 `catalog/libs-current-v2.json` binds complete current Roots. Its independent
-SHA256 is `6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d`. The 43 package routes and 289 exported API routes form
-332 index entries. Search runs the actual compiled Core implementation.
+SHA256 is `d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950`. The 44 package routes and 326 exported API routes form
+370 index entries. Search runs the actual compiled Core implementation.
 Seventeen native-source rows remain source-only and do not establish executable
 Native or device support. Installation grants no Host authority.
 
@@ -106,7 +106,7 @@ cancellation and resource cleanup. Keep native-source, emulator and physical
 
 ```sh
 node scripts/current-compiler-integrity.mjs --require-qualification
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950 --limit 8
 node examples/base64/run.mjs
 ```
 

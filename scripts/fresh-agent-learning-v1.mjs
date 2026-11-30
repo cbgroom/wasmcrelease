@@ -37,9 +37,10 @@ export function loadBoundProtocol(read) {
     assert.equal(binding.compiler_sha256, hash(read('current/wasmc_compiler.wasm')));
     assert.equal(binding.facade_sha256, hash(read('current/wasmc.mjs')));
     assert.equal(binding.catalog_sha256, hash(read('catalog/libs-current-v2.json')));
-    if (['0.0.31','0.0.32'].includes(binding.version)) {
+    if (['0.0.31','0.0.32','0.0.33'].includes(binding.version)) {
       const catalogPin = binding.version === '0.0.31' ? v031Std.catalogSha256
-        : '6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d';
+        : binding.version === '0.0.32' ? '6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d'
+        : 'd30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950';
       assert.equal(binding.catalog_sha256, catalogPin);
       const catalog = JSON.parse(read('catalog/libs-current-v2.json'));
       const std = catalog.packages.find(row => row.id === 'wasmc-std');
@@ -71,7 +72,7 @@ export function bindReleaseProtocol(binding) {
   for (const row of expected.cases) for (const key of ['required_literals','allowed_sha256']) {
     if (row.answer_contract?.[key]) row.answer_contract[key] = row.answer_contract[key].map(value => identities.get(value) ?? value);
   }
-  if (['0.0.31','0.0.32'].includes(binding.version)) {
+  if (['0.0.31','0.0.32','0.0.33'].includes(binding.version)) {
     const {answer_contract: answer} = expected.cases.find(row => row.id === 'library-first-selection');
     for (const key of ['required_literals','allowed_identity_tokens']) {
       answer[key] = answer[key].map(value => value.replace('wasmc:std@1.4.1', 'wasmc:std@'+v031Std.version));

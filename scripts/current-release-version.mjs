@@ -87,7 +87,7 @@ export function assertCompilerQualification(q, version, compilerSha256, manifest
       const c = result(currentHostQualificationScript(version));
       assert.equal(c.compiler_sha256, compilerSha256);
       assert.equal(c.compiled_frames, 4); assert.equal(c.modules_per_frame, 8);
-      assert.equal(c.native_parity, patch(version)===32 ? '034eb1a8ecfd6d98461b468ffba1db30786a059188a87c732013b4a7c379f73c'
+      assert.equal(c.native_parity, patch(version)>=32 ? '034eb1a8ecfd6d98461b468ffba1db30786a059188a87c732013b4a7c379f73c'
         : patch(version)>=31 ? 'ad89b3431f9cc402bf09006dc9bc3846e98c09f38007dce7d3e7e1e4147833bb' : requiresCheckedChunkQualification(version)
         ? '6c48c4bdade45afc63d2eaf372552bcdc85ac3f88c58fc4ce6866ec52ea1eecb'
         : requiresUnusedHostImportsQualification(version)

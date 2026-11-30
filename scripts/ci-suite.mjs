@@ -11,12 +11,12 @@ function currentProductControls() {
   const cohort=readFileSync(join(root,catalog.cohort.path));
   if(cohort.length!==catalog.cohort.bytes||createHash('sha256').update(cohort).digest('hex')!==catalog.cohort.sha256)throw Error('CI current cohort identity drift');
   const schema=JSON.parse(cohort).schema;
-  if(['wasmc.json-overlay-cohort/v1','wasmc.json-derived-overlay-cohort/v1'].includes(schema)){
+  if(['wasmc.json-overlay-cohort/v1','wasmc.json-derived-overlay-cohort/v1','wasmc.crypto-additive-overlay-cohort/v1'].includes(schema)){
     if(!/^\d+\.\d+\.\d+$/.test(catalog.version??''))throw Error('CI JSON overlay version rejected');
     const candidate=JSON.parse(readFileSync(join(root,`channels/candidates/${catalog.version}.json`)));
     const digest=createHash('sha256').update(catalogBytes).digest('hex');
     if(candidate.schema!=='wasmc.release-product-candidate/v3'||candidate.version!==catalog.version||candidate.current_catalog?.path!=='catalog/libs-current-v2.json'||candidate.current_catalog.sha256!==digest)throw Error('CI JSON overlay candidate catalog identity drift');
-    return {product:'scripts/test-json-overlay-product-ci-v1.mjs',license:'scripts/test-json-overlay-product-ci-v1.mjs',catalog:digest,jsonOverlay:true,jsonDerived:schema==='wasmc.json-derived-overlay-cohort/v1'};
+    return {product:'scripts/test-json-overlay-product-ci-v1.mjs',license:'scripts/test-json-overlay-product-ci-v1.mjs',catalog:digest,jsonOverlay:true,jsonDerived:schema==='wasmc.json-derived-overlay-cohort/v1',cryptoAdditive:schema==='wasmc.crypto-additive-overlay-cohort/v1'};
   }
   if(schema==='wasmc.mixed-current-cohort/v1'){
     const policy=JSON.parse(readFileSync(join(root,'catalog/current-mixed-license-policy-v1.json')));
@@ -42,7 +42,7 @@ export function canonicalHostCapacityCheck(version,runtime='node') {
     ?{id:'canonical-host-source-capacity',...js(runtime,'scripts/test-canonical-host-capacity-v031.mjs',[],['--allow-read'])}:null;
 }
 export function checkedChunkAdmissionCheck(version,runtime='node') {
-  return ['0.0.31','0.0.32'].includes(version)
+  return ['0.0.31','0.0.32','0.0.33'].includes(version)
     ?{id:'checked-chunk-admission-contract',...js(runtime,'scripts/test-checked-chunk-admission-v031.mjs',[],['--allow-read'])}:null;
 }
 export function suiteCases(family,runtime='node',mirror='github') {
@@ -62,6 +62,8 @@ export function suiteCases(family,runtime='node',mirror='github') {
     ...mixedModuleChecks,
     ...[checkedChunkAdmissionCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),
     ...(current.jsonDerived?[item('json-derived-ci-routing','scripts/test-ci-json-derived-routing-v1.mjs',[],fixturePermissions)]:[]),
+    ...(current.cryptoAdditive?[item('crypto-additive-catalog-negatives','scripts/test-crypto-additive-overlay-v1.mjs'),
+      item('canonical-host-crypto-ordinary-source','scripts/test-canonical-host-crypto-v033.mjs',runtime==='bun'?['--compiler-only']:[])]:[]),
     item('library-first-teaching-and-routes','scripts/test-library-first.mjs'),
     item('current-lib-search-complete-index-regression','examples/lib-search/run.mjs'),
     item('live-agent-trace-evaluator','scripts/test-live-agent-trace-evaluation-v1.mjs'),
@@ -90,6 +92,8 @@ export function suiteCases(family,runtime='node',mirror='github') {
     ...[checkedChunkAdmissionCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),
     ...mixedModuleChecks,
     ...(current.jsonDerived?[item('json-derived-ci-routing','scripts/test-ci-json-derived-routing-v1.mjs',[],fixturePermissions)]:[]),
+    ...(current.cryptoAdditive?[item('crypto-additive-catalog-negatives','scripts/test-crypto-additive-overlay-v1.mjs'),
+      item('canonical-host-crypto-ordinary-source','scripts/test-canonical-host-crypto-v033.mjs',runtime==='bun'?['--compiler-only']:[])]:[]),
     item('current-v3-product-identity','scripts/current-release-identity.mjs'),
     item('current-complete-product-reopen-negatives',current.product,['--product','.', '--catalog-sha256',current.catalog,'--out','target/ci/current-product-controls'],fixturePermissions),
     item(current.jsonOverlay?'json-overlay-declared-notice-bytes':'current-original-license-reopen-negatives',current.license,current.jsonOverlay?['--product','.', '--catalog-sha256',current.catalog,'--mode','notices']:[]),

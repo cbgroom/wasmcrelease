@@ -7,7 +7,7 @@ import {isExactDeclaredNotice} from './declared-thirdparty-notices.mjs';
 import {collectCurrentDeclaredThirdPartyNotices} from './current-license-policy-v3.mjs';
 import {collectCurrentDeclaredThirdPartyNoticesV4} from './current-license-policy-v4.mjs';
 import {checkedCurrentCatalog,currentProductPaths,currentProductReader,hash,pinnedCurrentCatalog} from './current-lib-release-v3.mjs';
-import {verifyPublicJsonOverlayPinned} from './json-overlay-public-v1.mjs';
+import {verifyCurrentOverlayPinned} from './crypto-additive-overlay-v1.mjs';
 import {collectFrozenV030Notices} from './frozen-v030-notices-v1.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -101,10 +101,10 @@ const cohortBytes=await readDeclared(selected.cohort.path);
 assert.equal(cohortBytes.length,selected.cohort.bytes);assert.equal(hash(cohortBytes),selected.cohort.sha256);
 const cohortSchema=JSON.parse(cohortBytes).schema;
 let declaredNotices;
-if(['wasmc.json-overlay-cohort/v1','wasmc.json-derived-overlay-cohort/v1'].includes(cohortSchema)) {
+if(['wasmc.json-overlay-cohort/v1','wasmc.json-derived-overlay-cohort/v1','wasmc.crypto-additive-overlay-cohort/v1'].includes(cohortSchema)) {
   const {catalog,sha256}=pinnedCurrentCatalog(catalogBytes);
   const readProduct=currentProductReader(root);
-  verifyPublicJsonOverlayPinned(catalogBytes,sha256,readProduct,currentProductPaths(root));
+  verifyCurrentOverlayPinned(catalogBytes,sha256,readProduct,currentProductPaths(root));
   const rootLicense=await readDeclared('LICENSE');
   const licensePin={path:'LICENSE',bytes:rootLicense.length,sha256:hash(rootLicense)};
   const noticeManifest=await readDeclared('licenses/dependency-notices-v3.json');

@@ -17,6 +17,7 @@ import {historicalNoticeProductInputs} from './current-license-policy-v3.mjs';
 import {validateJsonDerivedSourceAdmission} from './json-derived-source-admission-v1.mjs';
 import {verifyMixedFromCatalog} from './mixed-current-product-v1.mjs';
 import {verifyPublicJsonOverlayPinned} from './json-overlay-public-v1.mjs';
+import {verifyCurrentOverlayPinned,verifyCryptoAdditiveOverlayPinned,cryptoOverlayPaths,priorRelease as cryptoPriorRelease,added as cryptoAdded} from './crypto-additive-overlay-v1.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const safe=p=>typeof p==='string'&&p.split('/').every(x=>x&&x!=='.'&&x!=='..')&&!p.includes('\\')&&!p.startsWith('/');
@@ -475,7 +476,7 @@ export function currentV3ProductInputsForVersion(version){
     ...(Number(version.split('.')[2])>=30?['scripts/ci-rust-search-recovery.mjs','admission/string-storage-v030.json','admission/string-text-v030/options-v2.json','admission/string-text-v030/previous-cohort-v1.json']:[]),
     ...(usesSuccessorCompilerCarrier(version)?['scripts/test-current-compiler-byte-boundary-v031.mjs','scripts/materialize-canonical-host-v031.mjs','scripts/test-canonical-host-capacity-v031.mjs']:[]),
     ...(Number(version.split('.')[2])>=31?['scripts/current-normal-core-sdk-quota-check.mjs','scripts/test-current-normal-core-sdk-quota-check.mjs','scripts/update-current-corelib.mjs','scripts/corelib-abi.mjs','scripts/test-current-string-support-v031.mjs','scripts/test-canonical-checked-results-v031.mjs','scripts/test-canonical-host-sdk-v031.mjs','scripts/test-canonical-host-import-demand-v031.mjs','scripts/mixed-current-product-v1.mjs','scripts/project-frozen-search-index-v1.mjs']:[]),
-    ...(['0.0.31','0.0.32'].includes(version)?['scripts/test-checked-chunk-admission-v031.mjs']:[]),
+    ...(['0.0.31','0.0.32','0.0.33'].includes(version)?['scripts/test-checked-chunk-admission-v031.mjs']:[]),
     ...(requiresCheckedChunkQualification(version)?['admission/checked-chunk-v0'+version.split('.')[2]+'.json']:[]),
     ...(Number(version.split('.')[2])>=28?['scripts/test-unit-result-match.mjs']:[]),
     ...(Number(version.split('.')[2])>=29?['scripts/test-canonical-checked-results.mjs']:[]),
@@ -490,6 +491,7 @@ export function currentProductVariant(catalogBytes,catalogSha256,read){
   if(schema==='wasmc.mixed-current-cohort/v1')return 'mixed';
   if(schema==='wasmc.json-overlay-cohort/v1')return 'json-overlay';
   if(schema==='wasmc.json-derived-overlay-cohort/v1')return 'json-derived';
+  if(schema==='wasmc.crypto-additive-overlay-cohort/v1')return 'crypto-additive';
   if(schema==='wasmc.public-current-refresh-cohort/v2')return 'v4';
   assert.ok(['wasmc.public-current-refresh-cohort/v1','wasmc.public-current-composition-cohort/v1'].includes(schema),'unknown candidate cohort schema');
   return 'v3';
@@ -497,6 +499,11 @@ export function currentProductVariant(catalogBytes,catalogSha256,read){
 export function currentProductInputsForVersion(version,variant){
   const base=currentV3ProductInputsForVersion(version);
   if(variant==='v3')return base;
+  if(variant==='crypto-additive'){assert.ok(/^0\.0\.(?:3[3-9]|[4-9][0-9]|[1-9][0-9]{2,})$/.test(version),'additive overlay requires successor version');
+    return [...currentProductInputsForVersion(version,'json-derived').filter(path=>path!=='scripts/test-ci-json-derived-routing-v1.mjs'),
+      ...Object.values(cryptoOverlayPaths),'scripts/crypto-additive-overlay-v1.mjs','scripts/build-crypto-additive-catalog-v1.mjs','scripts/test-crypto-additive-overlay-v1.mjs',
+      'scripts/test-canonical-host-crypto-v033.mjs','libspec/rust-policy.json',...['adapter.rs','delta.rs','lib.json','lib.wit'].map(file=>cryptoAdded.source+'/'+file),
+      ...['Cargo.lock','notices-input.json','refresh-receipt.json','rust-policy.projection.json'].map(file=>'admission/crypto-002-authoring/'+file)];}
   if(variant==='json-overlay'||variant==='json-derived'){assert.ok(/^0\.0\.(?:3[1-9]|[4-9][0-9]|[1-9][0-9]{2,})$/.test(version),'JSON overlay requires successor version');return [...base.filter(path=>!['admission/current-product-v3.json','admission/current-refresh-cohort-v2.json','catalog/current-v3-license-policy.json'].includes(path)),
     'admission/json-overlay-cohort-v1.json','admission/json-overlay-prior-catalog-v1.json','admission/json-overlay-prior-index-v1.json','scripts/json-overlay-public-v1.mjs','scripts/test-json-overlay-product-ci-v1.mjs',
     ...(variant==='json-derived'?['scripts/test-ci-json-derived-routing-v1.mjs']:[]),
@@ -567,7 +574,7 @@ export function currentCandidateClosure(candidate,read){
   if(candidate.current_catalog?.path!=='catalog/libs-current-v2.json'||hash(catalogBytes)!==candidate.current_catalog.sha256)throw Error('current catalog independent candidate pin');
   const catalog=checkedCurrentCatalog(catalogBytes,candidate.current_catalog.sha256);
   const variant=currentProductVariant(catalogBytes,candidate.current_catalog.sha256,exact);
-  if(variant==='json-derived')validateJsonDerivedSourceAdmission(candidate.derived_source_admission);
+  if(variant==='json-derived'||variant==='crypto-additive')validateJsonDerivedSourceAdmission(candidate.derived_source_admission);
   for(const path of currentProductInputsForVersion(candidate.version,variant))exact(path);
   validateCurrentCIProductInputs(candidate,read);
   if(catalog.version!==candidate.version)throw Error('current catalog release version drift');
@@ -575,7 +582,7 @@ export function currentCandidateClosure(candidate,read){
   if(compiler.schema!=='wasmc.current-compiler/v2'||compiler.version!==candidate.version||
      compiler.source_commit!==candidate.compiler_source_authority||compiler.source_branch!=='master')
     throw Error('canonical compiler source/version authority drift');
-  if(['0.0.31','0.0.32'].includes(candidate.version))
+  if(['0.0.31','0.0.32','0.0.33'].includes(candidate.version))
     validateCheckedChunkAdmission(JSON.parse(exact('admission/checked-chunk-v0'+candidate.version.split('.')[2]+'.json')),compiler,exact);
   const compatibility=JSON.parse(exact(currentCompatibilityPath(candidate.version)));
   assert.equal(compatibility.schema,'wasmc.core-compatibility/v1');assert.equal(compatibility.candidate_version,candidate.version);
@@ -604,7 +611,7 @@ export function currentCandidateClosure(candidate,read){
   assert.equal(compiler.active_compiler_versions,1);
   for(const pin of compiler.artifacts){const bytes=exact(pin.path);if(bytes.length!==pin.bytes||hash(bytes)!==pin.sha256)throw Error('compiler manifest artifact drift '+pin.path);}
   const verifier=variant==='mixed'?verifyMixedFromCatalog:variant==='v4'?verifyCurrentReleaseV4:verifyCurrentRelease;
-  const closure=(variant==='json-overlay'||variant==='json-derived')?verifyPublicJsonOverlayPinned(catalogBytes,candidate.current_catalog.sha256,exact,[...rows.keys()].filter(path=>path.startsWith('current-libs/'))):verifier(catalogBytes,candidate.current_catalog.sha256,exact,[...rows.keys()]);
+  const closure=(variant==='json-overlay'||variant==='json-derived'||variant==='crypto-additive')?verifyCurrentOverlayPinned(catalogBytes,candidate.current_catalog.sha256,exact,[...rows.keys()].filter(path=>path.startsWith('current-libs/'))):verifier(catalogBytes,candidate.current_catalog.sha256,exact,[...rows.keys()]);
   historicalNoticeProductInputs(JSON.parse(exact(catalog.cohort.path)),exact);
   return{...closure,compiler_manifest_sha256:hash(exact('current/compiler-release.json')),
     compiler_sha256:compiler.compiler.sha256,compiler_source_commit:compiler.source_commit,
@@ -622,6 +629,10 @@ const mixedCreationFlags={
 const jsonCreationFlags={'--json-operator-repo':'operatorRepo','--json-operator-commit':'operatorCommit','--json-operator-sha256':'operatorSha','--json-private-root':'privateRoot','--json-catalog-sha256':'catalogSha','--json-prior-catalog-sha256':'oldSha','--json-receipt-sha256':'receiptSha','--json-wit-tool':'witPath','--json-wit-tool-sha256':'witSha','--json-authority-commit':'commit'};
 const jsonDerivedCreationFlags={'--derived-json-operator-repo':'operatorRepo','--derived-json-operator-commit':'operatorCommit','--derived-json-operator-sha256':'operatorSha','--derived-json-private-root':'privateRoot','--derived-json-catalog-sha256':'catalogSha','--derived-json-prior-catalog-sha256':'oldSha','--derived-json-receipt-sha256':'receiptSha','--derived-json-wit-tool':'witPath','--derived-json-wit-tool-sha256':'witSha','--derived-json-authority-commit':'commit','--derived-json-producer':'producerPath','--derived-json-producer-sha256':'producerSha','--derived-json-source-repo':'sourceRepo','--derived-json-source-commit':'buildSource'};
 export async function currentCandidateArguments(argv){
+  if(argv[0]==='--retain-v032-catalog'){
+    assert.equal(argv.length,2,'one frozen v0.0.32 checkout required');
+    return {kind:'retain-v032-catalog',checkout:argv[1]};
+  }
   if(argv[0]==='--retain-v031-libs'){
     assert.equal(argv.length,2,'one frozen v0.0.31 checkout required');
     return {kind:'retain-v031-libs',checkout:argv[1]};
@@ -727,10 +738,48 @@ function retainV031Libs(repo,checkout,version,libSource){
     public_input_paths:retained.map(row=>row.path),derived:previous.derived_source_admission};
 }
 
+// This successor adds exactly one Root. Reopen the published v0.0.32 candidate
+// from its immutable tag, re-verify its catalog, require every retained public
+// Lib input to be byte-identical, and verify the additive catalog on top of it.
+function retainV032Catalog(repo,checkout,version,libSource){
+  assert.equal(version,'0.0.33');
+  assert.ok(isAbsolute(checkout),'absolute frozen checkout required');
+  const head=spawnSync('git',['-C',checkout,'rev-parse','HEAD'],{encoding:'utf8'});
+  assert.equal(head.status,0);assert.equal(head.stdout.trim(),'b83f5804d90f471e3284614ec398411d60876036');
+  const readOld=currentProductReader(checkout),readNew=currentProductReader(repo);
+  const bytes=readOld('channels/candidates/0.0.32.json');
+  assert.equal(hash(bytes),'28a6c7b7f7fb786b3297b05fc2fa9e3160895172f68440fd0a468a6f942b07d0');
+  const previous=JSON.parse(bytes);
+  assert.equal(previous.current_catalog.sha256,cryptoPriorRelease.catalog_sha256);
+  const before=readOld(previous.current_catalog.path);
+  verifyPublicJsonOverlayPinned(before,previous.current_catalog.sha256,readOld,currentProductPaths(checkout));
+  for(const [path,prior] of [[cryptoOverlayPaths.priorCatalog,previous.current_catalog.path],[cryptoOverlayPaths.priorIndex,'catalog/current-index-v2.json'],[cryptoOverlayPaths.priorRegistry,'libspec/registry.json']])
+    assert.deepEqual(readNew(path),readOld(prior),'prior public metadata copy: '+path);
+  const appended=new Set(['libspec/registry.json','libspec/rust-policy.json']);
+  const retained=previous.product_files.filter(row=>/^(?:current-libs|libspec|licenses|standard|sdk\/wasmc-core-runtime|admission\/json-overlay-)/.test(row.path)&&!appended.has(row.path));
+  for(const row of retained){
+    assert.equal(hash(readOld(row.path)),row.sha256,row.path);
+    assert.equal(hash(readNew(row.path)),row.sha256,row.path);
+  }
+  // The Rust policy may only gain the added Root's exact dependency specs.
+  const oldPolicy=JSON.parse(readOld('libspec/rust-policy.json')),newPolicy=JSON.parse(readNew('libspec/rust-policy.json'));
+  const deps=Object.keys(oldPolicy.dependencies??{});assert.ok(deps.length>0,'prior dependency specs');
+  assert.deepEqual({...newPolicy,dependencies:Object.fromEntries(deps.map(k=>[k,newPolicy.dependencies[k]]))},oldPolicy,'prior Rust policy retained');
+  const next=readNew(previous.current_catalog.path),nextSha=hash(next);
+  assert.equal(JSON.parse(next).package_authority_commit,libSource,'additive Root authority');
+  const closure=verifyCryptoAdditiveOverlayPinned(next,nextSha,readNew,currentProductPaths(repo));
+  return {catalog_sha256:nextSha,index_entries:closure.index_entries,
+    public_input_paths:retained.map(row=>row.path),derived:previous.derived_source_admission};
+}
+
 export async function createCurrentCandidate(repo,{compilerSource,libSource,version,currentOptions}){
   const mixed=currentOptions?.kind==='mixed'?await verifyCurrentCandidateMixed(repo,currentOptions):null;
   let jsonOverlay=null;
   let derivedSource=null;
+  if(currentOptions?.kind==='retain-v032-catalog'){
+    jsonOverlay=retainV032Catalog(repo,currentOptions.checkout,version,libSource);
+    derivedSource=jsonOverlay.derived;
+  }
   if(currentOptions?.kind==='retain-v031-libs'){
     jsonOverlay=retainV031Libs(repo,currentOptions.checkout,version,libSource);
     derivedSource=jsonOverlay.derived;
@@ -771,7 +820,7 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
   const catalogBytes=read('catalog/libs-current-v2.json'),catalog=checkedCurrentCatalog(catalogBytes,hash(catalogBytes));
   const variant=currentProductVariant(catalogBytes,hash(catalogBytes),read);
   if(mixed){assert.equal(variant,'mixed');assert.equal(mixed.qualification.catalog_sha256,hash(catalogBytes));}
-  if(jsonOverlay){assert.equal(variant,currentOptions.kind==='retain-v031-libs'?'json-derived':currentOptions.kind);assert.equal(jsonOverlay.catalog_sha256,hash(catalogBytes));}
+  if(jsonOverlay){assert.equal(variant,currentOptions.kind==='retain-v031-libs'?'json-derived':currentOptions.kind==='retain-v032-catalog'?'crypto-additive':currentOptions.kind);assert.equal(jsonOverlay.catalog_sha256,hash(catalogBytes));}
   const directories=['current','dist','package','examples/current','examples/base64','examples/agent-quickstart','examples/lib-search','examples/agent-start','standard','sdk','runtime',...((composed||mixed||jsonOverlay)?catalog.packages.map(row=>row.root):['current-libs']),'licenses',
     ...(Number(version.split('.')[2])>=29?['lib-releases/wasmc-json/0.0.7/root','lib-releases/wasmc-json/0.0.7/host']:[]),
     'skills',

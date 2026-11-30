@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCatalog } from './lib-catalog.mjs';
 import {verifyCurrentRelease,currentProductReader,currentProductPaths,pinnedCurrentCatalog} from './current-lib-release-v3.mjs';
-import {verifyPublicJsonOverlayPinned} from './json-overlay-public-v1.mjs';
+import {verifyCurrentOverlayPinned} from './crypto-additive-overlay-v1.mjs';
 import {witModel,selectedWitRoutes} from './current-wit-routes-v3.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -167,12 +167,12 @@ export function buildClosure() {
   const catalogPath='catalog/libs-current-v2.json';
   const catalogBytes=read(catalogPath),catalog=JSON.parse(catalogBytes);
   const readProduct=currentProductReader(root),paths=currentProductPaths(root);
-  const overlay=['0.0.31','0.0.32'].includes(catalog.version);
+  const overlay=['0.0.31','0.0.32','0.0.33'].includes(catalog.version);
   const admissionPath=overlay?catalog.cohort.path:'admission/current-product-v3.json';
   const pin=overlay?pinnedCurrentCatalog(catalogBytes).sha256:json(admissionPath).catalog_sha256;
   let closure;
   if(overlay){
-    const verified=verifyPublicJsonOverlayPinned(catalogBytes,pin,readProduct,paths);
+    const verified=verifyCurrentOverlayPinned(catalogBytes,pin,readProduct,paths);
     closure={package_routes:verified.packages,entries:verified.index_entries,
       api_routes:verified.index_entries-verified.packages};
   }else{

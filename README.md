@@ -1,7 +1,9 @@
-# WAsmC 0.0.32
+# WAsmC 0.0.33
 
-WAsmC 0.0.32 completes the Canonical Host table transaction call signature.
-The release retains JSON 0.2.4 for constructing values, applying ordered edits
+WAsmC 0.0.33 adds the import-free `wasmc-crypto` 0.0.2 Lib to the default
+catalog: SHA-2, HMAC, HKDF, AES-128-GCM and P-256 ECDH/ECDSA, usable from
+ordinary WAsmC through the Canonical Host SDK. The compiler, CoreLib and Host
+ABI are carried forward unchanged from 0.0.32. The release retains JSON 0.2.4 for constructing values, applying ordered edits
 and reading typed values from ordinary WAsmC and the Rust 2024 SDK. The
 compiler and Host tooling accept larger inputs. Selected fixed limits on
 ordinary collections and JSON operations have been removed. Execution memory
@@ -42,10 +44,10 @@ establish downloaded-consumer execution.
 
 Follow [Library-first discovery](skills/wasmc-lib-discovery/SKILL.md).
 The pinned catalog owns complete Roots, WIT, SDK views and dependency notices.
-Its 43 package routes and 289 API routes give 332 exact search entries.
+Its 44 package routes and 326 API routes give 370 exact search entries.
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950 --limit 8
 node examples/base64/run.mjs
 ```
 
@@ -81,4 +83,4 @@ capability. System Telemetry supports its declared Component resource view;
 ordinary-source direct resource methods remain unsupported. Client Foundation
 and Gateway remain incubating.
 
-See the [0.0.32 release notes](docs/RELEASE_V032.md) for the Canonical Host profiles and validation scope.
+See the [0.0.33 release notes](docs/RELEASE_V033.md) for the crypto Lib, its ordinary-source consumer and validation scope.

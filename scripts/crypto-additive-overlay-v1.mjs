@@ -178,3 +178,21 @@ function verifyPriorJsonDerived(priorCatalogBytes,readPrior,priorPaths){
 export function verifyCryptoAdditiveOverlayPinned(catalogBytes,catalogSha,read,productPaths){
   return verifyCryptoAdditiveOverlay({catalogBytes,catalogSha,read,productPaths});
 }
+
+// Consumer search is bound by the independently supplied catalog hash, exactly
+// as for the JSON overlay; the result never grants selection authority.
+export function searchCryptoAdditiveOverlay(catalogBytes,catalogSha,read,selection,offset=0,limit=64,productPaths){
+  verifyCryptoAdditiveOverlayPinned(catalogBytes,catalogSha,read,productPaths);
+  const catalog=checkedCurrentCatalog(catalogBytes,catalogSha),search=catalog.packages.find(p=>p.id==='wasmc-lib-search');
+  const index=pinned(catalog.index,read),caller=new CurrentSearchCaller(index,read(search.root+'/artifact.wasm'),read(search.root+'/core-abi.json'));
+  return {schema:'wasmc.public-current-lib-search/crypto-additive-v1',catalog_sha256:catalogSha,index_sha256:catalog.index.sha256,selection_authority:false,offset,limit,result:caller.search(selection,offset,limit)};
+}
+
+// One public-projection verifier for the source-free overlay variants, chosen
+// by the catalog's own pinned cohort schema.
+export function verifyCurrentOverlayPinned(catalogBytes,catalogSha,read,productPaths){
+  const catalog=checkedCurrentCatalog(catalogBytes,catalogSha),schema=parse(pinned(catalog.cohort,read)).schema;
+  if(schema==='wasmc.crypto-additive-overlay-cohort/v1')return verifyCryptoAdditiveOverlayPinned(catalogBytes,catalogSha,read,productPaths);
+  assert.ok(['wasmc.json-overlay-cohort/v1','wasmc.json-derived-overlay-cohort/v1'].includes(schema),'unsupported overlay cohort');
+  return verifyPublicJsonOverlayPinned(catalogBytes,catalogSha,read,productPaths);
+}
