@@ -1,7 +1,9 @@
 # wasmc-crypto 0.0.1 standalone Lib
 
-Task state: maintainer-qualified; public CI and formal standalone publication
-in progress. Base origin/main f961d37d (v0.0.31 is the published prod product;
+Task state: published. wasmc-crypto-v0.0.1 is a formal standalone release
+(release 463868985, tag object 0e717fae -> bc458cbe, latest=false; GitHub
+Latest stays v0.0.32). Receipts: qualification/formal-release.json and
+qualification/main-ci.json Base origin/main f961d37d (v0.0.31 is the published prod product;
 its tag v0.0.31 dereferences to d4e5eed3). This workstream releases one
 additive, independently versioned Lib (`wasmc-crypto-v0.0.1`, latest=false)
 and does not create, refreeze or promote a whole product version.
@@ -30,3 +32,15 @@ catalog/registry/LibSearch index needs a future whole-product version;
 qualified; (3) the public libspec refresh path should be restored or formally
 retired for the private Lib source authority; (4) LRIGIT remains on its own
 pinned release and is not changed here.
+
+Publication (2026-11-30): exact-commit CI 46479064696 passed 10/10 on attempt 2
+after GitHub dropped two macos-15 jobs before runner assignment; only those jobs
+were rerun. All six release assets matched local bytes on the draft and again
+anonymously; raw.githubusercontent and jsDelivr served identical Root bytes
+(jsDelivr briefly refused root/lib.json with its 50 MB package limit). The
+extracted bundle verifies 13/13 on Node 26.12.1 and Bun 1.3.14.
+
+Successor: ordinary WAsmC source cannot bind owned list payloads of result
+values, so 0.0.1 is not callable from ordinary source. Catalog admission moves to
+v0.0.33 with wasmc-crypto 0.0.2, which keeps every 0.0.1 function and adds -or
+forms plus byte/frame helpers; see CATALOG-ADMISSION.md.

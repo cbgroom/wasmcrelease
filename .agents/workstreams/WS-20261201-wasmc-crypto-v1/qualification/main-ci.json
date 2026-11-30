@@ -1,0 +1,193 @@
+{
+  "schema": "wasmc-crypto.main-ci/v1",
+  "accepted": true,
+  "commit": "bc458cbe71a187185449f50a1f1c49960bd4e230",
+  "workflow": "Crypto001 standalone Lib",
+  "run": "https://github.com/cbgroom/wasmcrelease/actions/runs/46479064696",
+  "attempt1": {
+    "conclusion": "failure",
+    "cause": "two macos-15 jobs cancelled by GitHub before runner assignment: \"The job was not acquired by Runner of type hosted even after multiple attempts\" with macOS arm64 capacity notices; no step ran",
+    "jobs": [
+      {
+        "id": 142061090063,
+        "name": "q1-wycheproof-openssl",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:50Z",
+        "completed_at": "2026-11-30T17:58:14Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142061090386,
+        "name": "verify node on ubuntu-24.04-arm",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:52Z",
+        "completed_at": "2026-11-30T17:58:07Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142061090498,
+        "name": "verify node on ubuntu-24.04",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:51Z",
+        "completed_at": "2026-11-30T17:58:08Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142061090523,
+        "name": "verify node on macos-15",
+        "conclusion": "cancelled",
+        "started_at": "2026-11-30T17:57:47Z",
+        "completed_at": "2026-11-30T19:05:45Z",
+        "runner_assigned": false
+      },
+      {
+        "id": 142061090584,
+        "name": "verify node on windows-11-arm",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:50Z",
+        "completed_at": "2026-11-30T17:58:31Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142061090599,
+        "name": "verify node on windows-2025",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:50Z",
+        "completed_at": "2026-11-30T17:58:22Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142061090635,
+        "name": "verify deno on ubuntu-24.04",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:51Z",
+        "completed_at": "2026-11-30T17:58:11Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142061090653,
+        "name": "rust component + core engines on ubuntu-24.04",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:51Z",
+        "completed_at": "2026-11-30T18:02:45Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142061090701,
+        "name": "rust component + core engines on macos-15",
+        "conclusion": "cancelled",
+        "started_at": "2026-11-30T17:57:48Z",
+        "completed_at": "2026-11-30T18:59:14Z",
+        "runner_assigned": false
+      },
+      {
+        "id": 142061090750,
+        "name": "verify bun on ubuntu-24.04",
+        "conclusion": "success",
+        "started_at": "2026-11-30T18:03:26Z",
+        "completed_at": "2026-11-30T18:03:42Z",
+        "runner_assigned": true
+      }
+    ]
+  },
+  "recovery": {
+    "method": "gh run rerun 46479064696 --failed after attempt 1 completed; reruns only failed/cancelled jobs on the same commit and workflow",
+    "checked_first": [
+      "run_attempt was 1 and status completed",
+      "no scheduled task or other maintainer rerun pending",
+      "macos-15 arm64 is a supported label (other workflows ran on it the same hour)"
+    ],
+    "source": "docs .agents/skills/release-integrity/references/release-critical-path.md: cancellation before runner assignment is infrastructure evidence; prefer targeted recovery"
+  },
+  "attempt2": {
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 142105688158,
+        "name": "rust component + core engines on macos-15",
+        "conclusion": "success",
+        "started_at": "2026-11-30T19:33:15Z",
+        "completed_at": "2026-11-30T19:49:22Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105688893,
+        "name": "verify node on macos-15",
+        "conclusion": "success",
+        "started_at": "2026-11-30T19:32:27Z",
+        "completed_at": "2026-11-30T19:32:52Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105690402,
+        "name": "verify node on ubuntu-24.04-arm",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:52Z",
+        "completed_at": "2026-11-30T17:58:07Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105691782,
+        "name": "verify node on ubuntu-24.04",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:51Z",
+        "completed_at": "2026-11-30T17:58:08Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105692277,
+        "name": "verify deno on ubuntu-24.04",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:51Z",
+        "completed_at": "2026-11-30T17:58:11Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105756426,
+        "name": "verify node on windows-11-arm",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:50Z",
+        "completed_at": "2026-11-30T17:58:31Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105777901,
+        "name": "q1-wycheproof-openssl",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:50Z",
+        "completed_at": "2026-11-30T17:58:14Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105785056,
+        "name": "verify node on windows-2025",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:50Z",
+        "completed_at": "2026-11-30T17:58:22Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105800471,
+        "name": "verify bun on ubuntu-24.04",
+        "conclusion": "success",
+        "started_at": "2026-11-30T18:03:26Z",
+        "completed_at": "2026-11-30T18:03:42Z",
+        "runner_assigned": true
+      },
+      {
+        "id": 142105801233,
+        "name": "rust component + core engines on ubuntu-24.04",
+        "conclusion": "success",
+        "started_at": "2026-11-30T17:57:51Z",
+        "completed_at": "2026-11-30T18:02:45Z",
+        "runner_assigned": true
+      }
+    ]
+  },
+  "local_supplement": "qualification/local-macos-supplement-main-bc458cbe.json (hosted_macos_15_substitution=false)",
+  "other_main_workflows_on_bc458cbe": {
+    "preexisting_failure": "scripts/validate-lib-refresh-v2-source.mjs rejects the source-free wasmc-json projection (\"authored Rust inventory must stay exactly four files\") since 774c8b21; reproduced identically on parent f17ebb35. Affects Current Lib source and generated-package qualification 46479065133, Public Host real file I/O 46479065072 and Public Host and Lib end-to-end 46479064849.",
+    "maintainer_suite_without_that_step": "scripts/validate-maintainer.sh minus validate-lib-refresh-v2-source passes on both f17ebb35 and bc458cbe (53 test assertions each, logs identical except timings)",
+    "macos_14_cancellations": "other workflows still target macos-14; GitHub reports \"The configuration macos-14-arm64-us-default is not supported\"; unrelated to this commit"
+  }
+}

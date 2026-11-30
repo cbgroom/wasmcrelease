@@ -2,7 +2,7 @@
   "schema": "wasmc-public-lib-release-workstream/v1",
   "task_id": "WS-20261201-wasmc-crypto-v1",
   "owner": "claude-session-019DDjVhRJkJSYjDEMJXuyjU",
-  "state": "qualified-pending-public-ci",
+  "state": "published",
   "base": "f961d37d4d38cf1a8909b34f2f1091e2079247fe",
   "release_tag": "wasmc-crypto-v0.0.1",
   "scope": [
@@ -20,7 +20,13 @@
     "no LRIGIT Core, production route, push service, real VAPID key or subscription",
     "no private compiler source publication; producer built from admitted Source 05696756 in maintainer custody"
   ],
-  "lib": { "id": "wasmc-crypto", "version": "0.0.1", "profile": "value", "apis": 16, "imports": 0 },
+  "lib": {
+    "id": "wasmc-crypto",
+    "version": "0.0.1",
+    "profile": "value",
+    "apis": 16,
+    "imports": 0
+  },
   "identities": {
     "root_manifest_sha256": "ee96bd4f0d9777306efcb40f39450fced5fce46e896efbdf5997387ecc782ec8",
     "root_inventory_sha256": "0f78759436faa43a98be1b57aa826497ebcbedf0d23d11001c90ee00c182b8a6",
@@ -41,7 +47,18 @@
     "core_wasmtime_49_0_2": "25 checks",
     "pyca_cryptography_46_0_3_bidirectional": "128/128 + RFC 8291 oracle",
     "libressl_3_3_6_cli": "Verified OK, tamper rejected",
-    "public_ci": "pending"
+    "public_ci": "https://github.com/cbgroom/wasmcrelease/actions/runs/46479064696 attempt 2: 10/10 success (attempt 1 lost two macos-15 jobs before runner assignment; targeted rerun)"
   },
-  "formal_release": null
+  "formal_release": {
+    "tag": "wasmc-crypto-v0.0.1",
+    "tag_object": "0e717fae569e7fe6943f75d0603f490cfbbd01ce",
+    "commit": "bc458cbe71a187185449f50a1f1c49960bd4e230",
+    "release_id": 463868985,
+    "url": "https://github.com/cbgroom/wasmcrelease/releases/tag/wasmc-crypto-v0.0.1",
+    "published_at": "2026-11-30T19:55:32Z",
+    "latest": false,
+    "github_latest_after": "v0.0.32",
+    "receipt": "qualification/formal-release.json"
+  },
+  "successor": "wasmc-crypto 0.0.2 (ordinary-source forms) is prepared in WS-20261201-v033-crypto-catalog-release for catalog admission in v0.0.33"
 }
