@@ -50,6 +50,7 @@ const currentCatalog=readProductJson('catalog/libs-current-v2.json');
 const cohortSchema=readProductJson(currentCatalog.cohort.path).schema;
 const variantBySchema=new Map([
   ['wasmc.json-derived-overlay-cohort/v1','json-derived'],
+  ['wasmc.crypto-additive-overlay-cohort/v1','crypto-additive'],
   ['wasmc.json-overlay-cohort/v1','json-overlay'],
   ['wasmc.mixed-current-cohort/v1','mixed'],
   ['wasmc.public-current-refresh-cohort/v2','v4'],

@@ -48,13 +48,29 @@ critical path says to retain such a generic-check rejection and diagnose the
 variant mismatch. v0.0.32 shipped under the same rule. It stays a recorded,
 unrelaxed failure.
 
+## Candidate
+
+The additive catalog (d30b4a68, 44 Roots, 326 API routes, 370 entries) and
+the ordinary-source consumer test are committed. The compiler and its
+carriers are byte-identical to v0.0.32; version-bound profiles, admissions,
+the Std fixture and build custody moved to 0.0.33, and the source-free
+compiler qualification was re-run (30 runs, Node/Bun/Deno, 6 rejections).
+The v0.0.33 candidate reopens the v0.0.32 tag, requires all retained public
+Lib inputs byte-identical and verifies the overlay:
+channels/candidates/0.0.33.json sha256 d4feaa4eb39f4ea36643d2dc3eadfa5d7c407f141e669eca58a03bf1f973927e, product set fd42358ca408d6e36e74d38a332ba59eed10c6cfd6a85503dc0c748aac09055f.
+
+Local CI families on the frozen tree: candidate 20/20, compatibility 4/4.
+Integrity: validate-maintainer.sh fails on the recorded baseline defect
+(identical on the v0.0.32 tag); the fresh-agent score is 95 only because
+SHA256SUMS is refreshed at the prod rehearsal, as for v0.0.32.
+
+Stage projections are in candidate view. The stale candidate digests in the
+copyable verify commands (inherited from v0.0.31) now name the real candidate.
+
 ## Next
 
-1. Additive-Lib catalog overlay on the v0.0.32 json-derived catalog: new
-   cohort and verifier that require every existing package and index entry
-   byte-identical and admit exactly wasmc-crypto 0.0.2.
-2. Commit the Root under current-libs/wasmc-crypto/0.0.2, the authoring in
-   libspec/wasmc-crypto, and the ordinary App fixture with a test that
-   recompiles through the public SDK and re-executes the App.
-3. Version 0.0.33 identities, candidate freeze, dev/main/prod stages, full
-   consumer, LibSearch and Native CI, Pi pair gate, publication and readback.
+1. dev.1 stage, prerelease, then normal consumer (dev tag), LibSearch and
+   Native CI. Use only the documented same-label targeted recovery for
+   unassigned macOS jobs.
+2. main.1 with consumer evidence; prod rehearsal with refreshed integrity;
+   Pi controlled pair and independent review; tag, publish, read back.

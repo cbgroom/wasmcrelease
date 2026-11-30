@@ -1,15 +1,17 @@
 {
   "schema": "wasmc.release-lib-route-readiness/v1",
   "route": "release-lib-route-readiness",
-  "request": "does this v0.0.32 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
+  "request": "does this v0.0.33 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
   "product": {
-    "version": "0.0.32",
-    "package_routes": 43,
-    "api_routes": 289,
+    "version": "0.0.33",
+    "package_routes": 44,
+    "api_routes": 326,
     "candidate_extras": 0,
-    "formal_release_ready": true,
-    "blocking_conditions": [],
-    "index_entries": 332
+    "formal_release_ready": false,
+    "blocking_conditions": [
+      "public consumer qualification and formal publication pending"
+    ],
+    "index_entries": 370
   },
   "active_search": {
     "identity": "wasmc:lib-search@0.6.0",
@@ -21,16 +23,16 @@
       "admitted_before_freeze": false
     },
     "api_routes": 3,
-    "lifecycle_status": "prod-view"
+    "lifecycle_status": "candidate-view"
   },
   "lifecycle_authority": {
     "current_release": "release.json",
     "stages": "channels/dev.json, channels/main.json, channels/prod.json",
     "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-    "status": "prod-view"
+    "status": "candidate-view"
   },
   "valid_resolution_count": 1,
-  "only_valid_closure": "Verify the exact 43 Roots, 289 API routes and 332 catalog entries, read the channel authorities and verify the final commit/tree controlled-pair-v1 receipt and independent review. This projection covers product route closure.",
+  "only_valid_closure": "Verify the exact 44 Roots, 326 API routes and 370 catalog entries, read the channel authorities and verify the final commit/tree controlled-pair-v1 receipt and independent review. This projection covers product route closure.",
   "forbidden_shortcuts": [
     "treat admission as release",
     "infer lifecycle state from product presence or an admission snapshot",
@@ -49,11 +51,11 @@
   "check_commands": [
     "node scripts/lib-route-closure.mjs --check",
     "node scripts/current-compiler-integrity.mjs --require-qualification",
-    "node scripts/release-candidate.mjs verify channels/candidates/0.0.32.json --candidate-sha256 a379b7b61ce6070ee3dafc7b802d93c53915b8b0eef013b2c7f95124fefd4578"
+    "node scripts/release-candidate.mjs verify channels/candidates/0.0.33.json --candidate-sha256 d4feaa4eb39f4ea36643d2dc3eadfa5d7c407f141e669eca58a03bf1f973927e"
   ],
   "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
   "current_product": {
-    "version": "0.0.32",
+    "version": "0.0.33",
     "compiler": {
       "path": "current/wasmc_compiler.wasm",
       "bytes": 2034567,
@@ -64,18 +66,18 @@
       "source_free_qualification": {
         "path": "current/qualification.json",
         "bytes": 25350,
-        "sha256": "bd2e8feea9e6e042cf24fbdd91dc07539fb48433ea8f94098fa0b16a132aad9c",
+        "sha256": "5eb23d72ba42771d69e4c8c609a820f70b27c787aade7da3e1ad7e4780e772f9",
         "accepted": true,
         "runs": 30,
         "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
-        "product_manifest_sha256": "4a69463d685f17f23f04b66011678bb35dc0080a6506e8d04ca007ad141e43ec",
+        "product_manifest_sha256": "cc16cb94a1e3cb3701cfef817961e39965f46471b753ec59c65bdde46870077e",
         "not_whole42_Q0": true,
         "not_controlled_model_pair_qualification": true
       }
     },
     "catalog": {
       "path": "catalog/libs-current-v2.json",
-      "sha256": "6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d",
+      "sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
       "package_routes": 43,
       "api_routes": 289,
       "entries": 332
@@ -98,7 +100,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": true
+      "released": false
     },
     "qualification": {
       "kind": "verified-derived-json-overlay",
@@ -107,19 +109,19 @@
       "imported_root": "wasmc-json@0.2.4",
       "fresh_full_q0": false,
       "current_source_custody_verified": true,
-      "authority": "channels/candidates/0.0.32.json",
+      "authority": "channels/candidates/0.0.33.json",
       "operator_receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
-      "rule": "All 43 exact Lib Roots reuse the published v0.0.31 bytes and their original admitted producer."
+      "rule": "The 43 v0.0.33 Lib Roots are byte-identical to the published v0.0.33 catalog; wasmc-crypto 0.0.2 is the one additive Root."
     },
     "lifecycle": {
-      "status": "prod-rehearsal-view",
+      "status": "candidate-view",
       "authority": "release.json and channels/prod.json",
-      "rule": "This tree is the final production rehearsal. Exact-tree Pi qualification and formal publication are required before it is the public release."
+      "rule": "This successor candidate is pending public consumer qualification and formal publication."
     }
   },
   "pending_candidate_verification": {
-    "path": "channels/candidates/0.0.32.json",
-    "candidate_sha256": "28a6c7b7f7fb786b3297b05fc2fa9e3160895172f68440fd0a468a6f942b07d0",
+    "path": "channels/candidates/0.0.33.json",
+    "candidate_sha256": "d4feaa4eb39f4ea36643d2dc3eadfa5d7c407f141e669eca58a03bf1f973927e",
     "status": "verified-exact-frozen-candidate",
     "rule": "Use this complete independent candidate SHA256; stage promotions must preserve its product set."
   },
@@ -130,7 +132,7 @@
     "imported_root": "wasmc-json@0.2.4",
     "fresh_full_q0": false,
     "current_source_custody_verified": true,
-    "authority": "channels/candidates/0.0.32.json",
+    "authority": "channels/candidates/0.0.33.json",
     "operator_receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
     "rule": "JSON 0.2.4 was reproduced byte-for-byte from the pinned producer. Release preflight checked the complete current Root inventory."
   }

@@ -8,42 +8,42 @@
     "rule": "Root qualification, runtime execution, admission, release, discovery, installation and Host authority are independent."
   },
   "release": {
-    "version": "0.0.32",
-    "tag": "v0.0.32",
+    "version": "0.0.33",
+    "tag": "v0.0.33",
     "lifecycle_authority": "release.json and channels/prod.json",
-    "published": true
+    "published": false
   },
   "route_closure": {
     "authority": "catalog/lib-route-closure.json",
-    "release_packages": 43,
-    "package_routes": 43,
-    "api_routes": 289,
-    "entries": 332,
+    "release_packages": 44,
+    "package_routes": 44,
+    "api_routes": 326,
+    "entries": 370,
     "candidate_extras": 0,
     "exact": true,
     "public_release_admission": false
   },
   "inventory": {
-    "packages": 43,
+    "packages": 44,
     "Root_Q0_qualified": 42,
     "native_source_packages": 17,
-    "admitted": 43,
-    "released": 43,
-    "discoverable": 43,
-    "installable": 43,
-    "install_catalog_release": "v0.0.32",
-    "install_catalog_packages": 43,
+    "admitted": 0,
+    "released": 0,
+    "discoverable": 0,
+    "installable": 0,
+    "install_catalog_release": "v0.0.33",
+    "install_catalog_packages": 44,
     "inventory_is_unified": true
   },
   "type_position_authority": {
     "schema": "wasmc.release-agent-capabilities/v1",
-    "product_release": "v0.0.32",
+    "product_release": "v0.0.33",
     "guidance_scope": {
-      "status": "included-in-v0.0.32",
+      "status": "included-in-v0.0.33",
       "included_in_product": true,
       "lifecycle_authority": "release.json and channels/prod.json",
-      "rule": "This is the final production capability projection. Exact-tree controlled-pair-v1 qualification, independent review and public release readback are separate evidence.",
-      "lifecycle_status": "prod-view"
+      "rule": "This is the v0.0.33 candidate capability projection. Exact-tree controlled-pair-v1 qualification, independent review and public release readback are separate evidence.",
+      "lifecycle_status": "candidate-view"
     },
     "decision_rule": "A type or feature is usable only at the exact admitted position below. WIT vocabulary, local values, Core lanes, Component profiles, Host bindings and public results are separate claims.",
     "alternative_rule": "Alternatives must preserve semantics. Numeric width or signedness, async behavior, identity, ordering, ownership and failure semantics may change only with explicit application proof; otherwise stop.",
@@ -72,7 +72,7 @@
         ]
       },
       "u64_ordinary_source": {
-        "status": "released",
+        "status": "qualified-product-capability",
         "positions": [
           "local",
           "parameter",
@@ -208,20 +208,20 @@
       "qualification_scope": "Immutable containing u64 implementation authority; current complete source and canonical master gates remain independent."
     },
     "release": {
-      "product": "v0.0.32",
+      "product": "v0.0.33",
       "lifecycle_authority": "release.json",
       "compiler_source_authority": "f5596196fa6115cdfe93339a92867b1139d45e4e",
       "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
       "ordinary_source_u64": "supported",
-      "reason": "The v0.0.32 compiler carries the qualified full-width ordinary-source u64 contract.",
-      "released": true,
-      "lifecycle_status": "prod-view"
+      "reason": "The v0.0.33 compiler carries the qualified full-width ordinary-source u64 contract.",
+      "released": false,
+      "lifecycle_status": "candidate-view"
     },
     "adjacent_type_decisions": {
-      "u32": "included in the v0.0.32 product compiler; no repair was required",
+      "u32": "included in the v0.0.33 product compiler; no repair was required",
       "char": "not implemented on the cited producer authority and not released; do not substitute arbitrary u32"
     },
-    "answer_rule": "When asked whether u64 is fixed or supported, report that producer master and the v0.0.32 product compiler both support it, then read release.json for the current published lifecycle stage. Do not infer async, map or char support.",
+    "answer_rule": "When asked whether u64 is fixed or supported, report that producer master and the v0.0.33 product compiler both support it, then read release.json for the current published lifecycle stage. Do not infer async, map or char support.",
     "producer_anchor_scope": "Immutable 566eff42 containing-u64 qualification; current canonical source and product build are bound separately."
   },
   "packages": [
@@ -248,10 +248,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -279,10 +279,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -310,10 +310,41 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
+      },
+      "lifecycle_authority": "release.json and channels/prod.json",
+      "stopping_conditions": []
+    },
+    {
+      "id": "wasmc-crypto",
+      "identity": "wasmc:crypto@0.0.2",
+      "version": "0.0.2",
+      "root": "current-libs/wasmc-crypto/0.0.2",
+      "profile": "value",
+      "delivery_kind": "wasm-core-component",
+      "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552",
+      "root_inventory_sha256": "3a3230fb2bdabe8eb9ff9e84085e99ecba36531bb247a1e5e1e27975366a28d8",
+      "catalog_bound": true,
+      "package_route_bound": true,
+      "api_routes": 37,
+      "api_routes_exact": true,
+      "indexed_identity": "wasmc-crypto@0.0.2",
+      "device_qualified": false,
+      "qualification": {
+        "Root_Q0": false,
+        "qualification_kind": "additive-refresh-root",
+        "fresh_full_q0": false,
+        "runtime_claim": "separate exact runtime receipts required"
+      },
+      "states": {
+        "qualified": true,
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -341,10 +372,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -372,10 +403,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -403,10 +434,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -434,10 +465,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -465,10 +496,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -496,10 +527,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -527,10 +558,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -558,10 +589,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -589,10 +620,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -620,10 +651,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -651,10 +682,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -682,10 +713,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -713,10 +744,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -744,10 +775,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -775,10 +806,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -806,10 +837,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -837,10 +868,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -871,10 +902,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -905,10 +936,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -939,10 +970,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -973,10 +1004,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -1004,10 +1035,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1038,10 +1069,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1072,10 +1103,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1106,10 +1137,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1140,10 +1171,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1174,10 +1205,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1208,10 +1239,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1242,10 +1273,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1276,10 +1307,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1310,10 +1341,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1344,10 +1375,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1378,10 +1409,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1412,10 +1443,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": [
@@ -1446,10 +1477,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -1477,10 +1508,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -1508,10 +1539,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -1539,10 +1570,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -1570,10 +1601,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []
@@ -1601,10 +1632,10 @@
       },
       "states": {
         "qualified": true,
-        "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "admitted": false,
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
       "stopping_conditions": []

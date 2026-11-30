@@ -1,27 +1,27 @@
 {
   "schema": "wasmc.lib-route-closure/v3",
   "authority_receipt": {
-    "path": "admission/json-overlay-cohort-v1.json",
-    "sha256": "fd38772b416009b5c23a98badf86f0954d93257a32d40d8599a3475fdfe1dce3"
+    "path": "admission/crypto-additive-cohort-v1.json",
+    "sha256": "b74a5f3e06bc011773d7326cd82f6b2e6f98d04ec8abf32278aa410fd17167ea"
   },
   "release": {
-    "version": "0.0.32",
-    "tag": "v0.0.32",
+    "version": "0.0.33",
+    "tag": "v0.0.33",
     "lifecycle_authority": "release.json and channels/dev.json, channels/main.json, channels/prod.json"
   },
   "catalog": {
     "path": "catalog/libs-current-v2.json",
-    "sha256": "6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d",
+    "sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
     "role": "current-product-catalog",
-    "package_routes": 43
+    "package_routes": 44
   },
   "search_index": {
     "path": "catalog/current-index-v2.json",
-    "sha256": "54cf07485ffe413f8da96352591d66a27d8b5b91ea49f9f544b61489b05b21cd",
+    "sha256": "34523a32ffc3a6a7e2628e42edab8dc6c3ee129f9db2a4bc800be0018673a8db",
     "active_identity": "wasmc:lib-search@0.6.0",
-    "entries": 332,
-    "package_routes": 43,
-    "api_routes": 289
+    "entries": 370,
+    "package_routes": 44,
+    "api_routes": 326
   },
   "release_bindings": [
     {
@@ -70,6 +70,22 @@
       "api_routes": 2,
       "api_routes_exact": true,
       "indexed_identity": "wasmc-compression@0.1.0",
+      "device_qualified": false
+    },
+    {
+      "id": "wasmc-crypto",
+      "identity": "wasmc:crypto@0.0.2",
+      "version": "0.0.2",
+      "root": "current-libs/wasmc-crypto/0.0.2",
+      "profile": "value",
+      "delivery_kind": "wasm-core-component",
+      "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552",
+      "root_inventory_sha256": "3a3230fb2bdabe8eb9ff9e84085e99ecba36531bb247a1e5e1e27975366a28d8",
+      "catalog_bound": true,
+      "package_route_bound": true,
+      "api_routes": 37,
+      "api_routes_exact": true,
+      "indexed_identity": "wasmc-crypto@0.0.2",
       "device_qualified": false
     },
     {
