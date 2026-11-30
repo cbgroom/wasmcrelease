@@ -1,0 +1,481 @@
+{
+  "schema": "wasmc.canonical-host-scoped-compiler/v1",
+  "package": "canonical-table-wire-v1",
+  "scope": "portable compiler and isolated Canonical Host fixture qualification",
+  "base": {
+    "repository": "cbgroom/wasmcrelease",
+    "tag": "v0.0.31",
+    "commit": "d4e5eed30ca2cf60250aaf0b61eb8bf6481c34b0"
+  },
+  "compiler_build": {
+    "profile": "checked-chunk-transfer-v1",
+    "source_commit": "b3005caa374708998283c7066972846ce1c317f6",
+    "source_tree": "063ef602c2a4ef5a476fc1e7d06e4da3e08c50bd",
+    "rustc": "1.99.1 (58cf8f9c3 2026-10-13)",
+    "target": "wasm32-unknown-unknown",
+    "locked": true,
+    "integrated_source": {
+      "commit": "f5596196fa6115cdfe93339a92867b1139d45e4e",
+      "tree": "22db1cf23a31bcab0ea78af7ea0bb434ec1823a1",
+      "strict_source_history_sha256": "5137f2fdd2d1395a52c84664cc21f4aae259908adb169d78a89f821dc02135bc",
+      "tracked_non_governance_tree_equal": true,
+      "cargo_lock_sha256": "64ba9e578232057d3f23615b46b6b747a96af987203aa4a1e0bdf3369b295a3f"
+    }
+  },
+  "license": {
+    "name": "WAsmC Research-Only Non-Commercial License 1.0",
+    "terms": {
+      "path": "LICENSE",
+      "bytes": 3823,
+      "sha256": "7bca2d5818178e0bc14546700d39bf113d15139b1c3b6d1e62f621d4a276d6e3"
+    },
+    "dependency_manifest": {
+      "path": "licenses/dependency-notices-v3.json",
+      "bytes": 303616,
+      "sha256": "cdc27945bedaf6efe19ecf284384904dae0f1fc137fb989f2fec12bb65cda06b"
+    },
+    "dependency_notices": [
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-001.txt",
+        "bytes": 245760,
+        "sha256": "66302f6dd71da97391ab2270d29b10e67bdbac6d7eb782bed043c2ff596ec5cc"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-002.txt",
+        "bytes": 245760,
+        "sha256": "0065cf38006c9a66a6c3ee9cbaf8db10422b1e5301d3c1d5132b7855e71f18ea"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-003.txt",
+        "bytes": 245760,
+        "sha256": "201dbac93dff17177b6379ee630b9658b4cec9cb9d46ce3982b3da87c4b740c8"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-004.txt",
+        "bytes": 245760,
+        "sha256": "c439e1a409b6f23d5797cec339403a0ffce97e9fcf2ae91d6a923c36d619bb76"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-005.txt",
+        "bytes": 245760,
+        "sha256": "04118f32afc6b2ce0fbfd559c56a78614016ab00167be2425c8c778fc7b064fe"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-006.txt",
+        "bytes": 8357,
+        "sha256": "aa6000805f56d3c6009ffa09dbe224083cf2e63e2498e1939deefe6ca7c43d9a"
+      }
+    ],
+    "rust_target_copyright": {
+      "path": "notices/COPYRIGHT-library.html",
+      "bytes": 1499465,
+      "sha256": "5647be074c8edf7339fd863055923a8fc80bc5610a8d4661ec3b767b9d392c27"
+    }
+  },
+  "facade": {
+    "path": "current/canonical-host.mjs",
+    "bytes": 6008,
+    "sha256": "c84d9ed5a792431b3e31ed039378256f6c7199d016f5c93ccb8a527d398cd143"
+  },
+  "compiler": {
+    "path": "wasmc_compiler.wasm",
+    "bytes": 2034567,
+    "sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9"
+  },
+  "profiles": {
+    "checked-results-v2": {
+      "base_profile": {
+        "path": "examples/current/canonical-checked-results-v2/checked-profile.json",
+        "bytes": 5391,
+        "sha256": "cbc5e4b61f1a713c107a892127441cb4275c95f4bc3cd0c3b78e242b88158049"
+      },
+      "activation_template": {
+        "path": "examples/current/canonical-checked-results-v2/activation.json",
+        "bytes": 868,
+        "sha256": "ca6390c1ce0c3ae2b33131bb412e8b28f49e3756860850ef54c1db6c70318eb9"
+      },
+      "activation_pins": {
+        "schema": "wasmc.canonical-host-activation/v1",
+        "domain": 17,
+        "root": {
+          "manifest_sha256": "be20f9443c091b77d60838add8a0a7e6a3a8b2fd8a246fa2355a8faca883fc61",
+          "artifact_sha256": "e2d4bb2f7e79cd3cdd5b35f9425fbd8d11e6158b6d015fcea938326922c08bbf",
+          "wit_sha256": "8cbfe2efa0a6d52a226a740750d28dbefeed448a63fae4e92517cc90ad83c88d",
+          "template_sha256": "9c967dd012c6de1ee02af2090b9ff27a70c825d827ee328606b1d682efc7bf43"
+        },
+        "entry_operation_selection": [],
+        "operation_selection": [
+          "service.invoke",
+          "table.response-len",
+          "table.response-drop"
+        ],
+        "cold_transfer": {
+          "sha256": "1a76edd8c3bd6828695d017520a34ae533d77bd9ebbb1c9422090e18515ad119",
+          "source_sha256": "343b220e14e2a7209f7420af7acaf43e9d86c512b9e0622032471cc176a35ed3"
+        }
+      },
+      "root": {
+        "manifest": {
+          "path": "lib-releases/wasmc-json/0.0.7/root/lib.json",
+          "bytes": 8610,
+          "sha256": "be20f9443c091b77d60838add8a0a7e6a3a8b2fd8a246fa2355a8faca883fc61"
+        },
+        "artifact": {
+          "path": "lib-releases/wasmc-json/0.0.7/root/artifact.wasm",
+          "bytes": 97363,
+          "sha256": "e2d4bb2f7e79cd3cdd5b35f9425fbd8d11e6158b6d015fcea938326922c08bbf"
+        },
+        "wit": {
+          "path": "lib-releases/wasmc-json/0.0.7/root/lib.wit",
+          "bytes": 2707,
+          "sha256": "8cbfe2efa0a6d52a226a740750d28dbefeed448a63fae4e92517cc90ad83c88d"
+        }
+      },
+      "entry": {
+        "wit": {
+          "path": "lib-releases/wasmc-json/0.0.7/host/entry/lib.wit",
+          "bytes": 7845,
+          "sha256": "b9986cc5188185e89915d60e9a0a9ac0b448372bc02d379784b7a71effcc4d53"
+        },
+        "executionAbi": {
+          "path": "lib-releases/wasmc-json/0.0.7/host/entry/execution-abi.json",
+          "bytes": 5205,
+          "sha256": "03c2bca5bdfd6174a021cfbc7ec12fe1183b39ed2f2a15623498b8c53c2e44c9"
+        },
+        "providerContract": {
+          "path": "lib-releases/wasmc-json/0.0.7/host/entry/provider-contract.json",
+          "bytes": 328,
+          "sha256": "f50cb2636d1f0072a7c01964335c4188ec1c797d96e49e62d2059349cfd02530"
+        },
+        "binding": {
+          "path": "lib-releases/wasmc-json/0.0.7/host/entry/binding.json",
+          "bytes": 6682,
+          "sha256": "3db4b5c10627cc9e81ea8372385cffa7e943e3e905859d1532c3d26e8f8204fe"
+        }
+      },
+      "operations": {
+        "wit": {
+          "path": "lib-releases/wasmc-json/0.0.7/host/operations/lib.wit",
+          "bytes": 7845,
+          "sha256": "b9986cc5188185e89915d60e9a0a9ac0b448372bc02d379784b7a71effcc4d53"
+        },
+        "executionAbi": {
+          "path": "lib-releases/wasmc-json/0.0.7/host/operations/execution-abi.json",
+          "bytes": 5205,
+          "sha256": "03c2bca5bdfd6174a021cfbc7ec12fe1183b39ed2f2a15623498b8c53c2e44c9"
+        },
+        "providerContract": {
+          "path": "lib-releases/wasmc-json/0.0.7/host/operations/provider-contract.json",
+          "bytes": 328,
+          "sha256": "f50cb2636d1f0072a7c01964335c4188ec1c797d96e49e62d2059349cfd02530"
+        },
+        "binding": {
+          "path": "lib-releases/wasmc-json/0.0.7/host/operations/binding.json",
+          "bytes": 4885,
+          "sha256": "b5eafa21fd2d80a31f4dbc695ef9721d7a89f3c1d9838ee8523d8d53bc46a797"
+        }
+      },
+      "prepared": {
+        "transfer": {
+          "path": "examples/current/canonical-checked-results-v2/prepared-transfer.wasm",
+          "bytes": 37500,
+          "sha256": "1a76edd8c3bd6828695d017520a34ae533d77bd9ebbb1c9422090e18515ad119"
+        },
+        "lib": {
+          "path": "examples/current/canonical-checked-results-v2/prepared-lib-core.wasm",
+          "bytes": 90704,
+          "sha256": "fa19d44a9371f787ef5b57aa3b4ac5b193d71d139922c7236733f9caabfbea18"
+        },
+        "CoreLib": {
+          "path": "current/lib_core.wasm",
+          "bytes": 84594,
+          "sha256": "8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e"
+        }
+      },
+      "template": {
+        "path": "examples/current/canonical-checked-results-v2/canonical-template.json",
+        "bytes": 52320,
+        "sha256": "9c967dd012c6de1ee02af2090b9ff27a70c825d827ee328606b1d682efc7bf43"
+      },
+      "cold_producer_source": {
+        "path": "examples/current/canonical-checked-results-v2/transfer.rs",
+        "bytes": 39219,
+        "sha256": "343b220e14e2a7209f7420af7acaf43e9d86c512b9e0622032471cc176a35ed3"
+      }
+    },
+    "table-transact": {
+      "base_profile": {
+        "path": "examples/current/canonical-host-v031/checked-chunk-profile.json",
+        "bytes": 4461,
+        "sha256": "15918125596eacda6e325f8f43c3017ac02a9316462621fa0ed22ebe3e861450"
+      },
+      "activation_template": {
+        "path": "examples/current/canonical-host-v031/app/activation.json",
+        "bytes": 735,
+        "sha256": "19ebfcba6110f483aa4279b979dd0cf51978306f3b1dbd7193f86c7e63158c07"
+      },
+      "activation_pins": {
+        "schema": "wasmc.canonical-host-activation/v1",
+        "domain": 17,
+        "root": {
+          "manifest_sha256": "07a15fe29afe16a058a26850672fc7b91a8e8301fcc8dda5d356a00adacaec7f",
+          "artifact_sha256": "eeb951756b8aa32115df8de3907fabc2ede385322bf1989d8ee0fc129f008ebd",
+          "wit_sha256": "2c12fb7ee9795183fce66264c35324ec55b5c93032ab77dd8a33dad32fa4f925",
+          "template_sha256": "9a7146580e8227612caaad59cb2da600a57ec787f4520dad050ceda168010538"
+        },
+        "entry_operation_selection": [],
+        "operation_selection": [
+          "table.transact"
+        ],
+        "cold_transfer": {
+          "sha256": "81a17bc5d28445922c0e2b7bdc90cb380d40c4fd4a5eafad3a8631671962ec89",
+          "source_sha256": "07e6d760158a8c4724d1552ebfe72f94f8b2041374d86e95e131e37a7acbd62e"
+        }
+      },
+      "root": {
+        "manifest": {
+          "path": "standard/wasmc-json/0.0.6/lib.json",
+          "bytes": 8643,
+          "sha256": "07a15fe29afe16a058a26850672fc7b91a8e8301fcc8dda5d356a00adacaec7f"
+        },
+        "artifact": {
+          "path": "standard/wasmc-json/0.0.6/artifact.wasm",
+          "bytes": 99374,
+          "sha256": "eeb951756b8aa32115df8de3907fabc2ede385322bf1989d8ee0fc129f008ebd"
+        },
+        "wit": {
+          "path": "standard/wasmc-json/0.0.6/lib.wit",
+          "bytes": 2275,
+          "sha256": "2c12fb7ee9795183fce66264c35324ec55b5c93032ab77dd8a33dad32fa4f925"
+        }
+      },
+      "entry": {
+        "wit": {
+          "path": "examples/current/canonical-host-v031/host/entry/lib.wit",
+          "bytes": 7845,
+          "sha256": "b9986cc5188185e89915d60e9a0a9ac0b448372bc02d379784b7a71effcc4d53",
+          "mode": "0644"
+        },
+        "executionAbi": {
+          "path": "examples/current/canonical-host-v031/host/entry/execution-abi.json",
+          "bytes": 5205,
+          "sha256": "03c2bca5bdfd6174a021cfbc7ec12fe1183b39ed2f2a15623498b8c53c2e44c9",
+          "mode": "0644"
+        },
+        "providerContract": {
+          "path": "examples/current/canonical-host-v031/host/entry/provider-contract.json",
+          "bytes": 328,
+          "sha256": "f50cb2636d1f0072a7c01964335c4188ec1c797d96e49e62d2059349cfd02530",
+          "mode": "0644"
+        },
+        "binding": {
+          "path": "examples/current/canonical-host-v031/host/entry/binding.json",
+          "bytes": 6682,
+          "sha256": "3db4b5c10627cc9e81ea8372385cffa7e943e3e905859d1532c3d26e8f8204fe",
+          "mode": "0644"
+        }
+      },
+      "operations": {
+        "wit": {
+          "path": "examples/current/canonical-host-v031/host/operations/lib.wit",
+          "bytes": 7845,
+          "sha256": "b9986cc5188185e89915d60e9a0a9ac0b448372bc02d379784b7a71effcc4d53",
+          "mode": "0644"
+        },
+        "executionAbi": {
+          "path": "examples/current/canonical-host-v031/host/operations/execution-abi.json",
+          "bytes": 5205,
+          "sha256": "03c2bca5bdfd6174a021cfbc7ec12fe1183b39ed2f2a15623498b8c53c2e44c9",
+          "mode": "0644"
+        },
+        "providerContract": {
+          "path": "examples/current/canonical-host-v031/host/operations/provider-contract.json",
+          "bytes": 328,
+          "sha256": "f50cb2636d1f0072a7c01964335c4188ec1c797d96e49e62d2059349cfd02530",
+          "mode": "0644"
+        },
+        "binding": {
+          "path": "examples/current/canonical-host-v031/host/operations/binding.json",
+          "bytes": 4885,
+          "sha256": "b5eafa21fd2d80a31f4dbc695ef9721d7a89f3c1d9838ee8523d8d53bc46a797",
+          "mode": "0644"
+        }
+      },
+      "prepared": {
+        "transfer": {
+          "path": "examples/current/canonical-host-v031/producer-assets/prepared-transfer.wasm",
+          "bytes": 36929,
+          "sha256": "81a17bc5d28445922c0e2b7bdc90cb380d40c4fd4a5eafad3a8631671962ec89",
+          "mode": "0644"
+        },
+        "lib": {
+          "path": "examples/current/canonical-host-v031/producer-assets/prepared-lib-core.wasm",
+          "bytes": 92553,
+          "sha256": "24fe10b0716260dbad6106da856143a98b9e190dfaeb1da16d0c5c0f6c11ee9a",
+          "mode": "0644"
+        },
+        "CoreLib": {
+          "path": "current/lib_core.wasm",
+          "bytes": 84594,
+          "sha256": "8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e",
+          "mode": "0644"
+        }
+      },
+      "template": {
+        "path": "examples/current/canonical-host-v031/producer-assets/canonical-template.json",
+        "bytes": 49901,
+        "sha256": "9a7146580e8227612caaad59cb2da600a57ec787f4520dad050ceda168010538",
+        "mode": "0644"
+      },
+      "fixture_source": {
+        "path": "examples/current/canonical-host-v031/app/ordinary.wasmc",
+        "bytes": 4102,
+        "sha256": "011041202dcd18b34504f535950508cc6defb157a979efa47c14559db5e8b3dc"
+      },
+      "fixture_descriptor": {
+        "path": "frame-descriptor.json",
+        "bytes": 23161,
+        "sha256": "0eb812fc6fab97e63bbcb1faa9569dbbe38a9f6c63aae6ede21fa0899f136d09"
+      },
+      "fixture_final_app": {
+        "path": "app.wasm",
+        "bytes": 268863,
+        "sha256": "36d80f135da555190a919c07841d6a1615fcf07bd08be577e375f941c07e2c8a"
+      },
+      "window_parameter_count": 1,
+      "result_parameter_count": 2
+    }
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 3823,
+      "sha256": "7bca2d5818178e0bc14546700d39bf113d15139b1c3b6d1e62f621d4a276d6e3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3445,
+      "sha256": "4b53a6e80f435d377ca96c0c85fc725908a1179de6fb82c6702aaf4a65f78683"
+    },
+    {
+      "path": "app.wasm",
+      "bytes": 268863,
+      "sha256": "36d80f135da555190a919c07841d6a1615fcf07bd08be577e375f941c07e2c8a"
+    },
+    {
+      "path": "evidence/checked-read-bun-compile-only.json",
+      "bytes": 428,
+      "sha256": "563fc0725154ca39ac03cb7bcf6a4f4f3073ea3a4afa969faf396b9b06ae9b5e"
+    },
+    {
+      "path": "evidence/checked-read-deno.json",
+      "bytes": 597,
+      "sha256": "18d24a579e59fed40c50246b9401679bc8fbee2ed9fd27848cb1f098bd691c2f"
+    },
+    {
+      "path": "evidence/checked-read.json",
+      "bytes": 597,
+      "sha256": "49d6cc1df35465517b8c8b1fd88403f91223dc123c88b5eaa0b2ca44105c5bf4"
+    },
+    {
+      "path": "evidence/isolated-host.json",
+      "bytes": 216,
+      "sha256": "2ce4a88c2fd5555a02c120cac987f0d96a6733014d1b0e6a03c8f0c5305acc69"
+    },
+    {
+      "path": "evidence/mcpgit-final.json",
+      "bytes": 420,
+      "sha256": "63b2e771f6b95cb1a3e6b3218371ee725e77514539c1577a6570bade0ec6a585"
+    },
+    {
+      "path": "evidence/producer-and-cold.json",
+      "bytes": 4737,
+      "sha256": "e5874fd9fdc061e6b0917a673f94fb2822b97ef22ed3deabca3887acafe9d2e3"
+    },
+    {
+      "path": "frame-descriptor.json",
+      "bytes": 23161,
+      "sha256": "0eb812fc6fab97e63bbcb1faa9569dbbe38a9f6c63aae6ede21fa0899f136d09"
+    },
+    {
+      "path": "notices/COPYRIGHT-library.html",
+      "bytes": 1499465,
+      "sha256": "5647be074c8edf7339fd863055923a8fc80bc5610a8d4661ec3b767b9d392c27"
+    },
+    {
+      "path": "notices/licenses/Apache-2.0.txt",
+      "bytes": 10280,
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    {
+      "path": "notices/licenses/BSD-2-Clause.txt",
+      "bytes": 1267,
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df"
+    },
+    {
+      "path": "notices/licenses/CC-BY-SA-4.0.txt",
+      "bytes": 20137,
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+    },
+    {
+      "path": "notices/licenses/GCC-exception-3.1.txt",
+      "bytes": 3320,
+      "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54"
+    },
+    {
+      "path": "notices/licenses/GPL-2.0-only.txt",
+      "bytes": 17642,
+      "sha256": "54b212ba1f97f6948fa5486239ab505dd820b02e50cbfd296b4062c8609a70af"
+    },
+    {
+      "path": "notices/licenses/GPL-3.0-or-later.txt",
+      "bytes": 34795,
+      "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2"
+    },
+    {
+      "path": "notices/licenses/ISC.txt",
+      "bytes": 730,
+      "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381"
+    },
+    {
+      "path": "notices/licenses/LLVM-exception.txt",
+      "bytes": 919,
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e"
+    },
+    {
+      "path": "notices/licenses/MIT.txt",
+      "bytes": 1078,
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+    },
+    {
+      "path": "notices/licenses/NCSA.txt",
+      "bytes": 1676,
+      "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630"
+    },
+    {
+      "path": "notices/licenses/OFL-1.1.txt",
+      "bytes": 4016,
+      "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd"
+    },
+    {
+      "path": "notices/licenses/Unicode-3.0.txt",
+      "bytes": 1995,
+      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443"
+    },
+    {
+      "path": "verify-isolated-host.mjs",
+      "bytes": 6062,
+      "sha256": "bbaae4df30f009a810e0b11afd27038fc7f47a2e200984b201d542d41d5c2b12"
+    },
+    {
+      "path": "verify-producer.mjs",
+      "bytes": 8109,
+      "sha256": "bb4e2958079f2ec1b232e38792f6f8c02af71f134fcfea6fae49c612e1062233"
+    },
+    {
+      "path": "wasmc_compiler.wasm",
+      "bytes": 2034567,
+      "sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9"
+    }
+  ]
+}
