@@ -1,0 +1,594 @@
+{
+  "schema": "wasmc.public-ci-suite/v1",
+  "label": "local-candidate-node",
+  "family": "candidate",
+  "runtime": "node",
+  "mirror": "github",
+  "source_commit": "73b307a38a624867cfb803a7ee9c5fe9306e8996",
+  "dirty": false,
+  "platform": "darwin",
+  "arch": "arm64",
+  "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+  "runtime_version": "v25.6.0",
+  "tests": [
+    {
+      "id": "current-compiler-byte-boundary",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-current-compiler-byte-boundary-v031.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 442,
+      "observation": {
+        "accepted": true,
+        "legacy_max": 2097152,
+        "legacy_plus_rejected": true,
+        "successor_previous_ceiling": 16777216,
+        "successor_plus_accepted": true,
+        "identity_import_and_invalid_module_rejected": true,
+        "integrity_prelude_version_boundaries": true
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "canonical-host-source-capacity",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-canonical-host-capacity-v031.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 1043,
+      "observation": {
+        "accepted": true,
+        "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+        "source_bytes": 16777216,
+        "activation_bytes": 16777216,
+        "modules": 8,
+        "compiler_carrier_bytes": 18811789,
+        "compiler_over_16m_accepted": true,
+        "plus_one_rejected": true,
+        "same_instance_recovery": true,
+        "scope": "padded existing fixture, not production"
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "checked-chunk-admission-contract",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-checked-chunk-admission-v031.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 37,
+      "observation": {
+        "accepted": true,
+        "synthetic_admission": true,
+        "negative_controls": 8,
+        "actual_admission": true,
+        "formal_release": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "crypto-additive-catalog-negatives",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-crypto-additive-overlay-v1.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 2636,
+      "observation": {
+        "accepted": true,
+        "cases": 11,
+        "rejected": 10,
+        "catalog_sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950"
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "canonical-host-crypto-ordinary-source",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-canonical-host-crypto-v033.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 6683,
+      "observation": {
+        "accepted": true,
+        "runtime": "node",
+        "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+        "frame_sha256": "8ff27b7fb27e98185e95ec29e2edc7e472069d008c9395f3226d0979bc7b8c45",
+        "compiled_frames": 2,
+        "rejection_then_recovery": true,
+        "app_sha256": "08033f65a8828afabf17fa23f148f13f2d54586f69584cda94e2bff28bedcbf4",
+        "re_merged": false,
+        "http_imports": 13,
+        "rounds": 4,
+        "requests": 252,
+        "same_instance": true,
+        "pending_zero": true,
+        "rfc8291_body_byte_exact": true,
+        "rfc8292_example_verified": true,
+        "live_platform_effects": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "current-v3-product-identity",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/current-release-identity.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 1194,
+      "observation": {
+        "accepted": true,
+        "version": "0.0.33",
+        "candidate": "channels/candidates/0.0.33.json",
+        "product_set_sha256": "242e110c2de21443140f73bd780970ebe24bd0d634b41362b18beb93582d73e0"
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "current-complete-product-reopen-negatives",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-json-overlay-product-ci-v1.mjs",
+          "--product",
+          ".",
+          "--catalog-sha256",
+          "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
+          "--out",
+          "target/ci/current-product-controls"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 1122,
+      "observation": {
+        "schema": "wasmc.public-crypto-additive-projection/v1",
+        "accepted": true,
+        "catalog_sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
+        "prior_catalog_sha256": "6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d",
+        "prior_closure": {
+          "schema": "wasmc.public-json-derived-projection/v1",
+          "accepted": true,
+          "catalog_sha256": "6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d",
+          "prior_catalog_sha256": "355bcc7cf6e006616f9e7938b9c5222d922ef76590e27db633e88c64036816c2",
+          "receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
+          "authority_commit": "f0166ba76b8613f6decd1ab7c362ca8a9cd90031",
+          "packages": 43,
+          "root_files": 823,
+          "index_entries": 332,
+          "private_provenance_verified": false,
+          "release": false
+        },
+        "added": {
+          "id": "wasmc-crypto",
+          "version": "0.0.2",
+          "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552",
+          "root_inventory_sha256": "3a3230fb2bdabe8eb9ff9e84085e99ecba36531bb247a1e5e1e27975366a28d8",
+          "refresh_receipt_sha256": "daffdba0273d2b5fcd26fc644666b0560ff3510b89a1fc37b09b34b1adf05fc8"
+        },
+        "packages": 44,
+        "root_files": 841,
+        "index_entries": 370,
+        "added_apis": 37,
+        "private_provenance_verified": false,
+        "release": false,
+        "mode": "product",
+        "scope": "public projection and declared bytes only; private Q0 and original notice provenance require separate candidate admission"
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "json-overlay-declared-notice-bytes",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-json-overlay-product-ci-v1.mjs",
+          "--product",
+          ".",
+          "--catalog-sha256",
+          "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
+          "--mode",
+          "notices"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 722,
+      "observation": {
+        "schema": "wasmc.public-crypto-additive-projection/v1",
+        "accepted": true,
+        "catalog_sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
+        "prior_catalog_sha256": "6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d",
+        "prior_closure": {
+          "schema": "wasmc.public-json-derived-projection/v1",
+          "accepted": true,
+          "catalog_sha256": "6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d",
+          "prior_catalog_sha256": "355bcc7cf6e006616f9e7938b9c5222d922ef76590e27db633e88c64036816c2",
+          "receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
+          "authority_commit": "f0166ba76b8613f6decd1ab7c362ca8a9cd90031",
+          "packages": 43,
+          "root_files": 823,
+          "index_entries": 332,
+          "private_provenance_verified": false,
+          "release": false
+        },
+        "added": {
+          "id": "wasmc-crypto",
+          "version": "0.0.2",
+          "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552",
+          "root_inventory_sha256": "3a3230fb2bdabe8eb9ff9e84085e99ecba36531bb247a1e5e1e27975366a28d8",
+          "refresh_receipt_sha256": "daffdba0273d2b5fcd26fc644666b0560ff3510b89a1fc37b09b34b1adf05fc8"
+        },
+        "packages": 44,
+        "root_files": 841,
+        "index_entries": 370,
+        "added_apis": 37,
+        "private_provenance_verified": false,
+        "release": false,
+        "declared_notice_files": 498,
+        "mode": "notices",
+        "scope": "public projection and declared bytes only; private Q0 and original notice provenance require separate candidate admission"
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "library-first-teaching-and-routes",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-library-first.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 1420,
+      "observation": {
+        "accepted": true,
+        "teaching_commands": 2,
+        "checked_hits": 5,
+        "negative_tests": 6,
+        "network_access": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "live-agent-trace-evaluator",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-live-agent-trace-evaluation-v1.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 27,
+      "observation": {
+        "accepted": true,
+        "schema": "wasmc.live-agent-trace-evaluation/v1",
+        "profiles": [
+          "general",
+          "status-query"
+        ],
+        "negative_signals": 10,
+        "terminal_answer_controls": 8
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "fresh-pi-two-model-cohort-contract",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-fresh-agent-learning-v1.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 40,
+      "observation": {
+        "accepted": true,
+        "schema": "wasmc.fresh-agent-learning/v3",
+        "cases": 6,
+        "rejects_single_model_claim": true,
+        "requires_exact_controlled_pair": true,
+        "rejects_split_pi_version": true,
+        "rejects_case_error": true,
+        "rejects_retry_over_budget": true,
+        "minimum_execution_evidence_controls": 8,
+        "protocol_binding_controls": 13
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "pi-pre-release-candidate-binding-contract",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-pi-pre-release-gate-v1.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 37,
+      "observation": {
+        "accepted": true,
+        "rejects_stale_rehearsal_commit_or_tree": true,
+        "rejects_candidate_or_product_drift": true,
+        "rejects_incomplete_pair": true,
+        "rejects_structural_or_white_box_failure": true,
+        "rejects_retry_or_wrong_first_answer": true,
+        "rejects_protocol_or_bound_artifact_drift": true,
+        "explicit_glm_single_model_accepted": true,
+        "single_model_negative_controls": 19,
+        "historical_pair_default_preserved": true,
+        "live_model_run": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "agent-quickstart-execution",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-agent-quickstart.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 846,
+      "observation": {
+        "accepted": true,
+        "schema": "wasmc.agent-quickstart/v1",
+        "routes": 10,
+        "pair": {
+          "accepted": true,
+          "source": "examples/agent-quickstart/pair.wasmc",
+          "core_bytes": 49,
+          "core_sha256": "55f3c7e3d09b564b89b8268299a69569a33b856b46405cb4c4dd51634afec84e",
+          "imports": [],
+          "exports": [
+            {
+              "name": "run",
+              "kind": "function"
+            }
+          ],
+          "call": "run(5, true)",
+          "result": [
+            1,
+            1
+          ]
+        },
+        "base64": {
+          "accepted": true,
+          "installed_root_verified": false,
+          "rounds": 256,
+          "explicit_drops": 1024,
+          "invalid_input_rejected": true,
+          "persistent_provider_memory_bytes": 1179648,
+          "package": "wasmc:std@1.5.2",
+          "apis": [
+            "wasmc:std@1.5.2/base64#try-encode-standard",
+            "wasmc:std@1.5.2/base64#try-decode-standard"
+          ],
+          "artifact_sha256": "f9eb082ac6bfeb0434453aef185341d5d809d0465f32ee6a7cefe89ae8457f69",
+          "import_module": "wasmc:lib/wasmc.lib_managed_object_heap@4.9.0",
+          "input_utf8": "abc",
+          "encoded_utf8": "YWJj",
+          "decoded_utf8": "abc"
+        },
+        "route_readiness": {
+          "formal_release_ready": false,
+          "candidate_extras": 0,
+          "lifecycle_authority": "release.json"
+        }
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "candidate-release-surface-model",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/validate-release-surfaces.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 699,
+      "observation": {
+        "accepted": true,
+        "schema": "wasmc.release-surfaces/v1",
+        "agent_capability_projection": "wasmc.release-agent-capabilities/v1",
+        "producer_capability_delta": "wasmc.producer-release-delta/v1",
+        "lib_ecosystem_control_plane": "wasmc.lib-ecosystem-control-plane/v3",
+        "consumer_surfaces": 6,
+        "extension_surfaces": 2,
+        "desktop_platforms": 6,
+        "required_desktop_platforms": 5,
+        "optional_desktop_platforms": [
+          "macos-x86_64"
+        ],
+        "validated_roots": 17,
+        "workflow_references": 24,
+        "performance_comparison": "same-platform-only",
+        "performance_hard_gate": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "candidate-agent-guidance",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-agent-guidance.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 42,
+      "observation": {
+        "accepted": true,
+        "release_tag": "v0.0.33",
+        "prod_tag": "v0.0.32",
+        "public_skills": 31,
+        "parent_edges": 28,
+        "negative_tests": 20
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "sdk-agent-routing",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/validate-sdk-agent-routes.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 26,
+      "observation": {
+        "accepted": true,
+        "schema": "wasmc-sdk-agent-routing/v1",
+        "host_sdk_status": "candidate",
+        "native_runtime_status": "incubating",
+        "component_skills": 3,
+        "status_queries": 3,
+        "capability_projection": "wasmc.release-agent-capabilities/v1",
+        "stale_api_names_rejected": 3,
+        "source_symbols_verified": 10,
+        "routes": {
+          "core_runtime": "sdk/wasmc-core-runtime/SKILL.md",
+          "host_sdk": "sdk/wasmc-host/SKILL.md",
+          "native_cli": "sdk/wasmc-native-compiler/SKILL.md",
+          "lightweight_embedding": "host/embedding/*"
+        }
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "lib-route-release-closure-negatives",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-lib-route-closure.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 1969,
+      "observation": {
+        "accepted": true,
+        "schema": "wasmc.lib-route-closure/v3",
+        "release_packages": 44,
+        "package_routes": 44,
+        "api_routes": 326,
+        "entries": 370,
+        "negative_tests": 6,
+        "public_release_admission": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "release-channel-promotion-negatives",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-release-channel.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 45,
+      "observation": {
+        "accepted": true,
+        "candidate_schema": "wasmc.release-product-candidate/v2",
+        "positive_transitions": 3,
+        "current_lifecycle_partition_controls": 4,
+        "current_CI_input_files": 94,
+        "current_CI_input_controls": 13,
+        "negative_tests": 32,
+        "publishes": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "current-release-version-and-qualification-contract",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-current-release-version.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 40,
+      "observation": {
+        "accepted": true,
+        "actual_current_receipt": true,
+        "legacy_schema_fixture": true,
+        "rejections": 37,
+        "whole_product_admission": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "agent-start-execution",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "examples/agent-start/run.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 64,
+      "observation": null,
+      "rust_test_summaries": []
+    }
+  ],
+  "accepted": true
+}

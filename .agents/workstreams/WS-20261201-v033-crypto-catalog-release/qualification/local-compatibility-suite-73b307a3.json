@@ -1,0 +1,117 @@
+{
+  "schema": "wasmc.public-ci-suite/v1",
+  "label": "local-compatibility-node",
+  "family": "compatibility",
+  "runtime": "node",
+  "mirror": "github",
+  "source_commit": "73b307a38a624867cfb803a7ee9c5fe9306e8996",
+  "dirty": false,
+  "platform": "darwin",
+  "arch": "arm64",
+  "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+  "runtime_version": "v25.6.0",
+  "tests": [
+    {
+      "id": "core-feature-probes-and-negatives",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-core-compatibility.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 32,
+      "observation": {
+        "accepted": true,
+        "host": {
+          "name": "node",
+          "version": "v25.6.0",
+          "v8": "14.1.146.11-node.19"
+        },
+        "features": {
+          "function-references": true,
+          "tail-call": true
+        },
+        "negative_tests": 6,
+        "supported_probe_oracle": 7
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "catalog-exact-resolution",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-lib-catalog.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 300,
+      "observation": {
+        "accepted": true,
+        "current_packages": 44,
+        "native_source_packages": 17,
+        "negative_tests": 10,
+        "selection": "unique exact complete-Root lock",
+        "network_access": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "install-no-clobber-and-faults",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/test-lib-install.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 15855,
+      "observation": {
+        "accepted": true,
+        "files_verified": 26,
+        "negative_tests": 17,
+        "numeric_and_nonerror_transport_rejections": 6,
+        "http_status_and_relative_path_verified": true,
+        "numeric_abort_maps_to_timeout": true,
+        "concurrent_single_winner": true,
+        "competing_directory_preserved": true,
+        "failed_stage_cleanup": true,
+        "network_access": false,
+        "companion_installed": false
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "compiler-expression-only",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/validate-current.mjs",
+          "--compile-only"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 722,
+      "observation": {
+        "accepted": true,
+        "runtime": "node",
+        "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+        "frozen_corpus_outputs": 30,
+        "expression_cases": 23,
+        "mode": "compile-only",
+        "managed_repeated_calls": null
+      },
+      "rust_test_summaries": []
+    }
+  ],
+  "accepted": true
+}
