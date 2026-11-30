@@ -292,8 +292,8 @@
       "status": "included-in-v0.0.32",
       "included_in_product": true,
       "lifecycle_authority": "release.json and channels/prod.json",
-      "rule": "This projection is the final local prod capability/lifecycle view. Exact channel/GLM single-model qualification and publisher readback remain separate authorities.",
-      "lifecycle_status": "candidate-view"
+      "rule": "This is the final production capability projection. Exact-tree controlled-pair-v1 qualification, independent review and public release readback are separate evidence.",
+      "lifecycle_status": "prod-view"
     },
     "decision_rule": "A type or feature is usable only at the exact admitted position below. WIT vocabulary, local values, Core lanes, Component profiles, Host bindings and public results are separate claims.",
     "alternative_rule": "Alternatives must preserve semantics. Numeric width or signedness, async behavior, identity, ordering, ownership and failure semantics may change only with explicit application proof; otherwise stop.",
@@ -464,8 +464,8 @@
       "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
       "ordinary_source_u64": "supported",
       "reason": "The v0.0.32 compiler carries the qualified full-width ordinary-source u64 contract.",
-      "released": false,
-      "lifecycle_status": "candidate-view"
+      "released": true,
+      "lifecycle_status": "prod-view"
     },
     "adjacent_type_decisions": {
       "u32": "included in the v0.0.32 product compiler; no repair was required",
@@ -555,7 +555,7 @@
           "admitted_before_freeze": false
         },
         "api_routes": 3,
-        "lifecycle_status": "candidate-view"
+        "lifecycle_status": "prod-view"
       },
       "lifecycle_authority": {
         "current_release": "release.json",
@@ -564,7 +564,7 @@
         "status": "prod-view"
       },
       "valid_resolution_count": 1,
-      "only_valid_closure": "Verify the exact42/247/289 candidate, read the channel authorities, then require the final local commit/tree GLM5.3 single-model receipt and independent review before publication. This projection proves complete product route closure only.",
+      "only_valid_closure": "Verify the exact 43 Roots, 289 API routes and 332 catalog entries, read the channel authorities and verify the final commit/tree controlled-pair-v1 receipt and independent review. This projection covers product route closure.",
       "forbidden_shortcuts": [
         "treat admission as release",
         "infer lifecycle state from product presence or an admission snapshot",
@@ -810,7 +810,7 @@
           "public-rust-host-sdk",
           "linux-explicit-generic-resource-acquisition"
         ],
-        "lifecycle_status": "candidate-view"
+        "lifecycle_status": "prod-view"
       }
     }
   },
