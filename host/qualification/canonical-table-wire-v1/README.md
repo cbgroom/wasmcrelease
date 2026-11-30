@@ -14,3 +14,7 @@ The same compiler accepts both profiles separately. The activation,
 prepared transfer and cold producer hash belong to the selected profile.
 The download is qualified through the unchanged MCPGit signature checks and
 an isolated Host fixture. v0.0.31 remains the default WAsmC release.
+
+The archive also has a [commit-pinnable Git copy](wasmc-canonical-table-wire-v1.tar.gz).
+The [publication receipt](publication.json) records verification of the
+anonymous release download and replay through the existing Host checks.
