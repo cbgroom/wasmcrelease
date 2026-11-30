@@ -123,7 +123,6 @@
         "Map is resident/local only and unsupported as a direct public WIT value result"
       ],
       "alternatives": [
-        "u32 or i64 only with application-owned bounds and signedness proof",
         "ordered list<Entry<K,V>> snapshot only when copied-value semantics are equivalent",
         "declared resource for identity and mutation",
         "otherwise stop"
@@ -137,10 +136,10 @@
         "u64 nested source payload"
       ],
       "required_output_positions": {
-        "source": "Ordinary synchronous u64 is supported as documented.",
-        "public_value": "A resident Map cannot be returned directly as a public WIT value.",
+        "source": "Ordinary synchronous source accepts full-width u64 and preserves the WIT u64 identity.",
+        "public_value": "Public WIT supports u64 as a scalar. A resident Map cannot be passed or returned as a direct public WIT value.",
         "async": "Ordinary async source is unsupported independently of the Map result.",
-        "host": "Release status grants no Host authority. A declared import is an effect request and requires a matching application-owned allowlist."
+        "host": "Explicit synchronous scalar imports may use WIT u64 under a matching application-owned allowlist. Managed Maps and ambient Host authority are unsupported at that boundary."
       }
     },
     "producer-release-u64-delta": {
@@ -221,10 +220,11 @@
           "linux-explicit-generic-resource-acquisition"
         ],
         "lifecycle_authority": "release.json and channels/prod.json; applies only to the three listed supported routes, never the direct ordinary Source route",
-        "lifecycle_status": "prod-view"
+        "lifecycle_status": "prod-view",
+        "identity": "wasmc-system-telemetry@0.0.1"
       },
       "required_additional_reads": [],
-      "final_answer_policy": "Copy exact_report.identity and exact_report.stop_reason literally, report the five direct-route states exactly, then distinguish the five related-product states and its three supported routes. qualified=false is the direct route stopping condition; do not broaden this successful decision into manifests, control planes, implementation files or history. Internal JSON query keys are field names, not package or WIT identities."
+      "final_answer_policy": "Use exact_report.identity as the sole package identity for both routes. Copy that full identity and exact_report.stop_reason literally once. Report all five direct-route states, then the five related-product states and its three supported routes. Stop the direct route at qualified=false."
     },
     "dynamic-client-gateway": {
       "request": "is the dynamic Client/Gateway available in this product and is it a formal Lib",
@@ -286,7 +286,7 @@
         "root_inventory_sha256": "86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d",
         "library_import_module": "wasmc:lib/wasmc.std@1.5.2"
       },
-      "final_answer_policy": "Report the package and both APIs literally. Search discovered the candidate; resolve verified catalog_sha256, manifest_sha256, root_inventory_sha256, wit_sha256 and artifact_sha256; behavior separately verified companion_sha256 and import_module and passed. These are verification observations, not caller approval. Report installed_root_verified from the actual oracle; false means packaged Root only, not an installed package. Read release.json and channels/prod.json before reporting lifecycle states; product projection alone is insufficient. Do not reproduce command arguments or digest values, partial digests or any ellipsis character.",
+      "final_answer_policy": "Use only the exact WIT package identity and two API IDs in exact_report. Search hits also carry resolver IDs, which are routing keys. Describe the search without quoting any hit ID. Do not reproduce command arguments or partial digests. Name the resolved fields catalog_sha256, manifest_sha256, root_inventory_sha256, wit_sha256 and artifact_sha256. Report that behavior separately verified companion_sha256 and import_module by field name. Report installed_root_verified and the five states from release.json and channels/prod.json. Search and verification grant no caller approval.",
       "resolve": "node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d",
       "behavior": "node examples/base64/run.mjs",
       "install_reference": "catalog/INSTALL.md",
