@@ -1,21 +1,21 @@
 {
   "schema": "wasmc.public-lib-catalog/v2",
-  "version": "0.0.32",
-  "package_authority_commit": "f0166ba76b8613f6decd1ab7c362ca8a9cd90031",
+  "version": "0.0.33",
+  "package_authority_commit": "6ab985bfc232dd5a26e83c80824c1823f439d271",
   "registry": {
     "path": "libspec/registry.json",
-    "bytes": 4454,
-    "sha256": "d672d94994cba018b7a50b106eecbbf1e9f0563e30ec68f4dcc1b97407728f54"
+    "bytes": 4534,
+    "sha256": "d8c3f1ae52dec724baf4fd2286f4dd6863cf141bb23d82a8ae3215f7ed282046"
   },
   "index": {
     "path": "catalog/current-index-v2.json",
-    "bytes": 80360,
-    "sha256": "54cf07485ffe413f8da96352591d66a27d8b5b91ea49f9f544b61489b05b21cd"
+    "bytes": 89436,
+    "sha256": "34523a32ffc3a6a7e2628e42edab8dc6c3ee129f9db2a4bc800be0018673a8db"
   },
   "cohort": {
-    "path": "admission/json-overlay-cohort-v1.json",
-    "bytes": 269,
-    "sha256": "fd38772b416009b5c23a98badf86f0954d93257a32d40d8599a3475fdfe1dce3"
+    "path": "admission/crypto-additive-cohort-v1.json",
+    "bytes": 626,
+    "sha256": "b74a5f3e06bc011773d7326cd82f6b2e6f98d04ec8abf32278aa410fd17167ea"
   },
   "packages": [
     {
@@ -441,6 +441,140 @@
           "path": "current-libs/wasmc-compression/0.1.0/references/agent-delta.json",
           "bytes": 317,
           "sha256": "658d0d901db905102b3afbef3004f15a565a3b82e01e12bc182c27daeb340adf"
+        }
+      ]
+    },
+    {
+      "id": "wasmc-crypto",
+      "version": "0.0.2",
+      "profile": "value",
+      "target": "wasm32-unknown-unknown",
+      "root": "current-libs/wasmc-crypto/0.0.2",
+      "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552",
+      "root_inventory_sha256": "3a3230fb2bdabe8eb9ff9e84085e99ecba36531bb247a1e5e1e27975366a28d8",
+      "wit_sha256": "81c0f50f59234ac3ddb27c2aee9eaaba314850f32a86a7d47acf5225f3bf1dad",
+      "wit_world": "crypto",
+      "source": {
+        "spec": {
+          "path": "libspec/wasmc-crypto/lib.json",
+          "bytes": 15193,
+          "sha256": "8d82be2c344ab718831ad59c8c9b2483a347dde51c1d62366c87d4388a7e9c1c"
+        },
+        "wit": {
+          "path": "libspec/wasmc-crypto/lib.wit",
+          "bytes": 4536,
+          "sha256": "81c0f50f59234ac3ddb27c2aee9eaaba314850f32a86a7d47acf5225f3bf1dad"
+        }
+      },
+      "views": [
+        "rust_component",
+        "rust_core"
+      ],
+      "delivery": {
+        "kind": "wasm-core-component",
+        "artifact": {
+          "path": "artifact.wasm",
+          "bytes": 115315,
+          "sha256": "6082e9be76cef36aaf0f6d2e0b5a1cf578eae2fce50a84a46c57c123c2288c24"
+        },
+        "component": {
+          "path": "component.wasm",
+          "bytes": 129045,
+          "sha256": "34e83778b103e91003c9f061ff99693383ba21f4fad12ef30b4677099e388a55"
+        },
+        "native_status": null,
+        "device_qualified": false
+      },
+      "files": [
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/LICENSE",
+          "bytes": 3823,
+          "sha256": "7bca2d5818178e0bc14546700d39bf113d15139b1c3b6d1e62f621d4a276d6e3"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/SKILL.md",
+          "bytes": 968,
+          "sha256": "b6db32690fa82c700ea440a2cf7568d9322c518c3b51ca079a58e33b0bfde3fa"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/artifact.wasm",
+          "bytes": 115315,
+          "sha256": "6082e9be76cef36aaf0f6d2e0b5a1cf578eae2fce50a84a46c57c123c2288c24"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/bindings/rust-component/Cargo.toml",
+          "bytes": 299,
+          "sha256": "2969e06522e3e6f834d8eec6b27aa3ea9a8d0d4465d316e4b012df78d9c9d430"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/bindings/rust-component/src/lib.rs",
+          "bytes": 638,
+          "sha256": "d761a019d0a994be13021aaa80584097eea2e49ad205d7a5f992b7b874f57a5e"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/bindings/rust-core/Cargo.toml",
+          "bytes": 161,
+          "sha256": "6ae24ebc583d865d0882ccdb631f0c90734e3b6923916bc4a9788d06ccb56e70"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/bindings/rust-core/src/lib.rs",
+          "bytes": 137484,
+          "sha256": "2df6069116b42f087053f72b1fcfbdcca7460ea869a21aa625487e5fec562ba6"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/component.wasm",
+          "bytes": 129045,
+          "sha256": "34e83778b103e91003c9f061ff99693383ba21f4fad12ef30b4677099e388a55"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/core-abi.json",
+          "bytes": 17145,
+          "sha256": "62ab1659949b27e31b4d7c4af30e1af15939b7b0cff55934a886052a692d9aac"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/lib.json",
+          "bytes": 6227,
+          "sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/lib.wit",
+          "bytes": 4536,
+          "sha256": "81c0f50f59234ac3ddb27c2aee9eaaba314850f32a86a7d47acf5225f3bf1dad"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/licenses/DEPENDENCY-NOTICES-001.txt",
+          "bytes": 245760,
+          "sha256": "5a24fb20459bf1b3fb3d779ffa270a1e672037702ce21e4b95de24fe8b7b8add"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/licenses/DEPENDENCY-NOTICES-002.txt",
+          "bytes": 245760,
+          "sha256": "c8d90f76538406ad5e825cd70139621d235b6580cb77fb4ccbb4ebc69865e77c"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/licenses/DEPENDENCY-NOTICES-003.txt",
+          "bytes": 245760,
+          "sha256": "5516dad29ab2d0d49dff662b6ca14b6d2b67279ae8f53c56bd0e5ac4a8a261a7"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/licenses/DEPENDENCY-NOTICES-004.txt",
+          "bytes": 245760,
+          "sha256": "3fa31b977e69c7648e375485970eff070f8431ae418e797f4a3a21b21720f2d7"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/licenses/DEPENDENCY-NOTICES-005.txt",
+          "bytes": 245760,
+          "sha256": "52a94681a238d279674c0f2f8be5281d5fcce86ab0de383bcb28535adf8c0bf6"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/licenses/DEPENDENCY-NOTICES-006.txt",
+          "bytes": 196869,
+          "sha256": "d36b53f0c37231636695efec12dab9f73b95fd0120a61c861e9c8feb3ca72da9"
+        },
+        {
+          "path": "current-libs/wasmc-crypto/0.0.2/references/agent-delta.json",
+          "bytes": 10586,
+          "sha256": "571b3625111958026b22ace1aa07e7fa794412645518a601457de9d85a2d76c2"
         }
       ]
     },

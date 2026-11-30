@@ -1,0 +1,437 @@
+package ordinary:crypto_app;
+interface api {
+ enum crypto_error {input_too_large,invalid_length,invalid_key,invalid_nonce,invalid_private_key,invalid_public_key,invalid_signature,authentication_failed}
+ record query_pair {name:string,value:string}
+ record header {name:string,value:list<u8>}
+ record request {method:string,path:string,parameters:list<query_pair>,query:list<query_pair>,headers:list<header>,body:list<u8>}
+ record response {status:u16,body:list<u8>}
+ run:func(req:request)->response {
+  if (req.path == "/sha256") {
+  let e0:list<u8> = list.new();
+  let f1:list<u8> = primitives::frame_field_or(req.body,0,e0);
+  let e2:list<u8> = list.new();
+  let r3:list<u8> = primitives::sha256_or(f1,e2);
+  if (r3.len() == 0) {return {status:422,body:r3};}
+  return {status:200,body:r3};
+  }
+  if (req.path == "/sha384") {
+  let e4:list<u8> = list.new();
+  let f5:list<u8> = primitives::frame_field_or(req.body,0,e4);
+  let e6:list<u8> = list.new();
+  let r7:list<u8> = primitives::sha384_or(f5,e6);
+  if (r7.len() == 0) {return {status:422,body:r7};}
+  return {status:200,body:r7};
+  }
+  if (req.path == "/sha512") {
+  let e8:list<u8> = list.new();
+  let f9:list<u8> = primitives::frame_field_or(req.body,0,e8);
+  let e10:list<u8> = list.new();
+  let r11:list<u8> = primitives::sha512_or(f9,e10);
+  if (r11.len() == 0) {return {status:422,body:r11};}
+  return {status:200,body:r11};
+  }
+  if (req.path == "/hmac") {
+  let e12:list<u8> = list.new();
+  let f13:list<u8> = primitives::frame_field_or(req.body,0,e12);
+  let e14:list<u8> = list.new();
+  let f15:list<u8> = primitives::frame_field_or(req.body,1,e14);
+  let e16:list<u8> = list.new();
+  let r17:list<u8> = primitives::hmac_sha256_or(f13,f15,e16);
+  if (r17.len() == 0) {return {status:422,body:r17};}
+  return {status:200,body:r17};
+  }
+  if (req.path == "/hmac_verify") {
+  let e18:list<u8> = list.new();
+  let f19:list<u8> = primitives::frame_field_or(req.body,0,e18);
+  let e20:list<u8> = list.new();
+  let f21:list<u8> = primitives::frame_field_or(req.body,1,e20);
+  let e22:list<u8> = list.new();
+  let f23:list<u8> = primitives::frame_field_or(req.body,2,e22);
+  let b24:result<bool,crypto_error> = primitives::hmac_sha256_verify(f19,f21,f23);
+  let v25:bool = match b24 {ok(value)=>value,err=>false};
+  let c26:u16 = match b24 {ok=>200,err=>422};
+  let mut o27:list<u8> = list.new();
+  if (v25) {o27.push(49);} else {o27.push(48);}
+  return {status:c26,body:o27};
+  }
+  if (req.path == "/hkdf") {
+  let e28:list<u8> = list.new();
+  let f29:list<u8> = primitives::frame_field_or(req.body,0,e28);
+  let e30:list<u8> = list.new();
+  let f31:list<u8> = primitives::frame_field_or(req.body,1,e30);
+  let e32:list<u8> = list.new();
+  let f33:list<u8> = primitives::frame_field_or(req.body,2,e32);
+  let u34:u32 = primitives::frame_u32_or(req.body,3,0);
+  let e35:list<u8> = list.new();
+  let r36:list<u8> = primitives::hkdf_sha256_or(f29,f31,f33,u34,e35);
+  if (r36.len() == 0) {return {status:422,body:r36};}
+  return {status:200,body:r36};
+  }
+  if (req.path == "/hkdf_extract") {
+  let e37:list<u8> = list.new();
+  let f38:list<u8> = primitives::frame_field_or(req.body,0,e37);
+  let e39:list<u8> = list.new();
+  let f40:list<u8> = primitives::frame_field_or(req.body,1,e39);
+  let e41:list<u8> = list.new();
+  let r42:list<u8> = primitives::hkdf_sha256_extract_or(f38,f40,e41);
+  if (r42.len() == 0) {return {status:422,body:r42};}
+  return {status:200,body:r42};
+  }
+  if (req.path == "/hkdf_expand") {
+  let e43:list<u8> = list.new();
+  let f44:list<u8> = primitives::frame_field_or(req.body,0,e43);
+  let e45:list<u8> = list.new();
+  let f46:list<u8> = primitives::frame_field_or(req.body,1,e45);
+  let u47:u32 = primitives::frame_u32_or(req.body,2,0);
+  let e48:list<u8> = list.new();
+  let r49:list<u8> = primitives::hkdf_sha256_expand_or(f44,f46,u47,e48);
+  if (r49.len() == 0) {return {status:422,body:r49};}
+  return {status:200,body:r49};
+  }
+  if (req.path == "/gcm_encrypt") {
+  let e50:list<u8> = list.new();
+  let f51:list<u8> = primitives::frame_field_or(req.body,0,e50);
+  let e52:list<u8> = list.new();
+  let f53:list<u8> = primitives::frame_field_or(req.body,1,e52);
+  let e54:list<u8> = list.new();
+  let f55:list<u8> = primitives::frame_field_or(req.body,2,e54);
+  let e56:list<u8> = list.new();
+  let f57:list<u8> = primitives::frame_field_or(req.body,3,e56);
+  let e58:list<u8> = list.new();
+  let r59:list<u8> = primitives::aes_gcm_encrypt_or(f51,f53,f55,f57,e58);
+  if (r59.len() == 0) {return {status:422,body:r59};}
+  return {status:200,body:r59};
+  }
+  if (req.path == "/gcm_decrypt") {
+  let e60:list<u8> = list.new();
+  let f61:list<u8> = primitives::frame_field_or(req.body,0,e60);
+  let e62:list<u8> = list.new();
+  let f63:list<u8> = primitives::frame_field_or(req.body,1,e62);
+  let e64:list<u8> = list.new();
+  let f65:list<u8> = primitives::frame_field_or(req.body,2,e64);
+  let e66:list<u8> = list.new();
+  let f67:list<u8> = primitives::frame_field_or(req.body,3,e66);
+  let b68:result<bool,crypto_error> = primitives::aes_gcm_authenticate(f61,f63,f65,f67);
+  let v69:bool = match b68 {ok(value)=>value,err=>false};
+  let c70:u16 = match b68 {ok=>200,err=>422};
+  if (c70 != 200) {let x:list<u8> = list.new();return {status:422,body:x};}
+  if (!v69) {let y:list<u8> = list.new();return {status:401,body:y};}
+  let e71:list<u8> = list.new();
+  let f72:list<u8> = primitives::frame_field_or(req.body,0,e71);
+  let e73:list<u8> = list.new();
+  let f74:list<u8> = primitives::frame_field_or(req.body,1,e73);
+  let e75:list<u8> = list.new();
+  let f76:list<u8> = primitives::frame_field_or(req.body,2,e75);
+  let e77:list<u8> = list.new();
+  let f78:list<u8> = primitives::frame_field_or(req.body,3,e77);
+  let e79:list<u8> = list.new();
+  let r80:list<u8> = primitives::aes_gcm_decrypt_or(f72,f74,f76,f78,e79);
+  return {status:200,body:r80};
+  }
+  if (req.path == "/p256_public") {
+  let e81:list<u8> = list.new();
+  let f82:list<u8> = primitives::frame_field_or(req.body,0,e81);
+  let e83:list<u8> = list.new();
+  let r84:list<u8> = primitives::p256_public_key_or(f82,e83);
+  if (r84.len() == 0) {return {status:422,body:r84};}
+  return {status:200,body:r84};
+  }
+  if (req.path == "/ecdh") {
+  let e85:list<u8> = list.new();
+  let f86:list<u8> = primitives::frame_field_or(req.body,0,e85);
+  let e87:list<u8> = list.new();
+  let f88:list<u8> = primitives::frame_field_or(req.body,1,e87);
+  let e89:list<u8> = list.new();
+  let r90:list<u8> = primitives::p256_ecdh_or(f86,f88,e89);
+  if (r90.len() == 0) {return {status:422,body:r90};}
+  return {status:200,body:r90};
+  }
+  if (req.path == "/sign") {
+  let e91:list<u8> = list.new();
+  let f92:list<u8> = primitives::frame_field_or(req.body,0,e91);
+  let e93:list<u8> = list.new();
+  let f94:list<u8> = primitives::frame_field_or(req.body,1,e93);
+  let e95:list<u8> = list.new();
+  let r96:list<u8> = primitives::p256_ecdsa_sign_or(f92,f94,e95);
+  if (r96.len() == 0) {return {status:422,body:r96};}
+  return {status:200,body:r96};
+  }
+  if (req.path == "/verify") {
+  let e97:list<u8> = list.new();
+  let f98:list<u8> = primitives::frame_field_or(req.body,0,e97);
+  let e99:list<u8> = list.new();
+  let f100:list<u8> = primitives::frame_field_or(req.body,1,e99);
+  let e101:list<u8> = list.new();
+  let f102:list<u8> = primitives::frame_field_or(req.body,2,e101);
+  let b103:result<bool,crypto_error> = primitives::p256_ecdsa_verify(f98,f100,f102);
+  let v104:bool = match b103 {ok(value)=>value,err=>false};
+  let c105:u16 = match b103 {ok=>200,err=>422};
+  let mut o106:list<u8> = list.new();
+  if (v104) {o106.push(49);} else {o106.push(48);}
+  return {status:c105,body:o106};
+  }
+  if (req.path == "/to_der") {
+  let e107:list<u8> = list.new();
+  let f108:list<u8> = primitives::frame_field_or(req.body,0,e107);
+  let e109:list<u8> = list.new();
+  let r110:list<u8> = primitives::p256_signature_to_der_or(f108,e109);
+  if (r110.len() == 0) {return {status:422,body:r110};}
+  return {status:200,body:r110};
+  }
+  if (req.path == "/from_der") {
+  let e111:list<u8> = list.new();
+  let f112:list<u8> = primitives::frame_field_or(req.body,0,e111);
+  let e113:list<u8> = list.new();
+  let r114:list<u8> = primitives::p256_signature_from_der_or(f112,e113);
+  if (r114.len() == 0) {return {status:422,body:r114};}
+  return {status:200,body:r114};
+  }
+  if (req.path == "/bytes") {
+  let e115:list<u8> = list.new();
+  let f116:list<u8> = primitives::frame_field_or(req.body,0,e115);
+  let e117:list<u8> = list.new();
+  let f118:list<u8> = primitives::frame_field_or(req.body,1,e117);
+  let r119:list<u8> = primitives::bytes_concat(f116,f118);
+  let e120:list<u8> = list.new();
+  let f121:list<u8> = primitives::frame_field_or(req.body,0,e120);
+  let e122:list<u8> = list.new();
+  let f123:list<u8> = primitives::frame_field_or(req.body,1,e122);
+  let r124:list<u8> = primitives::bytes_concat(f121,f123);
+  let u125:u32 = primitives::frame_u32_or(req.body,2,0);
+  let u126:u32 = primitives::frame_u32_or(req.body,3,0);
+  let e127:list<u8> = list.new();
+  let r128:list<u8> = primitives::bytes_slice_or(r124,u125,u126,e127);
+  let e130:list<u8> = list.new();
+  let f131:list<u8> = primitives::frame_field_or(req.body,0,e130);
+  let e132:list<u8> = list.new();
+  let f133:list<u8> = primitives::frame_field_or(req.body,1,e132);
+  let q129:bool = primitives::bytes_equal(f131,f133);
+  let e134:list<u8> = list.new();
+  let r135:list<u8> = primitives::frame_append(e134,r119);
+  let r136:list<u8> = primitives::frame_append(r135,r128);
+  let mut o137:list<u8> = list.new();
+  if (q129) {o137.push(49);} else {o137.push(48);}
+  let r138:list<u8> = primitives::frame_append(r136,o137);
+  return {status:200,body:r138};
+  }
+  if (req.path == "/webpush") {
+  let e139:list<u8> = list.new();
+  let f140:list<u8> = primitives::frame_field_or(req.body,2,e139);
+  let e141:list<u8> = list.new();
+  let f142:list<u8> = primitives::frame_field_or(req.body,0,e141);
+  let e143:list<u8> = list.new();
+  let r144:list<u8> = primitives::p256_ecdh_or(f140,f142,e143);
+  if (r144.len() == 0) {return {status:422,body:r144};}
+  let e145:list<u8> = list.new();
+  let f146:list<u8> = primitives::frame_field_or(req.body,1,e145);
+  let e147:list<u8> = list.new();
+  let r148:list<u8> = primitives::hkdf_sha256_extract_or(f146,r144,e147);
+  if (r148.len() == 0) {return {status:422,body:r148};}
+  let mut l149:list<u8> = list.new();
+  l149.push(87);
+  l149.push(101);
+  l149.push(98);
+  l149.push(80);
+  l149.push(117);
+  l149.push(115);
+  l149.push(104);
+  l149.push(58);
+  l149.push(32);
+  l149.push(105);
+  l149.push(110);
+  l149.push(102);
+  l149.push(111);
+  l149.push(0);
+  let e150:list<u8> = list.new();
+  let f151:list<u8> = primitives::frame_field_or(req.body,0,e150);
+  let r152:list<u8> = primitives::bytes_concat(l149,f151);
+  let e153:list<u8> = list.new();
+  let f154:list<u8> = primitives::frame_field_or(req.body,2,e153);
+  let e155:list<u8> = list.new();
+  let r156:list<u8> = primitives::p256_public_key_or(f154,e155);
+  let r157:list<u8> = primitives::bytes_concat(r152,r156);
+  let e158:list<u8> = list.new();
+  let r159:list<u8> = primitives::hkdf_sha256_expand_or(r148,r157,32,e158);
+  if (r159.len() == 0) {return {status:422,body:r159};}
+  let e160:list<u8> = list.new();
+  let f161:list<u8> = primitives::frame_field_or(req.body,3,e160);
+  let e162:list<u8> = list.new();
+  let r163:list<u8> = primitives::hkdf_sha256_extract_or(f161,r159,e162);
+  if (r163.len() == 0) {return {status:422,body:r163};}
+  let mut l164:list<u8> = list.new();
+  l164.push(67);
+  l164.push(111);
+  l164.push(110);
+  l164.push(116);
+  l164.push(101);
+  l164.push(110);
+  l164.push(116);
+  l164.push(45);
+  l164.push(69);
+  l164.push(110);
+  l164.push(99);
+  l164.push(111);
+  l164.push(100);
+  l164.push(105);
+  l164.push(110);
+  l164.push(103);
+  l164.push(58);
+  l164.push(32);
+  l164.push(97);
+  l164.push(101);
+  l164.push(115);
+  l164.push(49);
+  l164.push(50);
+  l164.push(56);
+  l164.push(103);
+  l164.push(99);
+  l164.push(109);
+  l164.push(0);
+  let e165:list<u8> = list.new();
+  let r166:list<u8> = primitives::hkdf_sha256_expand_or(r163,l164,16,e165);
+  if (r166.len() == 0) {return {status:422,body:r166};}
+  let e167:list<u8> = list.new();
+  let f168:list<u8> = primitives::frame_field_or(req.body,2,e167);
+  let e169:list<u8> = list.new();
+  let f170:list<u8> = primitives::frame_field_or(req.body,0,e169);
+  let e171:list<u8> = list.new();
+  let r172:list<u8> = primitives::p256_ecdh_or(f168,f170,e171);
+  if (r172.len() == 0) {return {status:422,body:r172};}
+  let e173:list<u8> = list.new();
+  let f174:list<u8> = primitives::frame_field_or(req.body,1,e173);
+  let e175:list<u8> = list.new();
+  let r176:list<u8> = primitives::hkdf_sha256_extract_or(f174,r172,e175);
+  if (r176.len() == 0) {return {status:422,body:r176};}
+  let mut l177:list<u8> = list.new();
+  l177.push(87);
+  l177.push(101);
+  l177.push(98);
+  l177.push(80);
+  l177.push(117);
+  l177.push(115);
+  l177.push(104);
+  l177.push(58);
+  l177.push(32);
+  l177.push(105);
+  l177.push(110);
+  l177.push(102);
+  l177.push(111);
+  l177.push(0);
+  let e178:list<u8> = list.new();
+  let f179:list<u8> = primitives::frame_field_or(req.body,0,e178);
+  let r180:list<u8> = primitives::bytes_concat(l177,f179);
+  let e181:list<u8> = list.new();
+  let f182:list<u8> = primitives::frame_field_or(req.body,2,e181);
+  let e183:list<u8> = list.new();
+  let r184:list<u8> = primitives::p256_public_key_or(f182,e183);
+  let r185:list<u8> = primitives::bytes_concat(r180,r184);
+  let e186:list<u8> = list.new();
+  let r187:list<u8> = primitives::hkdf_sha256_expand_or(r176,r185,32,e186);
+  if (r187.len() == 0) {return {status:422,body:r187};}
+  let e188:list<u8> = list.new();
+  let f189:list<u8> = primitives::frame_field_or(req.body,3,e188);
+  let e190:list<u8> = list.new();
+  let r191:list<u8> = primitives::hkdf_sha256_extract_or(f189,r187,e190);
+  if (r191.len() == 0) {return {status:422,body:r191};}
+  let mut l192:list<u8> = list.new();
+  l192.push(67);
+  l192.push(111);
+  l192.push(110);
+  l192.push(116);
+  l192.push(101);
+  l192.push(110);
+  l192.push(116);
+  l192.push(45);
+  l192.push(69);
+  l192.push(110);
+  l192.push(99);
+  l192.push(111);
+  l192.push(100);
+  l192.push(105);
+  l192.push(110);
+  l192.push(103);
+  l192.push(58);
+  l192.push(32);
+  l192.push(110);
+  l192.push(111);
+  l192.push(110);
+  l192.push(99);
+  l192.push(101);
+  l192.push(0);
+  let e193:list<u8> = list.new();
+  let r194:list<u8> = primitives::hkdf_sha256_expand_or(r191,l192,12,e193);
+  if (r194.len() == 0) {return {status:422,body:r194};}
+  let e195:list<u8> = list.new();
+  let f196:list<u8> = primitives::frame_field_or(req.body,4,e195);
+  let mut l197:list<u8> = list.new();
+  l197.push(2);
+  let r198:list<u8> = primitives::bytes_concat(f196,l197);
+  let mut l199:list<u8> = list.new();
+  let e200:list<u8> = list.new();
+  let r201:list<u8> = primitives::aes_gcm_encrypt_or(r166,r194,l199,r198,e200);
+  if (r201.len() == 0) {return {status:422,body:r201};}
+  let e202:list<u8> = list.new();
+  let f203:list<u8> = primitives::frame_field_or(req.body,3,e202);
+  let mut l204:list<u8> = list.new();
+  l204.push(0);
+  l204.push(0);
+  l204.push(16);
+  l204.push(0);
+  l204.push(65);
+  let r205:list<u8> = primitives::bytes_concat(f203,l204);
+  let e206:list<u8> = list.new();
+  let f207:list<u8> = primitives::frame_field_or(req.body,2,e206);
+  let e208:list<u8> = list.new();
+  let r209:list<u8> = primitives::p256_public_key_or(f207,e208);
+  let r210:list<u8> = primitives::bytes_concat(r205,r209);
+  let r211:list<u8> = primitives::bytes_concat(r210,r201);
+  return {status:200,body:r211};
+  }
+  if (req.path == "/vapid") {
+  let e212:list<u8> = list.new();
+  let f213:list<u8> = primitives::frame_field_or(req.body,0,e212);
+  let e214:list<u8> = list.new();
+  let r215:list<u8> = primitives::p256_public_key_or(f213,e214);
+  if (r215.len() == 0) {return {status:422,body:r215};}
+  let e216:list<u8> = list.new();
+  let f217:list<u8> = primitives::frame_field_or(req.body,0,e216);
+  let e218:list<u8> = list.new();
+  let f219:list<u8> = primitives::frame_field_or(req.body,1,e218);
+  let e220:list<u8> = list.new();
+  let r221:list<u8> = primitives::p256_ecdsa_sign_or(f217,f219,e220);
+  if (r221.len() == 0) {return {status:422,body:r221};}
+  let e222:list<u8> = list.new();
+  let f223:list<u8> = primitives::frame_field_or(req.body,0,e222);
+  let e224:list<u8> = list.new();
+  let f225:list<u8> = primitives::frame_field_or(req.body,1,e224);
+  let e226:list<u8> = list.new();
+  let r227:list<u8> = primitives::p256_ecdsa_sign_or(f223,f225,e226);
+  let e228:list<u8> = list.new();
+  let r229:list<u8> = primitives::p256_signature_to_der_or(r227,e228);
+  if (r229.len() == 0) {return {status:422,body:r229};}
+  let e230:list<u8> = list.new();
+  let f231:list<u8> = primitives::frame_field_or(req.body,0,e230);
+  let e232:list<u8> = list.new();
+  let r233:list<u8> = primitives::p256_public_key_or(f231,e232);
+  let e234:list<u8> = list.new();
+  let f235:list<u8> = primitives::frame_field_or(req.body,1,e234);
+  let e236:list<u8> = list.new();
+  let f237:list<u8> = primitives::frame_field_or(req.body,0,e236);
+  let e238:list<u8> = list.new();
+  let f239:list<u8> = primitives::frame_field_or(req.body,1,e238);
+  let e240:list<u8> = list.new();
+  let r241:list<u8> = primitives::p256_ecdsa_sign_or(f237,f239,e240);
+  let b242:result<bool,crypto_error> = primitives::p256_ecdsa_verify(r233,f235,r241);
+  let v243:bool = match b242 {ok(value)=>value,err=>false};
+  let c244:u16 = match b242 {ok=>200,err=>422};
+  if (!v243) {let z:list<u8> = list.new();return {status:500,body:z};}
+  let e245:list<u8> = list.new();
+  let r246:list<u8> = primitives::frame_append(e245,r215);
+  let r247:list<u8> = primitives::frame_append(r246,r221);
+  let r248:list<u8> = primitives::frame_append(r247,r229);
+  return {status:c244,body:r248};
+  }
+  let missing:list<u8> = list.new();
+  return {status:404,body:missing};
+ }
+} world app {export api;}

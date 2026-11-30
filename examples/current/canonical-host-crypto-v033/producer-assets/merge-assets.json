@@ -1,0 +1,42 @@
+{
+  "app_source_binding": "separate activation/frame/build receipt",
+  "cold_source_sha256": "5be487df21b01cede12f0020c345c60b184b5918cfbe28c782985df336104c0b",
+  "entry_binding_sha256": "3db4b5c10627cc9e81ea8372385cffa7e943e3e905859d1532c3d26e8f8204fe",
+  "lib_import_module": "wasmc:lib/wasmc-crypto@0.0.2",
+  "operation_binding_sha256": "b5eafa21fd2d80a31f4dbc695ef9721d7a89f3c1d9838ee8523d8d53bc46a797",
+  "prepared_cold": {
+    "bytes": 57243,
+    "path": "prepared-transfer.wasm",
+    "sha256": "9330345579a478f848acb97c2c38bf7567648c918f82ca156049504b1f8d2f87"
+  },
+  "prepared_lib_core": {
+    "bytes": 105831,
+    "path": "prepared-lib-core.wasm",
+    "sha256": "6cc75e143710005f354a13f54d9457cebb9e38edbfaef44a6dadd51429c89817"
+  },
+  "raw_cold": {
+    "bytes": 66675,
+    "sha256": "68f75209674dcb8fc5b1364c4e4b5417fa4621edc31dabf764d28c72752cf5da"
+  },
+  "raw_lib_core": {
+    "bytes": 115315,
+    "sha256": "6082e9be76cef36aaf0f6d2e0b5a1cf578eae2fce50a84a46c57c123c2288c24"
+  },
+  "recipe": {
+    "original_root": "immutable",
+    "raw_cold_limit": 16777216,
+    "schema": "wasmc.canonical-merge-preparation-recipe/v1",
+    "staging_exports": "all emitted import signatures plus original Lib lease validation",
+    "steps": [
+      "prepare-rust-wit-canonical-core-caller",
+      "normalize-only-wasmc-snapshot-provider-to-wasmc:lib/wasmc.lib_managed_object_heap@4.9.0"
+    ]
+  },
+  "recipe_sha256": "6cf21e65e90fb8a6425f3cfe781f408ae48fef5a6876abe4f1dd177708369a9d",
+  "root": {
+    "artifact_sha256": "6082e9be76cef36aaf0f6d2e0b5a1cf578eae2fce50a84a46c57c123c2288c24",
+    "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552",
+    "wit_sha256": "81c0f50f59234ac3ddb27c2aee9eaaba314850f32a86a7d47acf5225f3bf1dad"
+  },
+  "schema": "wasmc.canonical-merge-assets/v1"
+}

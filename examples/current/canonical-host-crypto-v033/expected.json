@@ -1,0 +1,140 @@
+{
+  "schema": "wasmc.canonical-host-crypto-fixture/v1",
+  "purpose": "ordinary .wasmc source calling wasmc-crypto through the canonical Host SDK",
+  "root": {
+    "id": "wasmc-crypto",
+    "version": "0.0.2",
+    "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552"
+  },
+  "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+  "frame_sha256": "8ff27b7fb27e98185e95ec29e2edc7e472069d008c9395f3226d0979bc7b8c45",
+  "frame_bytes": 729783,
+  "modules": {
+    "caller.wasm": {
+      "bytes": 676234,
+      "sha256": "c897fb0b19f04ece16870eafea60cfa5a361ce8791f3395f4c564208ed81a514"
+    },
+    "lib-projection.wasm": {
+      "bytes": 20931,
+      "sha256": "f77327a17624d0cdff33208779d0101eeb1c55d76cce9cbb0ca6a1765d958b58"
+    },
+    "lib-calls.wasm": {
+      "bytes": 17883,
+      "sha256": "6f8531c38d7a362daa3d88a40c3938432a1971355d46b1e7dc9757fcd6a9396f"
+    },
+    "canonical-entry.wasm": {
+      "bytes": 499,
+      "sha256": "5c9e6f56f09fc401062b8def8ccbd2a7c37a06b48b07479bfd7f1521f5696f7d"
+    },
+    "app-projection.wasm": {
+      "bytes": 7301,
+      "sha256": "ed1be7211b816c050d8aeb0135b55c022eaddb6781de20c89a20d9a601bfa39f"
+    },
+    "host-entry.wasm": {
+      "bytes": 1318,
+      "sha256": "419444b623d01152a59bff8af2b71a7dfd3136147b4e29a2fdfcb890c9f4839f"
+    },
+    "host-projection.wasm": {
+      "bytes": 8,
+      "sha256": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476"
+    },
+    "host-calls.wasm": {
+      "bytes": 8,
+      "sha256": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476"
+    }
+  },
+  "inputs": {
+    "examples/current/canonical-host-crypto-v033/app/crypto.wasmc": {
+      "bytes": 17924,
+      "sha256": "2eec1c03496c00f8c88775b4d66148ed4bee211da32c04b28a8ea3d4e559f2c9"
+    },
+    "examples/current/canonical-host-crypto-v033/app/activation.json": {
+      "bytes": 790,
+      "sha256": "c3e15fc53ca4333bbc9fdab21d54dccff6d9ca05686912b94b552f1367205f0b"
+    },
+    "examples/current/canonical-host-crypto-v033/kat.json": {
+      "bytes": 9241,
+      "sha256": "72d5531b6c1c21e71f3c59ba975c40bfec9fb42f242b60f24179444d10d5589f"
+    },
+    "examples/current/canonical-host-crypto-v033/producer-assets/canonical-template.json": {
+      "bytes": 109883,
+      "sha256": "a5b1a8317ed0d8aae9ac4b17df6c8885bea7bb1aab7ea5d5d532fb3a6111cd64"
+    },
+    "examples/current/canonical-host-crypto-v033/producer-assets/prepared-transfer.wasm": {
+      "bytes": 57243,
+      "sha256": "9330345579a478f848acb97c2c38bf7567648c918f82ca156049504b1f8d2f87"
+    },
+    "examples/current/canonical-host-crypto-v033/producer-assets/prepared-lib-core.wasm": {
+      "bytes": 105831,
+      "sha256": "6cc75e143710005f354a13f54d9457cebb9e38edbfaef44a6dadd51429c89817"
+    },
+    "examples/current/canonical-host-crypto-v033/producer-assets/merge-assets.json": {
+      "bytes": 1812,
+      "sha256": "b295016ff28087dd3a3df49b9d2dee1817d1eb8fa6321dd4c4eddbe2cd8edcf9"
+    },
+    "examples/current/canonical-host-crypto-v033/producer-assets/transfer.rs": {
+      "bytes": 73707,
+      "sha256": "5be487df21b01cede12f0020c345c60b184b5918cfbe28c782985df336104c0b"
+    },
+    "examples/current/canonical-host-crypto-v033/producer-assets/raw-transfer.wasm": {
+      "bytes": 66675,
+      "sha256": "68f75209674dcb8fc5b1364c4e4b5417fa4621edc31dabf764d28c72752cf5da"
+    },
+    "current/lib_core.wasm": {
+      "bytes": 84594,
+      "sha256": "8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e"
+    },
+    "examples/current/canonical-host-v031/host/entry/lib.wit": {
+      "bytes": 7845,
+      "sha256": "b9986cc5188185e89915d60e9a0a9ac0b448372bc02d379784b7a71effcc4d53"
+    },
+    "examples/current/canonical-host-v031/host/entry/execution-abi.json": {
+      "bytes": 5205,
+      "sha256": "03c2bca5bdfd6174a021cfbc7ec12fe1183b39ed2f2a15623498b8c53c2e44c9"
+    },
+    "examples/current/canonical-host-v031/host/entry/provider-contract.json": {
+      "bytes": 328,
+      "sha256": "f50cb2636d1f0072a7c01964335c4188ec1c797d96e49e62d2059349cfd02530"
+    },
+    "examples/current/canonical-host-v031/host/entry/binding.json": {
+      "bytes": 6682,
+      "sha256": "3db4b5c10627cc9e81ea8372385cffa7e943e3e905859d1532c3d26e8f8204fe"
+    },
+    "examples/current/canonical-host-v031/host/operations/lib.wit": {
+      "bytes": 7845,
+      "sha256": "b9986cc5188185e89915d60e9a0a9ac0b448372bc02d379784b7a71effcc4d53"
+    },
+    "examples/current/canonical-host-v031/host/operations/execution-abi.json": {
+      "bytes": 5205,
+      "sha256": "03c2bca5bdfd6174a021cfbc7ec12fe1183b39ed2f2a15623498b8c53c2e44c9"
+    },
+    "examples/current/canonical-host-v031/host/operations/provider-contract.json": {
+      "bytes": 328,
+      "sha256": "f50cb2636d1f0072a7c01964335c4188ec1c797d96e49e62d2059349cfd02530"
+    },
+    "examples/current/canonical-host-v031/host/operations/binding.json": {
+      "bytes": 4885,
+      "sha256": "b5eafa21fd2d80a31f4dbc695ef9721d7a89f3c1d9838ee8523d8d53bc46a797"
+    }
+  },
+  "app": {
+    "bytes": 960086,
+    "sha256": "08033f65a8828afabf17fa23f148f13f2d54586f69584cda94e2bff28bedcbf4",
+    "merge_tool": "binaryen wasm-merge 126"
+  },
+  "host_imports": [
+    "mcpgit:http/v1.request-body-len",
+    "mcpgit:http/v1.request-body-read",
+    "mcpgit:http/v1.request-headers-len",
+    "mcpgit:http/v1.request-headers-read",
+    "mcpgit:http/v1.request-method-len",
+    "mcpgit:http/v1.request-method-read",
+    "mcpgit:http/v1.request-parameters-len",
+    "mcpgit:http/v1.request-parameters-read",
+    "mcpgit:http/v1.request-path-len",
+    "mcpgit:http/v1.request-path-read",
+    "mcpgit:http/v1.request-query-len",
+    "mcpgit:http/v1.request-query-read",
+    "mcpgit:http/v1.response-canonical-write"
+  ]
+}
