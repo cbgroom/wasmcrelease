@@ -1,0 +1,65 @@
+{
+ "schema": "wasmc-crypto.regression/v1",
+ "baseline": "git archive of origin/main f961d37d4d38cf1a8909b34f2f1091e2079247fe",
+ "validators": [
+  {
+   "command": "node scripts/validate-license-policy.mjs",
+   "baseline_exit": 0,
+   "final_exit": 0
+  },
+  {
+   "command": "node scripts/validate-integrity.mjs",
+   "baseline_exit": 0,
+   "final_exit": 0
+  },
+  {
+   "command": "node scripts/validate-libs.mjs",
+   "baseline_exit": 0,
+   "final_exit": 0
+  },
+  {
+   "command": "node scripts/validate-lib-identity-coverage.mjs",
+   "baseline_exit": 0,
+   "final_exit": 0
+  },
+  {
+   "command": "node scripts/current-compiler-integrity.mjs --require-qualification",
+   "baseline_exit": 0,
+   "final_exit": 0
+  },
+  {
+   "command": "node examples/base64/run.mjs",
+   "baseline_exit": 0,
+   "final_exit": 0
+  },
+  {
+   "command": "node examples/lib-search/run.mjs",
+   "baseline_exit": 0,
+   "final_exit": 0
+  }
+ ],
+ "existing_tracked_files_changed": [
+  "SHA256SUMS (additions only, via node scripts/refresh-integrity.mjs; v3 candidate product_set 33a054c7... unchanged)"
+ ],
+ "unchanged": [
+  "release.json",
+  "manifest.json",
+  "provenance.json",
+  "package-index.json",
+  "channels/dev.json",
+  "channels/main.json",
+  "channels/prod.json",
+  "catalog/libs-current-v2.json",
+  "libspec/registry.json",
+  "libspec/rust-policy.json",
+  "libspec/Cargo.lock",
+  "current/compiler-release.json"
+ ],
+ "tls_host_compiler_runtime_sdk_trees": "unchanged",
+ "observed_rejections_retained": [
+  "four validators rejected an intermediate tree that edited libspec/registry.json (pinned 4454 B by the v0.0.31 catalog); the edit was reverted and the Lib authoring moved into the release bundle",
+  "validate-integrity rejected an active Python interop script; it was removed from the repository and kept in maintainer custody with its digest recorded"
+ ],
+ "accepted": true,
+ "measurement_order": "refresh-integrity, then validators, then this receipt, then refresh-integrity and validate-integrity again before commit"
+}

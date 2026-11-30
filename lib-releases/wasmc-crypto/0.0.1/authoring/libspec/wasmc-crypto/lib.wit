@@ -1,0 +1,42 @@
+package wasmc:crypto@0.0.1;
+
+// Import-free byte-oriented cryptographic primitives. Every key, nonce,
+// salt and random value is supplied explicitly by the caller; this Lib has no
+// entropy, clock, file, network or key-storage authority.
+interface primitives {
+  enum crypto-error {
+    input-too-large,
+    invalid-length,
+    invalid-key,
+    invalid-nonce,
+    invalid-private-key,
+    invalid-public-key,
+    invalid-signature,
+    authentication-failed,
+  }
+
+  sha256: func(data: list<u8>) -> result<list<u8>, crypto-error>;
+  sha384: func(data: list<u8>) -> result<list<u8>, crypto-error>;
+  sha512: func(data: list<u8>) -> result<list<u8>, crypto-error>;
+
+  hmac-sha256: func(key: list<u8>, data: list<u8>) -> result<list<u8>, crypto-error>;
+  hmac-sha256-verify: func(key: list<u8>, data: list<u8>, tag: list<u8>) -> result<bool, crypto-error>;
+
+  hkdf-sha256: func(salt: list<u8>, ikm: list<u8>, info: list<u8>, length: u32) -> result<list<u8>, crypto-error>;
+  hkdf-sha256-extract: func(salt: list<u8>, ikm: list<u8>) -> result<list<u8>, crypto-error>;
+  hkdf-sha256-expand: func(prk: list<u8>, info: list<u8>, length: u32) -> result<list<u8>, crypto-error>;
+
+  aes-gcm-encrypt: func(key: list<u8>, nonce: list<u8>, aad: list<u8>, plaintext: list<u8>) -> result<list<u8>, crypto-error>;
+  aes-gcm-decrypt: func(key: list<u8>, nonce: list<u8>, aad: list<u8>, sealed: list<u8>) -> result<list<u8>, crypto-error>;
+
+  p256-public-key: func(private-key: list<u8>) -> result<list<u8>, crypto-error>;
+  p256-ecdh: func(private-key: list<u8>, peer-public-key: list<u8>) -> result<list<u8>, crypto-error>;
+  p256-ecdsa-sign: func(private-key: list<u8>, message: list<u8>) -> result<list<u8>, crypto-error>;
+  p256-ecdsa-verify: func(public-key: list<u8>, message: list<u8>, signature: list<u8>) -> result<bool, crypto-error>;
+  p256-signature-to-der: func(signature: list<u8>) -> result<list<u8>, crypto-error>;
+  p256-signature-from-der: func(der: list<u8>) -> result<list<u8>, crypto-error>;
+}
+
+world crypto {
+  export primitives;
+}
