@@ -1,0 +1,25 @@
+{
+  "schema": "wasmc.ordinary-source-capability-probe/v1",
+  "compiler": "canonical compiler Source f5596196 (the v0.0.32 compiler) native producer path; public wasm compiler 4612b1a7 accepts the same final source",
+  "conclusion": "wasmc-crypto 0.0.1 is not callable from ordinary source for its 14 list-returning functions; 0.0.2 adds -or forms instead of changing the compiler",
+  "probes": {
+    "owned_list_result_payload": {
+      "source": "let digest:result<list<u8>,crypto_error> = primitives::sha256(req.body); let out:list<u8> = match digest {ok(value)=>value,err=>list.new()};",
+      "result": "rejected: aggregate sum match arms require identical scalar results"
+    },
+    "inline_enum_result_type": {
+      "result": "rejected: ordinary aggregate call drifted from its selected operation"
+    },
+    "unwrap_or_on_result": {
+      "result": "rejected: unknown field digest.unwrap_or"
+    },
+    "scalar_bool_result": {
+      "source": "let r:result<bool,crypto_error> = primitives::p256_ecdsa_verify(...); let v:bool = match r {ok(x)=>x,err=>false};",
+      "result": "accepted"
+    },
+    "list_len": {
+      "source": "let n:u32 = req.body.len();",
+      "result": "accepted"
+    }
+  }
+}

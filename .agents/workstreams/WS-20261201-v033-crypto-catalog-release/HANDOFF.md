@@ -1,0 +1,60 @@
+# WAsmC v0.0.33: wasmc-crypto catalog admission
+
+Task state: started, pre-candidate. No v0.0.33 identity, tag, channel or
+release exists. Base: v0.0.32 (tag commit b83f5804, published 2026-11-30,
+GitHub Latest, prod channel 0.0.32, product set 311d0ca1...) and origin/main
+0bf94c98, which also records the standalone wasmc-crypto-v0.0.1 release.
+
+Scope: admit wasmc-crypto into the default catalog, registry and LibSearch
+index and make it callable from ordinary WAsmC source through the canonical
+Host SDK. Keep the v0.0.32 compiler (4612b1a7, Source f5596196), CoreLib,
+Host ABI and every other Root byte-identical. Do not touch LRIGIT Core,
+production routes or any Push service; all key material is synthetic.
+
+## Findings so far
+
+- Ordinary source cannot bind the owned list payload of
+  result<list<u8>, crypto-error> ("aggregate sum match arms require identical
+  scalar results"); scalar result payloads (bool) and list.len() work. So the
+  14 list-returning 0.0.1 functions are not callable from ordinary source.
+  See qualification/ordinary-source-capability.json.
+- Instead of a compiler change, wasmc-crypto 0.0.2 keeps all 16 0.0.1
+  functions and their implementation and adds one -or form per list-returning
+  function (exact caller fallback on any error), aes-gcm-authenticate, and
+  bytes-concat/bytes-slice-or/bytes-equal/frame-field-or/frame-u32-or/
+  frame-append for multi-input requests. 37 APIs, Core imports 0. Two cold
+  builds with the admitted 05696756 Lib producer give an identical 18-file
+  Root: qualification/crypto-002-root.json.
+- One ordinary source (19 routes) exercises all 16 base functions plus the
+  helpers, and composes the complete RFC 8291 section 5 message body from
+  ECDH/HKDF/AES-GCM primitives. Compiled with the public source-free compiler
+  through current/canonical-host.mjs and statically merged with Binaryen 126
+  and the product CoreLib, the App has exactly 13 mcpgit:http/v1 imports and
+  passes 554 requests on one instance (pending counters zero) on Node 26.12.1
+  and Deno 2.9.4: RFC 8291 body byte-exact, RFC 8292 example JWT verified,
+  RFC 4231/5869/6979 and FIPS 180-4 answers, tamper/invalid-key rejections.
+  Bun 1.3.14 rejects multi-memory Apps, the same limitation as the published
+  Text App. See qualification/ordinary-app-qualification.json.
+
+## Baseline defect: validate-lib-refresh-v2-source
+
+On v0.0.32 and main this maintainer check rejects the source-free
+wasmc-json/wasmc-text projections (two files instead of four) and, for
+wasmc-text, a dependency (memchr) that the public rust-policy projection
+does not declare. Both reflect private producer custody since 774c8b21. A
+projection-acceptance patch was prototyped and reverted: accepting it would
+also require dropping or guessing the dependency check, and the release
+critical path says to retain such a generic-check rejection and diagnose the
+variant mismatch. v0.0.32 shipped under the same rule. It stays a recorded,
+unrelaxed failure.
+
+## Next
+
+1. Additive-Lib catalog overlay on the v0.0.32 json-derived catalog: new
+   cohort and verifier that require every existing package and index entry
+   byte-identical and admit exactly wasmc-crypto 0.0.2.
+2. Commit the Root under current-libs/wasmc-crypto/0.0.2, the authoring in
+   libspec/wasmc-crypto, and the ordinary App fixture with a test that
+   recompiles through the public SDK and re-executes the App.
+3. Version 0.0.33 identities, candidate freeze, dev/main/prod stages, full
+   consumer, LibSearch and Native CI, Pi pair gate, publication and readback.

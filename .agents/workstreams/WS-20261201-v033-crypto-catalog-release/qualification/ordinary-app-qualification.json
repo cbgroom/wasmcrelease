@@ -1,0 +1,186 @@
+{
+  "schema": "wasmc-crypto.ordinary-app-qualification/v1",
+  "accepted": true,
+  "source": {
+    "path": "crypto-app.wasmc",
+    "bytes": 17924,
+    "sha256": "2eec1c03496c00f8c88775b4d66148ed4bee211da32c04b28a8ea3d4e559f2c9",
+    "generator": "gen-app.mjs",
+    "routes": 19
+  },
+  "root": {
+    "id": "wasmc-crypto",
+    "version": "0.0.2",
+    "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552"
+  },
+  "producer_assets": {
+    "template": {
+      "bytes": 109883,
+      "sha256": "a5b1a8317ed0d8aae9ac4b17df6c8885bea7bb1aab7ea5d5d532fb3a6111cd64"
+    },
+    "activation": {
+      "bytes": 790,
+      "sha256": "c3e15fc53ca4333bbc9fdab21d54dccff6d9ca05686912b94b552f1367205f0b"
+    },
+    "prepared_transfer": {
+      "bytes": 57243,
+      "sha256": "9330345579a478f848acb97c2c38bf7567648c918f82ca156049504b1f8d2f87"
+    },
+    "prepared_lib_core": {
+      "bytes": 105831,
+      "sha256": "6cc75e143710005f354a13f54d9457cebb9e38edbfaef44a6dadd51429c89817"
+    },
+    "merge_assets": {
+      "bytes": 1812,
+      "sha256": "b295016ff28087dd3a3df49b9d2dee1817d1eb8fa6321dd4c4eddbe2cd8edcf9"
+    }
+  },
+  "public_path": {
+    "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+    "sdk": "current/canonical-host.mjs createCanonicalHostCompiler",
+    "frame_sha256": "8ff27b7fb27e98185e95ec29e2edc7e472069d008c9395f3226d0979bc7b8c45",
+    "modules": {
+      "caller.wasm": {
+        "bytes": 676234,
+        "sha256": "c897fb0b19f04ece16870eafea60cfa5a361ce8791f3395f4c564208ed81a514",
+        "native_equal": true
+      },
+      "lib-projection.wasm": {
+        "bytes": 20931,
+        "sha256": "f77327a17624d0cdff33208779d0101eeb1c55d76cce9cbb0ca6a1765d958b58",
+        "native_equal": false
+      },
+      "lib-calls.wasm": {
+        "bytes": 17883,
+        "sha256": "6f8531c38d7a362daa3d88a40c3938432a1971355d46b1e7dc9757fcd6a9396f",
+        "native_equal": true
+      },
+      "canonical-entry.wasm": {
+        "bytes": 499,
+        "sha256": "5c9e6f56f09fc401062b8def8ccbd2a7c37a06b48b07479bfd7f1521f5696f7d",
+        "native_equal": true
+      },
+      "app-projection.wasm": {
+        "bytes": 7301,
+        "sha256": "ed1be7211b816c050d8aeb0135b55c022eaddb6781de20c89a20d9a601bfa39f",
+        "native_equal": false
+      },
+      "host-entry.wasm": {
+        "bytes": 1318,
+        "sha256": "419444b623d01152a59bff8af2b71a7dfd3136147b4e29a2fdfcb890c9f4839f",
+        "native_equal": true
+      },
+      "host-projection.wasm": {
+        "bytes": 8,
+        "sha256": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476",
+        "native_equal": true
+      },
+      "host-calls.wasm": {
+        "bytes": 8,
+        "sha256": "93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476",
+        "native_equal": true
+      }
+    },
+    "merge": "Binaryen 126 wasm-merge (sha256 125a6252b0e60a9165612e151417bc2b7121868f734645ed28d6b94b8916995d) with prepared transfer, prepared Lib Core and current/lib_core.wasm 8231aba4",
+    "app": {
+      "bytes": 960086,
+      "sha256": "08033f65a8828afabf17fa23f148f13f2d54586f69584cda94e2bff28bedcbf4"
+    },
+    "native_parity": "6 of 8 modules byte-identical to the producer; lib-projection and app-projection differ because the public compiler emits the checked 8-byte chunk transport (v0.0.27+ profile) that the producer debug path does not select. Both merged Apps pass the same checks."
+  },
+  "native_path": {
+    "app": {
+      "bytes": 958894,
+      "sha256": "ccd6e2958df7dbef7cf73129a3f13882e7ea28874acc1e941573edcb98fd347f"
+    },
+    "imports": 13
+  },
+  "runs": {
+    "node": {
+      "accepted": true,
+      "runtime": "node v26.12.1",
+      "app_sha256": "08033f65a8828afabf17fa23f148f13f2d54586f69584cda94e2bff28bedcbf4",
+      "app_bytes": 960086,
+      "http_imports": 13,
+      "rounds": 8,
+      "requests": 554,
+      "same_instance": true,
+      "pending_zero": true,
+      "base_apis_exercised": 17,
+      "checks": [
+        "aes-gcm-authenticate",
+        "aes-gcm-decrypt",
+        "aes-gcm-encrypt",
+        "bytes-concat",
+        "bytes-equal",
+        "bytes-slice-or",
+        "frame-append",
+        "frame-field-or",
+        "frame-u32-or",
+        "hkdf-sha256",
+        "hkdf-sha256-expand",
+        "hkdf-sha256-extract",
+        "hmac-sha256",
+        "hmac-sha256-verify",
+        "p256-ecdh",
+        "p256-ecdsa-sign",
+        "p256-ecdsa-verify",
+        "p256-public-key",
+        "p256-signature-from-der",
+        "p256-signature-to-der",
+        "sha256",
+        "sha256-or",
+        "sha384",
+        "sha512"
+      ],
+      "rfc8291_body_byte_exact": true,
+      "rfc8292_example_verified": true,
+      "elapsed_ms": 1158,
+      "webpush_encrypt_ms": 2.106
+    },
+    "deno": {
+      "accepted": true,
+      "runtime": "deno 2.9.4",
+      "app_sha256": "08033f65a8828afabf17fa23f148f13f2d54586f69584cda94e2bff28bedcbf4",
+      "app_bytes": 960086,
+      "http_imports": 13,
+      "rounds": 8,
+      "requests": 554,
+      "same_instance": true,
+      "pending_zero": true,
+      "base_apis_exercised": 17,
+      "checks": [
+        "aes-gcm-authenticate",
+        "aes-gcm-decrypt",
+        "aes-gcm-encrypt",
+        "bytes-concat",
+        "bytes-equal",
+        "bytes-slice-or",
+        "frame-append",
+        "frame-field-or",
+        "frame-u32-or",
+        "hkdf-sha256",
+        "hkdf-sha256-expand",
+        "hkdf-sha256-extract",
+        "hmac-sha256",
+        "hmac-sha256-verify",
+        "p256-ecdh",
+        "p256-ecdsa-sign",
+        "p256-ecdsa-verify",
+        "p256-public-key",
+        "p256-signature-from-der",
+        "p256-signature-to-der",
+        "sha256",
+        "sha256-or",
+        "sha384",
+        "sha512"
+      ],
+      "rfc8291_body_byte_exact": true,
+      "rfc8292_example_verified": true,
+      "elapsed_ms": 766,
+      "webpush_encrypt_ms": 2.37
+    }
+  },
+  "bun": "Bun 1.3.14 rejects the merged App (\"Memory section has more than one memory\"); same limitation as the published Text 0.0.1 App, which is compiler-only on Bun",
+  "standalone_harness_vs_app": "Every check above goes through the ordinary App entry handle() and its 13 mcpgit:http/v1 imports; no Lib export is called directly by the harness."
+}
