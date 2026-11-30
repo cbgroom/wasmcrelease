@@ -1,0 +1,2689 @@
+{
+  "schema": "wasmc.compiler-successor-consumer-qualification/v1",
+  "accepted": true,
+  "product_candidate_commit": "5fd4a3ce5130515f007df0caca567fc34aaa0290",
+  "product_set_sha256": "311d0ca1dfa417f85673f5a91083cfe54fc4e2a02236bc3101cd635178feab43",
+  "public_dev_commit": "0bda18b0442f157d904370a3edcb1a5aa5528d67",
+  "exact_consumer_ci": {
+    "native": {
+      "id": 46479658006,
+      "url": "https://github.com/cbgroom/wasmcrelease/actions/runs/46479658006",
+      "head": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+      "conclusion": "success",
+      "status": "completed",
+      "artifact_inventory": [
+        {
+          "id": 15411597577,
+          "name": "wasmc-aarch64-apple-darwin-1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+          "bytes": 5139684,
+          "digest": "sha256:b8871ddf13edc9f4a71b841e1669f1191f39c6cb145781b8eb424de918cf33f8"
+        },
+        {
+          "id": 15406799112,
+          "name": "wasmc-aarch64-pc-windows-msvc-1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+          "bytes": 4961988,
+          "digest": "sha256:d07c8747ff543ebb283e557a31bf43708fa4a56feeb1c9122d567ac593069c49"
+        },
+        {
+          "id": 15408390084,
+          "name": "wasmc-aarch64-unknown-linux-gnu-1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+          "bytes": 5463833,
+          "digest": "sha256:35283094b68e0eaff4bcc5a79ed4d235386ab39b12f83f01abc36696c08e45a3"
+        },
+        {
+          "id": 15409675622,
+          "name": "wasmc-x86_64-apple-darwin-1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+          "bytes": 5582136,
+          "digest": "sha256:e7053f245028e14d1527bb2eed612892e13b44ce5da8b68b2a180e1d76c5e045"
+        },
+        {
+          "id": 15409330330,
+          "name": "wasmc-x86_64-pc-windows-msvc-1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+          "bytes": 5428845,
+          "digest": "sha256:0b587a99be640faba0fa678b6549678aef8c68dad55cef8d2483dbd256647d85"
+        },
+        {
+          "id": 15408481209,
+          "name": "wasmc-x86_64-unknown-linux-gnu-1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+          "bytes": 5846595,
+          "digest": "sha256:ca806ee862fb3146ad3cb4a28b306ac0fcbcf3fe6bd1a76615ef535d1189d17f"
+        }
+      ],
+      "jobs": [
+        {
+          "id": 142063211995,
+          "name": "native (windows-2025, x86_64-pc-windows-msvc)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 test --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 clippy --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml --all-targets -- -D warnings",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 build --release --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs build native-package x86_64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142063212468,
+          "name": "native (macos-15-intel, x86_64-apple-darwin)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 test --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 clippy --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml --all-targets -- -D warnings",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 build --release --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs build native-package x86_64-apple-darwin 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142063212495,
+          "name": "native (windows-11-arm, aarch64-pc-windows-msvc)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 test --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 clippy --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml --all-targets -- -D warnings",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 build --release --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs build native-package aarch64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142063212668,
+          "name": "native (ubuntu-24.04-arm, aarch64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 test --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 clippy --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml --all-targets -- -D warnings",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 build --release --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs build native-package aarch64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142063212690,
+          "name": "native (ubuntu-24.04, x86_64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 test --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 clippy --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml --all-targets -- -D warnings",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 build --release --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs build native-package x86_64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142063212772,
+          "name": "native (macos-15, aarch64-apple-darwin)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 test --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 clippy --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml --all-targets -- -D warnings",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run cargo +1.96.0 build --release --locked --manifest-path sdk/wasmc-native-compiler/Cargo.toml",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs build native-package aarch64-apple-darwin 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142101977214,
+          "name": "downloaded-consumer (macos-15-intel, x86_64-apple-darwin)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded x86_64-apple-darwin 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded x86_64-apple-darwin 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142101977224,
+          "name": "downloaded-consumer (ubuntu-24.04-arm, aarch64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded aarch64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded aarch64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142101977248,
+          "name": "downloaded-consumer (macos-15, aarch64-apple-darwin)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded aarch64-apple-darwin 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded aarch64-apple-darwin 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142101977260,
+          "name": "downloaded-consumer (ubuntu-24.04, x86_64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded x86_64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded x86_64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142101977333,
+          "name": "downloaded-consumer (windows-11-arm, aarch64-pc-windows-msvc)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded aarch64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded aarch64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142101977344,
+          "name": "downloaded-consumer (windows-2025, x86_64-pc-windows-msvc)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded x86_64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded x86_64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "normal": {
+      "id": 46480454463,
+      "url": "https://github.com/cbgroom/wasmcrelease/actions/runs/46480454463",
+      "head": "0bda18b0442f157d904370a3edcb1a5aa5528d67",
+      "conclusion": "",
+      "status": "queued",
+      "artifact_inventory": [
+        {
+          "id": 15408347264,
+          "name": "ci-compatibility-macos-15-18.19.1",
+          "bytes": 4094,
+          "digest": "sha256:8775e1c7849affd109a91d5bf6a64438f94d1124fd8b1113a91559a34273d8fe"
+        },
+        {
+          "id": 15411537141,
+          "name": "ci-compatibility-macos-15-22.0.0",
+          "bytes": 4069,
+          "digest": "sha256:17c05d74dd799ed1ea2166ae9bc44e2dc14011eb8ce78238d8ff2064749885fd"
+        },
+        {
+          "id": 15409354540,
+          "name": "ci-compatibility-macos-15-26.5.1",
+          "bytes": 4067,
+          "digest": "sha256:7d200bf0add5a66bdf6d832f75b3bdd4d397160eae26fbe6b047e127acfb7f5f"
+        },
+        {
+          "id": 15406854278,
+          "name": "ci-compatibility-ubuntu-24.04-18.19.1",
+          "bytes": 4175,
+          "digest": "sha256:148be80338e5795510b0a5681ef24b9523ad2c88dc97d18a89d14c7ca5acc70e"
+        },
+        {
+          "id": 15408950149,
+          "name": "ci-compatibility-ubuntu-24.04-22.0.0",
+          "bytes": 4152,
+          "digest": "sha256:e9a1291dfe2c9c5f252d3a6fe06b4ada5b4cb86cb34a0a325b77804b7b7e65b3"
+        },
+        {
+          "id": 15405539992,
+          "name": "ci-compatibility-ubuntu-24.04-26.5.1",
+          "bytes": 4146,
+          "digest": "sha256:cd3e805a86217ba8fa7247eb05f63fe08c59a3fdfc344e95f85b616d663c9592"
+        },
+        {
+          "id": 15407023197,
+          "name": "ci-integrity",
+          "bytes": 15836,
+          "digest": "sha256:0b4674f0e39bf8cda0ccdee8cc067302ebe45104bb22025aac75129c517774a2"
+        },
+        {
+          "id": 15412562831,
+          "name": "ci-runtime-macos-15-bun-github",
+          "bytes": 9145,
+          "digest": "sha256:75272e61577464c31a653f01e10fa9a55c1f9798561ecb8a127f3ab9546b0fd6"
+        },
+        {
+          "id": 15409734349,
+          "name": "ci-runtime-macos-15-deno-github",
+          "bytes": 9291,
+          "digest": "sha256:160a27c5465c3c51f2ea11384e040eab3c23e5cf5b8cb026556cf83cd5ebf32c"
+        },
+        {
+          "id": 15409090279,
+          "name": "ci-runtime-ubuntu-24.04-bun-github",
+          "bytes": 9243,
+          "digest": "sha256:f45ba9deb0bb58720ce15cfdb28b02726a537ce33f29eec060c155f4afb487a4"
+        },
+        {
+          "id": 15408111585,
+          "name": "ci-runtime-ubuntu-24.04-bun-jsdelivr",
+          "bytes": 9321,
+          "digest": "sha256:f56024c6a8c981c35efcaca1ab1ba3b85087fea46dd4e6d854bb2f131af6c8aa"
+        },
+        {
+          "id": 15407800937,
+          "name": "ci-runtime-ubuntu-24.04-deno-github",
+          "bytes": 9408,
+          "digest": "sha256:7bb5b308fe88eb14479aee469980864498a6469ee510235e564e63402a52354d"
+        },
+        {
+          "id": 15406744520,
+          "name": "ci-runtime-ubuntu-24.04-deno-jsdelivr",
+          "bytes": 9482,
+          "digest": "sha256:8ca9463e431d01f0836dd0ac284e9892a2b4d2643d0fa1fc6c26e444d09abd33"
+        },
+        {
+          "id": 15407502126,
+          "name": "ci-runtime-ubuntu-24.04-node-github",
+          "bytes": 9301,
+          "digest": "sha256:1a8b9074af4c309b4526c4856be766b24468d247a5ee48fda374e6473de2bc43"
+        },
+        {
+          "id": 15408880567,
+          "name": "ci-runtime-ubuntu-24.04-node-jsdelivr",
+          "bytes": 9367,
+          "digest": "sha256:2d8a0aef33439a988a91413c407b889c80c0b1f038a5b944aa646ad912ea944f"
+        },
+        {
+          "id": 15408338427,
+          "name": "ci-rust",
+          "bytes": 11105,
+          "digest": "sha256:8ab2de7b4320096d0a26006f6b99a7bc90d8bcf3edda970d91c07e5e64aadfb7"
+        }
+      ],
+      "jobs": [
+        {
+          "id": 142066042065,
+          "name": "Integrity, Agent guidance and reporting controls",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact current v3 candidate and deterministic Agent journeys",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042372,
+          "name": "Release-profile Rust, Wasmi, Wasmtime and Component Libs",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install stable Rust and capture versions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run locked release consumer and runtime SDK qualification",
+              "conclusion": "success"
+            },
+            {
+              "name": "Rerun only changed Core and Component search commands",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042606,
+          "name": "Compatibility ubuntu-24.04 Node 22.0.0",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Feature, exact-resolution, install-fault and compiler-only regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042643,
+          "name": "Compatibility ubuntu-24.04 Node 18.19.1",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Feature, exact-resolution, install-fault and compiler-only regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042650,
+          "name": "Compatibility ubuntu-24.04 Node 26.5.1",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Feature, exact-resolution, install-fault and compiler-only regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042755,
+          "name": "Compatibility macos-15 Node 18.19.1",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Feature, exact-resolution, install-fault and compiler-only regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042804,
+          "name": "Compatibility macos-15 Node 22.0.0",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Feature, exact-resolution, install-fault and compiler-only regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042808,
+          "name": "bun macos-15 jsdelivr full journey",
+          "conclusion": "",
+          "status": "queued",
+          "steps": []
+        },
+        {
+          "id": 142066042936,
+          "name": "node ubuntu-24.04 jsdelivr full journey",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Source-free deployment, full expressions/managed/standard, fresh mirror install",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042939,
+          "name": "Compatibility macos-15 Node 26.5.1",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Feature, exact-resolution, install-fault and compiler-only regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042950,
+          "name": "bun ubuntu-24.04 jsdelivr full journey",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Source-free deployment, full expressions/managed/standard, fresh mirror install",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042966,
+          "name": "deno ubuntu-24.04 jsdelivr full journey",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Source-free deployment, full expressions/managed/standard, fresh mirror install",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042980,
+          "name": "deno ubuntu-24.04 github full journey",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Source-free deployment, full expressions/managed/standard, fresh mirror install",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066042990,
+          "name": "node ubuntu-24.04 github full journey",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Source-free deployment, full expressions/managed/standard, fresh mirror install",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043001,
+          "name": "bun macos-15 github full journey",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Source-free deployment, full expressions/managed/standard, fresh mirror install",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043128,
+          "name": "bun ubuntu-24.04 github full journey",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Source-free deployment, full expressions/managed/standard, fresh mirror install",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043151,
+          "name": "deno macos-15 jsdelivr full journey",
+          "conclusion": "",
+          "status": "queued",
+          "steps": []
+        },
+        {
+          "id": 142066043240,
+          "name": "deno macos-15 github full journey",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Source-free deployment, full expressions/managed/standard, fresh mirror install",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043264,
+          "name": "node macos-15 github full journey",
+          "conclusion": "",
+          "status": "queued",
+          "steps": []
+        },
+        {
+          "id": 142066043316,
+          "name": "node macos-15 jsdelivr full journey",
+          "conclusion": "",
+          "status": "queued",
+          "steps": []
+        }
+      ]
+    },
+    "lib-search": {
+      "id": 46480454871,
+      "url": "https://github.com/cbgroom/wasmcrelease/actions/runs/46480454871",
+      "head": "0bda18b0442f157d904370a3edcb1a5aa5528d67",
+      "conclusion": "success",
+      "status": "completed",
+      "artifact_inventory": [
+        {
+          "id": 15407384111,
+          "name": "lib-search-macos-15-bun",
+          "bytes": 6746,
+          "digest": "sha256:f99bbf019b810e34fe0184583d071ad4f302f9746b72e3723ea663359b1feb3c"
+        },
+        {
+          "id": 15409689194,
+          "name": "lib-search-macos-15-deno",
+          "bytes": 6746,
+          "digest": "sha256:5cf1f552216f96a76205b22cc43971504c1c92ec84781a4f0b9d54cb003f1977"
+        },
+        {
+          "id": 15407123572,
+          "name": "lib-search-macos-15-node18",
+          "bytes": 6746,
+          "digest": "sha256:0f6e86d7c083af63dd2e9429b24d1ed13af563bc7b9e5f32ff76253231de73cb"
+        },
+        {
+          "id": 15411910641,
+          "name": "lib-search-macos-15-node22",
+          "bytes": 6746,
+          "digest": "sha256:bda8b1dab2598468ead19164c9eda2a929aaeb55888b941b6bc30d8a771434a8"
+        },
+        {
+          "id": 15408180487,
+          "name": "lib-search-macos-15-node26",
+          "bytes": 6746,
+          "digest": "sha256:5328b7776ee9012d2e3949f07c5998d5850a229ba717a0d4866baa4c94879e40"
+        },
+        {
+          "id": 15408335787,
+          "name": "lib-search-ubuntu-24.04-bun",
+          "bytes": 6746,
+          "digest": "sha256:3f77bd7978e42ccde093a3499545e76257a63a644783fec402b9fc4055c53447"
+        },
+        {
+          "id": 15408415808,
+          "name": "lib-search-ubuntu-24.04-deno",
+          "bytes": 6746,
+          "digest": "sha256:0ee245ac79da687648af7b27c0a20edbc7e13c727f21c698a182275619104b34"
+        },
+        {
+          "id": 15407049813,
+          "name": "lib-search-ubuntu-24.04-node18",
+          "bytes": 6746,
+          "digest": "sha256:88939ea68402cea2b0fc7f3b2fc36924aa18c58bafe685aea0611fff3e293791"
+        },
+        {
+          "id": 15408855298,
+          "name": "lib-search-ubuntu-24.04-node22",
+          "bytes": 6746,
+          "digest": "sha256:852fc4328cbf5488d91e87b41e480f96edd92bb3c4bea19c2baec3d7dfe9aab2"
+        },
+        {
+          "id": 15407023909,
+          "name": "lib-search-ubuntu-24.04-node26",
+          "bytes": 6746,
+          "digest": "sha256:ad4d4f0d642735095ae9f0edd5c2ddba9988b973ab6a7a8354eccb2843e44e55"
+        }
+      ],
+      "jobs": [
+        {
+          "id": 142066042973,
+          "name": "rust",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Actual Wasmi Core and generated Rust Component SDK",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043485,
+          "name": "javascript (ubuntu-24.04, deno)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043487,
+          "name": "javascript (macos-15, node26)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043547,
+          "name": "javascript (ubuntu-24.04, node18)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043583,
+          "name": "javascript (macos-15, node18)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043595,
+          "name": "javascript (ubuntu-24.04, bun)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043682,
+          "name": "javascript (ubuntu-24.04, node22)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043723,
+          "name": "javascript (ubuntu-24.04, node26)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043736,
+          "name": "javascript (macos-15, bun)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043754,
+          "name": "javascript (macos-15, node22)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142066043828,
+          "name": "javascript (macos-15, deno)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Formal API, public compiler independent WAsmC and typed client",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142095738241,
+          "name": "required",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reject failed skipped or incomplete matrices",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "macos-recovery": {
+      "id": 46486025491,
+      "url": "https://github.com/cbgroom/wasmcrelease/actions/runs/46486025491",
+      "head": "672e5f56e14ea9db265a73479797238b467a1b06",
+      "conclusion": "success",
+      "status": "completed",
+      "artifact_inventory": [
+        {
+          "id": 15412412069,
+          "name": "macos-arm64-native-package",
+          "bytes": 5139681,
+          "digest": "sha256:ee4aa144e789093febf240c5f8d4e4368db1698ab693f36324a4477b9054c6fa"
+        },
+        {
+          "id": 15411393615,
+          "name": "macos-consumer-and-lib-search",
+          "bytes": 77800,
+          "digest": "sha256:f4d9f263ff78fa2937c4de82be59501febc3cec6275b3846b5123429c1a95932"
+        }
+      ],
+      "jobs": [
+        {
+          "id": 142085707065,
+          "name": "macos-recovery",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirm exact source and architecture",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Node 22 compatibility and LibSearch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Node 26 compatibility and six Runtime journeys",
+              "conclusion": "success"
+            },
+            {
+              "name": "Deno LibSearch",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build and verify Native CLI",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c65",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the downloaded Native package",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    "downloads-recovery": {
+      "id": 46486244072,
+      "url": "https://github.com/cbgroom/wasmcrelease/actions/runs/46486244072",
+      "head": "da97b91d1eb4c24f7b00fac552d1de334863b1c3",
+      "conclusion": "success",
+      "status": "completed",
+      "artifact_inventory": [],
+      "jobs": [
+        {
+          "id": 142086474566,
+          "name": "downloaded-consumer (windows-11-arm, aarch64-pc-windows-msvc)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded aarch64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded aarch64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142086475200,
+          "name": "downloaded-consumer (ubuntu-24.04-arm, aarch64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded aarch64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded aarch64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142086475326,
+          "name": "downloaded-consumer (ubuntu-24.04, x86_64-unknown-linux-gnu)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded x86_64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded x86_64-unknown-linux-gnu 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142086475431,
+          "name": "downloaded-consumer (windows-2025, x86_64-pc-windows-msvc)",
+          "conclusion": "success",
+          "status": "completed",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Exact Native source checkout",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/native-package.mjs verify downloaded x86_64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node scripts/test-native-package.mjs downloaded x86_64-pc-windows-msvc 1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 142086477427,
+          "name": "native",
+          "conclusion": "skipped",
+          "status": "completed",
+          "steps": []
+        }
+      ]
+    }
+  },
+  "native_inputs": {
+    "actual_source_commit": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+    "all_build_package_and_verifier_inputs_equal": true,
+    "paths_compared": [
+      "sdk/wasmc-native-compiler",
+      "current/wasmc_compiler.wasm",
+      "current/compiler-release.json",
+      "scripts/native-package.mjs",
+      "scripts/test-native-package.mjs",
+      ".github/workflows/native-compiler.yml",
+      "Cargo.lock",
+      "LICENSE",
+      "licenses"
+    ],
+    "required_targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc"
+    ]
+  },
+  "local_installed_std": [
+    {
+      "mirror": "github",
+      "result": true,
+      "receipt_sha256": "beae85bdcfbcc96c5b9f0a02ecec0994236345e8717d7bab8f164784b1769618"
+    },
+    {
+      "mirror": "jsdelivr",
+      "result": true,
+      "receipt_sha256": "b501c1c3b98c7ce25ea8aebe92e4f073cad61b404611870beea28e3ccd5624fe"
+    }
+  ],
+  "mcpgit_profile_packaging": {
+    "accepted": true,
+    "mcpgit_commit": "a0c65202bab86114580c12489aa92d58ba0aaab9",
+    "consumer_script_sha256": "9ce37278bd531fe8cc0a5e59fffec40b40e174cfda755eeafc3f71e22f2bf653",
+    "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+    "profiles": {
+      "table-transact": {
+        "package_values": 17,
+        "operation_selection": [
+          "table.transact"
+        ],
+        "prepared_transfer_sha256": "81a17bc5d28445922c0e2b7bdc90cb380d40c4fd4a5eafad3a8631671962ec89",
+        "cold_source_sha256": "07e6d760158a8c4724d1552ebfe72f94f8b2041374d86e95e131e37a7acbd62e",
+        "recipe_sha256": "4f3278269983f827d16f07cc208662ad57311b571ec6653a8a302a19b0dd438f"
+      },
+      "checked-results-v2": {
+        "package_values": 17,
+        "operation_selection": [
+          "service.invoke",
+          "table.response-len",
+          "table.response-drop"
+        ],
+        "prepared_transfer_sha256": "1a76edd8c3bd6828695d017520a34ae533d77bd9ebbb1c9422090e18515ad119",
+        "cold_source_sha256": "343b220e14e2a7209f7420af7acaf43e9d86c512b9e0622032471cc176a35ed3",
+        "recipe_sha256": "4f3278269983f827d16f07cc208662ad57311b571ec6653a8a302a19b0dd438f"
+      }
+    }
+  },
+  "local_macos_supplement": {
+    "schema": "wasmc.local-macos-supplement/v1",
+    "accepted": true,
+    "os": "macOS 26.6.2 arm64",
+    "exact_dev_commit": "0bda18b0442f157d904370a3edcb1a5aa5528d67",
+    "compatibility_cells": 3,
+    "runtime_mirror_cells": 6,
+    "lib_search_cells": 5,
+    "hosted_macos_15_substitution": false,
+    "native": {
+      "input_commit": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+      "target": "aarch64-apple-darwin",
+      "consumer_rejection_controls": 12,
+      "manifest_sha256": "7ba28f15ccfa0ddde1b27005e358a03a3e8a1a6afc063939c30e35839e49f33e"
+    },
+    "log_digests": [
+      {
+        "check": "compatibility-18.19.1",
+        "log_sha256": "85b0ddb374cb95e72a97331a34ff6fb200d06fb701942a8ae6733ab1cc731e41"
+      },
+      {
+        "check": "compatibility-22.0.0",
+        "log_sha256": "14d5cb95c1d17cfb82132549e0edcf64667b8a08a926b7d7c373896f71f5dd7e"
+      },
+      {
+        "check": "compatibility-26.5.1",
+        "log_sha256": "22ebd952498c3b7cfe920f4be8d5fb6c83bf1bd036993d2b41b0e662258b18f7"
+      },
+      {
+        "check": "lib-search-18.19.1",
+        "log_sha256": "d55485a55ba0aadbebf1a16ef169e4cc26972911aa7138ae518c4c932ca4d16f"
+      },
+      {
+        "check": "lib-search-22.0.0",
+        "log_sha256": "e0d4be711cc52217c53187b0fc9414909832ca678e876bce2853af56babcbd7e"
+      },
+      {
+        "check": "lib-search-26.5.1",
+        "log_sha256": "c72b5ffdc37cfafa30c216759a0f3b9a88153d5f93162b50e030fac7e43500ed"
+      },
+      {
+        "check": "lib-search-bun",
+        "log_sha256": "ed82246c5b468d933b9269dd5e7b9039c93274d366e27f11b86ebc8ad3ef8ca9"
+      },
+      {
+        "check": "lib-search-deno-retry",
+        "log_sha256": "7023838c46a11e1e68e83c66727ba85d409ef65a050c8323ed3d6ff7f7510298"
+      },
+      {
+        "check": "runtime-bun",
+        "log_sha256": "bb45f1ce1bc3c6c7a5fe1f1ce041d224353cb61f772e720561574fb47a2882fc"
+      },
+      {
+        "check": "runtime-deno",
+        "log_sha256": "d13cd7f3b1ad89f80fd8623ccf79e4670ad7ed9769a2f7d6e379bc77a4456ad2"
+      },
+      {
+        "check": "runtime-node",
+        "log_sha256": "1813a2d414eba001af2b5a0c29263437fd5184fca6ad9a2ed0674aded892bf75"
+      }
+    ]
+  },
+  "independent_native_download_readback": {
+    "accepted": true,
+    "packages": [
+      {
+        "source": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+        "target": "aarch64-apple-darwin",
+        "package_manifest_sha256": "761a50cbfe1409243fbd86da8b0137628e94abb57d9b3eb043d763577ded31e6",
+        "files": 11
+      },
+      {
+        "source": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+        "target": "aarch64-pc-windows-msvc",
+        "package_manifest_sha256": "5199ed5ebf90e43b17d47e1079df1a6d82b2c70e9875917c8da59ca79729a2f4",
+        "files": 11
+      },
+      {
+        "source": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+        "target": "aarch64-unknown-linux-gnu",
+        "package_manifest_sha256": "547f013f498fa7c04b2468e68bbce16aecf62f16facbb906d2cc3d5201262981",
+        "files": 11
+      },
+      {
+        "source": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+        "target": "x86_64-apple-darwin",
+        "package_manifest_sha256": "06116e15afcaee4e93341fab1419d7b3d8813aa40de80c5e2a6e1399048244e4",
+        "files": 11
+      },
+      {
+        "source": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+        "target": "x86_64-pc-windows-msvc",
+        "package_manifest_sha256": "154d6c43cfb6787f3a6df48857ff8a9b5223fb55b7bb4495b27efe7e74cc22d6",
+        "files": 11
+      },
+      {
+        "source": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+        "target": "x86_64-unknown-linux-gnu",
+        "package_manifest_sha256": "27536c32b0e98383b95a5eb7e1a317895d5e242b8f3d419b6e05998dca02870a",
+        "files": 11
+      }
+    ]
+  },
+  "acceptance_path": "same-label exact-source targeted recovery",
+  "release_authority": "upstream WAsmC; MCPGit author-approved internal integration recorded at a0c65202"
+}
