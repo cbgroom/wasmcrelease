@@ -23,3 +23,18 @@ the published v0.0.31 Lib and SDK inputs and compares each retained digest
 before using them. The early Native job uses the exact carrier commit
 1178c0314fa9b1f3d70e20f51024ffa9d82f6502. Its evidence must bridge the final
 candidate's unchanged Native inputs before promotion.
+
+The public dev prerelease is v0.0.32-dev.1 at
+0bda18b0442f157d904370a3edcb1a5aa5528d67, with immutable product
+5fd4a3ce5130515f007df0caca567fc34aaa0290 and product-set SHA-256
+311d0ca1dfa417f85673f5a91083cfe54fc4e2a02236bc3101cd635178feab43.
+All 19 local candidate checks passed. GitHub Raw and jsDelivr each freshly
+installed Std 1.5.2 and passed the paired oracle. MCPGit main's existing
+packager accepted the transaction and read profiles separately with 17 assets
+each, using the original producer recipes. A second isolated transaction
+replay passed the MCPGit 18-import seal checks and two-row rollback.
+
+Public gates in progress: full consumer 46480454463, LibSearch 46480454871
+and Native compiler 46479658006. The admitted Pi model routes both answered
+the preflight; the actual review runs on the exact prod rehearsal after the
+main acceptance. Default install remains v0.0.31.
