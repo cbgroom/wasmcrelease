@@ -39,7 +39,7 @@
       ],
       "required_additional_reads": [],
       "final_answer_policy": "After the named compact-authority check passes, name agent-release-orientation.json and AGENTS.md literally, report the immutable tag and compiler path, and copy the complete 64-character compiler.sha256 value once. The word sha256 or a reference to that field does not report the compiler identity. Stop after these exact identities; do not scan the full manifest or history. The named compact check is sufficient for orientation. Run compiler and package checks only for tasks that request them.",
-      "lifecycle_status": "candidate-view"
+      "lifecycle_status": "prod-view"
     },
     "release-lib-route-readiness": {
       "authority_file": "release-lib-route-readiness.json",
@@ -49,10 +49,8 @@
         "package_routes": 43,
         "api_routes": 289,
         "candidate_extras": 0,
-        "formal_release_ready": false,
-        "blocking_conditions": [
-          "public consumer qualification and formal publication pending"
-        ],
+        "formal_release_ready": true,
+        "blocking_conditions": [],
         "index_entries": 332
       },
       "active_search": {
@@ -71,7 +69,7 @@
         "current_release": "release.json",
         "stages": "channels/dev.json, channels/main.json, channels/prod.json",
         "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-        "status": "candidate-view"
+        "status": "prod-view"
       },
       "valid_resolution_count": 1,
       "only_valid_closure": "Verify the exact42/247/289 candidate, read the channel authorities, then require the final local commit/tree GLM5.3 single-model receipt and independent review before publication. This projection proves complete product route closure only.",
@@ -267,9 +265,9 @@
       "states": {
         "qualified": true,
         "admitted": true,
-        "released": false,
-        "discoverable": false,
-        "installable": false
+        "released": true,
+        "discoverable": true,
+        "installable": true
       },
       "catalog_snapshot_boundary": "The candidate binds 43 exact Roots, including the independently reproduced JSON 0.2.4 Root. Consult the release channels for publication.",
       "exact_report": {
@@ -333,7 +331,8 @@
         },
         "lifecycle_authority": "release.json and channels/prod.json",
         "released": false
-      }
+      },
+      "lifecycle_status": "prod-view"
     },
     "host-authority-boundary": {
       "decision": "Inspect every generated import before instantiation and compare module, name, kind and signature with an application-owned exact allowlist.",
@@ -394,7 +393,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": false
+      "released": true
     },
     "qualification": {
       "kind": "verified-derived-json-overlay",
@@ -408,9 +407,9 @@
       "rule": "All 43 exact Lib Roots reuse the published v0.0.31 bytes and their original admitted producer."
     },
     "lifecycle": {
-      "status": "candidate-view",
+      "status": "prod-rehearsal-view",
       "authority": "release.json and channels/prod.json",
-      "rule": "This successor candidate is pending public consumer qualification and formal publication."
+      "rule": "This tree is the final production rehearsal. Exact-tree Pi qualification and formal publication are required before it is the public release."
     }
   }
 }
