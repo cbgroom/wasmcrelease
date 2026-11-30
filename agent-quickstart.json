@@ -16,7 +16,7 @@
     },
     "release-orientation": {
       "product_version": "v0.0.32",
-      "lifecycle_authority": "Read agent-release-orientation.json and run its check; open the full artifact inventory in manifest.json only if that compact authority fails validation. In the final answer, name agent-release-orientation.json literally as the compact authority. Compact release.json is lifecycle authority, not the artifact list.",
+      "lifecycle_authority": "Read agent-release-orientation.json and run its verify command. A passing compact check establishes which compiler path and digest to verify before compiling. Open inventories only if this check fails.",
       "entrypoint": "AGENTS.md",
       "compiler": {
         "path": "current/wasmc_compiler.wasm",
@@ -38,7 +38,7 @@
         "package-index.json.latest"
       ],
       "required_additional_reads": [],
-      "final_answer_policy": "After the named compact-authority check passes, name agent-release-orientation.json and AGENTS.md literally, report the immutable tag and compiler path, and copy the complete 64-character compiler.sha256 value once. The word sha256 or a reference to that field does not report the compiler identity. Stop after these exact identities; do not scan the full manifest or history. The named compact check is sufficient for orientation. Run compiler and package checks only for tasks that request them.",
+      "final_answer_policy": "After agent-release-orientation.json passes its named check, report four fields and stop: the immutable tag, AGENTS.md as entrypoint, agent-release-orientation.json as authority, and the compiler path with its complete compiler.sha256. This check is sufficient even when the question asks what to verify before compiling. Run no second check and read no compiler inventory when it passes. A build source commit is provenance; its value is not needed to pin the public tag.",
       "lifecycle_status": "prod-view"
     },
     "release-lib-route-readiness": {
@@ -123,9 +123,9 @@
         "Map is resident/local only and unsupported as a direct public WIT value result"
       ],
       "alternatives": [
-        "ordered list<Entry<K,V>> snapshot only when copied-value semantics are equivalent",
-        "declared resource for identity and mutation",
-        "otherwise stop"
+        "For a public Map value, use an ordered list<Entry<K,V>> snapshot when copied-value semantics are equivalent.",
+        "For a public Map that needs identity and mutation, use an explicitly declared resource.",
+        "For ordinary async source, stop unless another explicit, separately supported execution design meets the contract. The Map alternatives do not provide async behavior."
       ],
       "generate_source": false,
       "required_additional_reads": [],
@@ -286,7 +286,7 @@
         "root_inventory_sha256": "86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d",
         "library_import_module": "wasmc:lib/wasmc.std@1.5.2"
       },
-      "final_answer_policy": "Use only the exact WIT package identity and two API IDs in exact_report. Search hits also carry resolver IDs, which are routing keys. Describe the search without quoting any hit ID. Do not reproduce command arguments or partial digests. Name the resolved fields catalog_sha256, manifest_sha256, root_inventory_sha256, wit_sha256 and artifact_sha256. Report that behavior separately verified companion_sha256 and import_module by field name. Report installed_root_verified and the five states from release.json and channels/prod.json. Search and verification grant no caller approval.",
+      "final_answer_policy": "Use only the exact WIT package identity and two API IDs in exact_report. Search hits also carry resolver IDs, which are routing keys. Describe the search without quoting any hit ID. Do not reproduce command arguments or partial digests. Name the resolved fields catalog_sha256, manifest_sha256, root_inventory_sha256, wit_sha256 and artifact_sha256. Report that behavior separately verified companion_sha256 and import_module by field name. Report installed_root_verified and the five states from release.json and channels/prod.json. Search and verification grant no caller approval. exact_report supplies the published identity; only the caller approves use. Report the two WIT APIs, checks and observed state without quoting discovery guide paths.",
       "resolve": "node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d",
       "behavior": "node examples/base64/run.mjs",
       "install_reference": "catalog/INSTALL.md",
