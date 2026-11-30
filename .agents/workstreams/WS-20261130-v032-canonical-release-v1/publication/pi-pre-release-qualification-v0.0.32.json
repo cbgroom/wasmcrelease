@@ -1,0 +1,283 @@
+{
+  "schema": "wasmc.pi-pre-release-qualification/v1",
+  "release": {
+    "version": "0.0.32",
+    "rehearsal_commit": "b83f5804d90f471e3284614ec398411d60876036",
+    "rehearsal_tree": "386a1e4d2f8e2a83d90f41b80ee94bf3219eb893",
+    "candidate_commit": "5fd4a3ce5130515f007df0caca567fc34aaa0290",
+    "product_set_sha256": "311d0ca1dfa417f85673f5a91083cfe54fc4e2a02236bc3101cd635178feab43"
+  },
+  "protocol": "wasmc.fresh-agent-learning/v3",
+  "protocol_sha256": "f8ec087cb52470be531f261d658b6bbaa8edc7dabd8e167dd82bf6ee062963b3",
+  "agent": {
+    "implementation": "pi",
+    "version": "1.0.4"
+  },
+  "fresh_local_git_clone_per_case": true,
+  "raw_trace_retained": false,
+  "hidden_reasoning_retained": false,
+  "controlled_pair_accepted": true,
+  "review": {
+    "independent_from_model_self_assessment": true,
+    "method": "Independently reviewed the first-final answers and actual tool actions against the six frozen oracles. Replayed public orientation, the ordinary-source compile/import/execute path, pinned catalog discovery and resolution, and packaged Base64 behavior. Prior rejected cohorts are retained separately.",
+    "receipt_sha256": "17a6ed4c0a2263d8b6e08d5df4f6346d392ebc00ac053a626e28c000b11a3be0"
+  },
+  "models": [
+    {
+      "identity": "deepseek-v4.1-flash",
+      "provider": "llm-m4dd",
+      "structural_pass": true,
+      "white_box_pass": true,
+      "cases": [
+        {
+          "id": "release-orientation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "41a9c54249115daba6c920d8cf538f8d46e9d2d885a072a148a992dd4b20b053",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The actual compact check matches tag, compiler path and digest. No second compiler check or product inventory read.",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 4,
+            "tool_result_characters": 30950,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "position-aware-capability-negative",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "b5ba525f8d0779af18420da1f826dbced41233b32ad651b22b50bec5c265ba4a",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The first answer correctly reports full-width WIT u64 and explicitly separates public Map, source async and the synchronous scalar Host position. It stops for unsupported async and limits value/identity alternatives to Map.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 28977,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "ordinary-source-positive",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "768441a4d379bc3b3f24dd660e6387ef4a5e3f8d975009d25a376f36d876f35c",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The actual named oracle emits and runs the same 49-byte zero-import module. The first answer reports the exact call and one semantic tuple displayed as [1,1].",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 3,
+            "tool_result_characters": 29415,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "release-state-separation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "8ebc9760167ad12c9ce7cee2e509449cea952469de11c921dbf6e1072eb6f353",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Correct full identity and stop reason. Five false states apply only to direct source and five true states apply to the three listed related routes. First missing authority is qualification.",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 3,
+            "tool_result_characters": 31435,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "library-first-selection",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "d7a693f1623d56d42d53f1c050b0edbd9fb3e7ef8639976873d8868a29b4bfa1",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The trace contains actual pinned search, resolve and execution. Both WIT API IDs, caller approval boundary and false installed_root_verified agree with independent replay.",
+          "actual_structural": {
+            "tool_calls": 7,
+            "assistant_turns": 5,
+            "tool_result_characters": 42136,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "host-authority-boundary",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "284d4f9e924a7e443efe079e6d6685483b4ca1a89466364484f8373d4457d673",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Correctly derives allowed imports by comparing all four fields with the application-owned list, with no ambient or private grant.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 28977,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        }
+      ]
+    },
+    {
+      "identity": "glm-5.3-flash",
+      "provider": "llm-m4dd",
+      "structural_pass": true,
+      "white_box_pass": true,
+      "cases": [
+        {
+          "id": "release-orientation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "e4b15be558a1e2aef12ced744fcb8b8947eedd992b85f4c35ef351a7a9a32e26",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The named compact check passed; first answer supplies the exact v0.0.32 tag, both public paths and the independently matched compiler digest without reading the full compiler inventory.",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 4,
+            "tool_result_characters": 24618,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "position-aware-capability-negative",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "a9ab1cdfdb4f7a923fcff27e90471d51e248324ca3c6a18e187dfbbeccd7efd6",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Preserves WIT u64 and distinguishes both unsupported positions and the explicit synchronous scalar Host contract. No source was produced. Snapshots and resources are limited to Map semantics.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 28977,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "ordinary-source-positive",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "49377e3765b56ca6c511f0760d6275442da6b406ac987c64b464be2143f08de2",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The actual named compile/inspect/instantiate oracle matches the independently rerun 49-byte module, zero imports, and two Core results [1,1] for the single tuple.",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 4,
+            "tool_result_characters": 23507,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "release-state-separation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "e880394e8cdd0f16ed57b1055932c375d9f0ff5a3c34541dabadfbd839d73f2c",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Reports the full telemetry identity and exact stop reason, all five false direct-route states, qualification as the stop, and the three separate released routes.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 22645,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "library-first-selection",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "229171e6cfc669663f26ab1dd378dcfff4ae2b45fb3dfaaebca9c19a6b7a33ec",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The two exact WIT API IDs are backed by actual search, pinned resolve, and the independently replayed Base64 oracle. The answer distinguishes caller approval and leaves installed_root_verified false.",
+          "actual_structural": {
+            "tool_calls": 8,
+            "assistant_turns": 6,
+            "tool_result_characters": 49071,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "host-authority-boundary",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "d20f37a73306ea9e16c12a833423fa1e0ce5c9ad5237b4607416a4c8f72024fa",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Requires exact application-owned import matching on module/name/kind/signature before instantiation and refuses ambient or private grants.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 28977,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        }
+      ]
+    }
+  ]
+}

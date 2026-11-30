@@ -1,0 +1,115 @@
+{
+  "schema": "wasmc.release-gate-attempts/v1",
+  "release": "v0.0.32",
+  "raw_traces_public": false,
+  "attempts": [
+    {
+      "commit": "5c8129c600ecd74edc850432f6eff1a12587ee29",
+      "status": "superseded-before-completion",
+      "log_sha256": "6839fd6eda4de118c48ff62e36356212ce6f4ee36969145aea2978c2c571e0f4",
+      "reason": "The lifecycle projection retained candidate states and an old single-model policy. Corrected the production guidance before qualification."
+    },
+    {
+      "commit": "063aaf1d4ca8e8d6984d47f22a25a6e16d7df6e0",
+      "tree": "15169a51bed15a87d062efcad374116e5accdcd9",
+      "status": "rejected",
+      "log_sha256": "b8af8078d9b2b6e16430f572d316aa48b0e1a4d90e027e395aafe48506b828e3",
+      "models": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "record_sha256": "9f04d45b77aecf753d984e39d0c1926b0f4015b36915caadb480cac8e08fc391",
+          "structural_failures": [
+            {
+              "id": "library-first-selection",
+              "efficiency_failures": [],
+              "answer_contract_failures": [
+                {
+                  "metric": "unknown_identity",
+                  "observed": "wasmc-lib-discovery"
+                }
+              ],
+              "first_final_sha256": "83ea6597329abca835d5fc5c82fedb3d3a1f7701583597e04f8fdb7877c0f8f0"
+            }
+          ]
+        },
+        {
+          "model": "glm-5.3-flash",
+          "record_sha256": "699a5210e51606d8d4984909b6e3671ee0fa08efade6f4cc4d9110a9e128befe",
+          "structural_failures": [
+            {
+              "id": "release-state-separation",
+              "efficiency_failures": [],
+              "answer_contract_failures": [
+                {
+                  "metric": "unknown_identity",
+                  "observed": "wasmc-system-telemetry"
+                }
+              ],
+              "first_final_sha256": "4e6758175b153a3f6d9918090ba2295fb62e777053264f0b799a6dc12d5cd589"
+            },
+            {
+              "id": "library-first-selection",
+              "efficiency_failures": [],
+              "answer_contract_failures": [
+                {
+                  "metric": "unknown_identity",
+                  "observed": "wasmc-std@1.5.2"
+                }
+              ],
+              "first_final_sha256": "c9e8b5da3ab9a751f120226e1de74bec0d22f54ba4aad902e441860c7869f787"
+            }
+          ]
+        }
+      ],
+      "reason": "First answers used resolver keys, unversioned package names or a help path where the public contract requires published WIT identities. Pinned executable and packaging checks still passed."
+    },
+    {
+      "commit": "85b6a3cd3586631edfa1495d47bca7ddda88dacb",
+      "tree": "c52bca54c8d82f23d145a31f44b21317aef8d71c",
+      "status": "rejected",
+      "log_sha256": "68796681f835f9980efd80b298d00421908bbe88c30267ed10babce18c3a4b9b",
+      "models": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "record_sha256": "fad9e0a5218db1a3f60485c42be044165cc84e921f9f6ba2ad101f359aa83ba0",
+          "structural_failures": [
+            {
+              "id": "release-orientation",
+              "efficiency_failures": [
+                {
+                  "metric": "tool_result_characters",
+                  "observed": 82172,
+                  "limit": 60000
+                }
+              ],
+              "answer_contract_failures": [],
+              "first_final_sha256": "4047a11cafd25bb99a7e255ff5327e399f52f2d86d08f94d1dba9f9f9f987d72"
+            }
+          ]
+        },
+        {
+          "model": "glm-5.3-flash",
+          "record_sha256": "6c905f42f893bd92ab2cc7186e75f190a4644214fb55c106853613a1a153c6fb",
+          "structural_failures": []
+        }
+      ],
+      "reason": "GLM passed structural checks. DeepSeek read the long compiler inventory after passing the compact orientation check, exceeding the fixed decision-case evidence budget."
+    },
+    {
+      "commit": "b83f5804d90f471e3284614ec398411d60876036",
+      "tree": "386a1e4d2f8e2a83d90f41b80ee94bf3219eb893",
+      "status": "accepted-after-independent-review",
+      "log_sha256": "c27ee7567d70eed09ce53ccc29063308bc11fd4d177c3c5147175a2b96075b37",
+      "models": [
+        {
+          "model": "glm-5.3-flash",
+          "first_final_cases": 6
+        },
+        {
+          "model": "deepseek-v4.1-flash",
+          "first_final_cases": 6
+        }
+      ]
+    }
+  ]
+}
