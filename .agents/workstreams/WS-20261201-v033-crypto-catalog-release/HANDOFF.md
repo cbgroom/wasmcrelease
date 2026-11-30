@@ -67,10 +67,15 @@ SHA256SUMS is refreshed at the prod rehearsal, as for v0.0.32.
 Stage projections are in candidate view. The stale candidate digests in the
 copyable verify commands (inherited from v0.0.31) now name the real candidate.
 
-## Next
+## Published
 
-1. dev.1 stage, prerelease, then normal consumer (dev tag), LibSearch and
-   Native CI. Use only the documented same-label targeted recovery for
-   unassigned macOS jobs.
-2. main.1 with consumer evidence; prod rehearsal with refreshed integrity;
-   Pi controlled pair and independent review; tag, publish, read back.
+v0.0.33 is the formal Latest: tag object d8aabb7c -> 2678ca5a (main),
+release 463982321, 20 assets matched before publishing and read back
+anonymously (19/19 digests, 6/6 Native). Path: dev.1 (failed only the
+LibSearch Rust pins, not relabeled) -> dev.2 -> main.1 (consumer
+46514714041, LibSearch 46514722991, Native 46509297607) -> prod rehearsal
+2678ca5a with an accepted Pi controlled pair and independent review. No
+macOS runner recovery was needed. Receipts are in publication/.
+
+Open: validate-maintainer.sh still rejects the wasmc-json/wasmc-text
+source-free projections (baseline, identical on v0.0.32), not relaxed.

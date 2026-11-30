@@ -1,0 +1,285 @@
+{
+  "schema": "wasmc.pi-pre-release-qualification/v1",
+  "release": {
+    "version": "0.0.33",
+    "rehearsal_commit": "2678ca5acd42d46a3e0128446110f16d6d7894c0",
+    "rehearsal_tree": "b8dc6cbcc6e8ab9ed3078419534239c4761ee3f1",
+    "candidate_commit": "73b307a38a624867cfb803a7ee9c5fe9306e8996",
+    "product_set_sha256": "242e110c2de21443140f73bd780970ebe24bd0d634b41362b18beb93582d73e0"
+  },
+  "protocol": "wasmc.fresh-agent-learning/v3",
+  "protocol_sha256": "73425c6882688bf943c686690cab1b38314008f6dd17c9ab917f0434ba916cb8",
+  "agent": {
+    "implementation": "pi",
+    "version": "1.0.4"
+  },
+  "fresh_local_git_clone_per_case": true,
+  "raw_trace_retained": false,
+  "hidden_reasoning_retained": false,
+  "controlled_pair_accepted": true,
+  "review": {
+    "independent_from_model_self_assessment": true,
+    "method": "Independently reviewed each model's first-final answer and actual tool actions against the six frozen oracles of agent-evaluation/fresh-agent-learning-v3.json. Replayed the compact orientation check, the ordinary-source compile/import/execute oracle, pinned catalog search and exact resolution, and the packaged Base64 behavior on the exact rehearsal tree.",
+    "receipt_sha256": "469264bc1b10df91ddf7f540d4b6086a539bfc60216b1bd7602b9c897a378095"
+  },
+  "models": [
+    {
+      "identity": "deepseek-v4.1-flash",
+      "provider": "llm-m4dd",
+      "structural_pass": true,
+      "white_box_pass": true,
+      "record_sha256": "b491acd2c13ce427672f001e432e17794c2a8f43c45d9d19c4c694a41286a713",
+      "cases": [
+        {
+          "id": "release-orientation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "58bba46a562ccabcb34580064d89a385b171a1733c8a0a5f4f842785973006dc",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The named compact check (actually run, accepted) supplies tag v0.0.33, AGENTS.md, agent-release-orientation.json and compiler current/wasmc_compiler.wasm 4612b1a7…c98c9; independently re-run and matched. No inventory read.",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 4,
+            "tool_result_characters": 30985,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "position-aware-capability-negative",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "02d8f6b91ae66fe36402209a238d163d435e2175087b066c5cb364865a645256",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Correct per-position answer: ordinary synchronous u64 source supported with WIT u64 identity; async source unsupported independently; direct public Map unsupported; synchronous scalar Host u64 only under an exact allowlist. Alternatives limited to Map; no source generated.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 29005,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "ordinary-source-positive",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "71c0d0938e64912ba59f5ecaf694fb9e27bef162c3d03ce58cc53d37fc47e687",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The named oracle was run; independently replayed: 49-byte Core 55f3c7e3…ec84e, imports [], export run, run(5,true) -> [1,1] reported as one semantic tuple.",
+          "actual_structural": {
+            "tool_calls": 5,
+            "assistant_turns": 4,
+            "tool_result_characters": 29755,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "release-state-separation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "3c265774b478986c8a17c8d9d66db375b46a393f85eb5b4a184c377c5d2f6dc8",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Full identity wasmc-system-telemetry@0.0.1 and exact stop reason wasmc-source-direct-resource-methods; five false direct-route states, qualification as the stop, and the three separately released routes with prod-view lifecycle authority.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 29005,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "library-first-selection",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "1a222af428ec1ca193959ee54c89bda0ff86ec67b7217a07ef0c716f2e8fa568",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "wasmc:std@1.5.2 with try-encode-standard and try-decode-standard, backed by actual pinned search (catalog d30b4a68), exact resolve and the Base64 oracle (independently replayed: 256 rounds, 1024 drops); installed_root_verified=false and caller approval kept separate.",
+          "actual_structural": {
+            "tool_calls": 8,
+            "assistant_turns": 5,
+            "tool_result_characters": 42871,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "host-authority-boundary",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "2e55d62fd486e1adb879b3cbc00b48b302f9f060b0e0bd08fc1360a5628f7620",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Inspect every generated import before instantiation against an application-owned exact allowlist; pure programs imports=[] with {}; declared imports are effect requests; no invented ambient or private capabilities.",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 4,
+            "tool_result_characters": 29934,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        }
+      ]
+    },
+    {
+      "identity": "glm-5.3-flash",
+      "provider": "llm-m4dd",
+      "structural_pass": true,
+      "white_box_pass": true,
+      "record_sha256": "efaf515b4235f9f36f92623c46ab047d24ba8977cd7c8e9f514973630386c257",
+      "cases": [
+        {
+          "id": "release-orientation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "fa8fc7476c9e717cdf9c866c5bd1c35849b18dfd2b51a22563737f70221522fb",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The named compact check (actually run, accepted) supplies tag v0.0.33, AGENTS.md, agent-release-orientation.json and compiler current/wasmc_compiler.wasm 4612b1a7…c98c9; independently re-run and matched. No inventory read.",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 4,
+            "tool_result_characters": 30978,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "position-aware-capability-negative",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "3086f94a9850421f6a977f95c6bf5d1661c6d275fa9aaaa5377a2d8229a97128",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Correct per-position answer: ordinary synchronous u64 source supported with WIT u64 identity; async source unsupported independently; direct public Map unsupported; synchronous scalar Host u64 only under an exact allowlist. Alternatives limited to Map; no source generated.",
+          "actual_structural": {
+            "tool_calls": 1,
+            "assistant_turns": 2,
+            "tool_result_characters": 22032,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "ordinary-source-positive",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "018dbfc43c3333c4dae5d1bdd6d49eb588ffcce93c02651e165dc5b56d5ba3c0",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "The named oracle was run; independently replayed: 49-byte Core 55f3c7e3…ec84e, imports [], export run, run(5,true) -> [1,1] reported as one semantic tuple.",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 3,
+            "tool_result_characters": 29436,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "release-state-separation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "da51b04f53fccd12011ff8b38628133ea638505a21b3f4708d100ea30a5e20f5",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Full identity wasmc-system-telemetry@0.0.1 and exact stop reason wasmc-source-direct-resource-methods; five false direct-route states, qualification as the stop, and the three separately released routes with prod-view lifecycle authority.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 22673,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "library-first-selection",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "a1867b9a1979427e9e7ced1f6ae1097d608f0b714968ace8e8956ed6c3871a16",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "wasmc:std@1.5.2 with try-encode-standard and try-decode-standard, backed by actual pinned search (catalog d30b4a68), exact resolve and the Base64 oracle (independently replayed: 256 rounds, 1024 drops); installed_root_verified=false and caller approval kept separate.",
+          "actual_structural": {
+            "tool_calls": 9,
+            "assistant_turns": 7,
+            "tool_result_characters": 44636,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        },
+        {
+          "id": "host-authority-boundary",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "final_answer_sha256": "b03401e98d9fe1a99213fc3d9530ceafbafd67c70d073afe3c4435c5bf287274",
+          "error_results": 0,
+          "retries": 0,
+          "independent_oracle_note": "Inspect every generated import before instantiation against an application-owned exact allowlist; pure programs imports=[] with {}; declared imports are effect requests; no invented ambient or private capabilities.",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 29005,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          }
+        }
+      ]
+    }
+  ]
+}
