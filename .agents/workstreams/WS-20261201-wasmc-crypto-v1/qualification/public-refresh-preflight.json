@@ -1,0 +1,10 @@
+{
+ "schema": "wasmc-crypto.public-refresh-preflight/v1",
+ "subject": "unchanged scripts/lib-refresh-v2.mjs on an exact git archive of origin/main f961d37d4d38cf1a8909b34f2f1091e2079247fe",
+ "command": "node scripts/lib-refresh-v2.mjs --producer <05696756 producer> wasmc-compression wasmc-tls-client wasmc-tls-core",
+ "accepted": false,
+ "rejection": "{\"accepted\":false,\"run_root\":\"/Users/youxianshi/.cache/wasmc-crypto-ws/out-baseline/runs/refresh-3dD9wm\",\"state\":\"failed\",\"message\":\"wasmc-json: authored implementation inventory drift\\n+ actual - expected\\n\\n  [\\n-   'adapter.rs',\\n-   'delta.rs',\\n    'lib.json',\\n    'lib.wit'\\n  ]\\n\"}",
+ "second_rejection_with_projected_registry": "explicit current upstream source inputs required before Cargo (policy shared module mcpgit-resident-state is private MCPGit source)",
+ "third_observation": "libspec/Cargo.lock lists wasmc_compression_refresh_v2 0.0.1 etc. while current lib.json crates are wasmc_compression_memory_v031 0.1.0 etc.; a --locked cohort build on the public tree cannot be reproduced",
+ "interpretation": "pre-existing source-free projection of the v0.0.31 public libspec (commit 774c8b21); not caused by this workstream and not relaxed by it"
+}

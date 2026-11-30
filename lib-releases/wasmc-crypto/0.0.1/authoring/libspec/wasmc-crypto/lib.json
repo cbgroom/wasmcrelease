@@ -1,0 +1,165 @@
+{
+  "schema": "wasmc.lib-refresh-source/v2",
+  "id": "wasmc-crypto",
+  "version": "0.0.1",
+  "profile": "value",
+  "crate": "wasmc_crypto_refresh_v2",
+  "artifact_name": "wasmc_crypto_refresh_v2",
+  "world": "crypto",
+  "description": "Import-free RustCrypto primitives: SHA-256/384/512, HMAC-SHA256, HKDF-SHA256, AES-128/256-GCM and P-256 ECDH/ECDSA (ES256, raw and DER). Callers supply every key, nonce, salt and random value; no entropy, clock or key-storage authority.",
+  "dependencies": [
+    "aes-gcm",
+    "ecdsa",
+    "hkdf",
+    "hmac",
+    "p256",
+    "sha2",
+    "zeroize"
+  ],
+  "apis": [
+    {
+      "api": "sha256",
+      "delta": "One-shot 32-byte digest. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "sha2 0.10.9 Sha256",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "sha384",
+      "delta": "One-shot 48-byte digest. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "sha2 0.10.9 Sha384",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "sha512",
+      "delta": "One-shot 64-byte digest. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "sha2 0.10.9 Sha512",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "hmac-sha256",
+      "delta": "RFC 2104/4231 32-byte tag; any key length. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "hmac 0.12.1 Hmac<Sha256>",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "hmac-sha256-verify",
+      "delta": "Constant-time full 32-byte tag check; truncated tags reject as invalid-length. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "hmac 0.12.1 Mac::verify_slice",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "hkdf-sha256",
+      "delta": "RFC 5869 extract+expand; empty salt equals HashLen zeros; length 1..=8160. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "hkdf 0.12.4 Hkdf<Sha256>",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "hkdf-sha256-extract",
+      "delta": "RFC 5869 32-byte PRK. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "hkdf 0.12.4 Hkdf::extract",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "hkdf-sha256-expand",
+      "delta": "RFC 5869 expand; PRK must be at least 32 bytes; length 1..=8160. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "hkdf 0.12.4 Hkdf::from_prk",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "aes-gcm-encrypt",
+      "delta": "16- or 32-byte key selects AES-128/256-GCM; exactly 96-bit nonce; returns ciphertext||16-byte tag. Caller must never reuse a nonce under one key. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "aes-gcm 0.10.3 Aes128Gcm/Aes256Gcm",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "aes-gcm-decrypt",
+      "delta": "Input is ciphertext||16-byte tag; any tag/AAD/ciphertext mismatch returns authentication-failed and no plaintext. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "aes-gcm 0.10.3 Aead::decrypt",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "p256-public-key",
+      "delta": "32-byte big-endian scalar in [1,n-1] to 65-byte uncompressed SEC1 point. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "p256 0.13.2 SecretKey::public_key",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "p256-ecdh",
+      "delta": "Peer key is validated 33/65-byte SEC1 point; returns 32-byte x-coordinate (RFC 8291 ecdh_secret). All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "p256 0.13.2 ecdh::diffie_hellman",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "p256-ecdsa-sign",
+      "delta": "ES256: SHA-256 over the message, RFC 6979 deterministic nonce, 64-byte raw r||s (JOSE). All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "p256 0.13.2 ecdsa::SigningKey",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "p256-ecdsa-verify",
+      "delta": "ES256 verification of 64-byte raw r||s; Ok(false) for a well-formed non-matching signature. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "p256 0.13.2 ecdsa::VerifyingKey",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "p256-signature-to-der",
+      "delta": "64-byte raw r||s to ASN.1 DER for OpenSSL interop. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "ecdsa 0.16.9 Signature::to_der",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "p256-signature-from-der",
+      "delta": "Strict ASN.1 DER (max 72 bytes) to 64-byte raw r||s. All buffers are raw bytes; aggregate input per call is bounded to 4 MiB; errors are a closed enum and never trap on malformed input.",
+      "ecosystem": "ecdsa 0.16.9 Signature::from_der",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    }
+  ]
+}

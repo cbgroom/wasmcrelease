@@ -1,0 +1,178 @@
+{
+ "schema": "wasmc-crypto.q1/v1",
+ "artifact_sha256": "dd4aa0a7b38a54116ccaea53d82ec094bb1202e7ae5499d52e7f63db8090baa9",
+ "manifest_sha256": "ee96bd4f0d9777306efcb40f39450fced5fce46e896efbdf5997387ecc782ec8",
+ "environment": {
+  "node": "v26.12.1",
+  "v8": "14.6.202.34-node.40",
+  "openssl": "4.1.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "os_release": "25.6.0",
+  "cpu": "Apple M4",
+  "cpus": 10,
+  "memory_bytes": 34359738368
+ },
+ "wycheproof": {
+  "repository": "https://github.com/C2SP/wycheproof",
+  "commit": "c0cfeee0654850a5f407628a00381e6e685227cd",
+  "files": {
+   "aes_gcm_test": {
+    "sha256": "985e5ecc172e181eaf49e89508b9470dcf478002eb7e8559c707eb42dc97dfe7",
+    "bytes": 213177
+   },
+   "hmac_sha256_test": {
+    "sha256": "2d201cfa61d1bf95e6f5d07d96634b4a348b31e8eaa277ad7c8d09677b7a743f",
+    "bytes": 69111
+   },
+   "hkdf_sha256_test": {
+    "sha256": "bb2b462a38b251cb52a2aede706d6d4b62b26864f4e80c95497507ddb07c5f1e",
+    "bytes": 92505
+   },
+   "ecdh_secp256r1_ecpoint_test": {
+    "sha256": "648f16d077caf2400d02331ca51f44744c72c799830c8d0595d0b18b6dd9f886",
+    "bytes": 200088
+   },
+   "ecdsa_secp256r1_sha256_p1363_test": {
+    "sha256": "c60de693930e386c3a5472d08081623ef8504decc54b38ac01ec6b2a2575c986",
+    "bytes": 242550
+   },
+   "ecdsa_secp256r1_sha256_test": {
+    "sha256": "182db4f3e230f6f9fa9f800d2a614dede30284b8e8438bbfe1171905402e9332",
+    "bytes": 327156
+   }
+  }
+ },
+ "sections": {
+  "wycheproof-aes-gcm": {
+   "pass": 316,
+   "fail": 0,
+   "notes": {
+    "non-96-bit-nonce-rejected": 119,
+    "aes-192-key-rejected": 64
+   }
+  },
+  "wycheproof-hmac-sha256": {
+   "pass": 261,
+   "fail": 0,
+   "notes": {
+    "truncated-tag-compared-by-prefix": 87
+   }
+  },
+  "wycheproof-hkdf-sha256": {
+   "pass": 86,
+   "fail": 0,
+   "notes": {}
+  },
+  "wycheproof-ecdh-p256": {
+   "pass": 355,
+   "fail": 0,
+   "notes": {
+    "acceptable:accepted-correct": 1
+   }
+  },
+  "wycheproof-ecdsa-p256-p1363": {
+   "pass": 262,
+   "fail": 0,
+   "notes": {}
+  },
+  "wycheproof-ecdsa-p256-der": {
+   "pass": 484,
+   "fail": 0,
+   "notes": {
+    "invalid-der-rejected-by-parser": 287
+   }
+  },
+  "openssl-diff-sha2": {
+   "pass": 792,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-hmac": {
+   "pass": 300,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-hkdf": {
+   "pass": 300,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-aes-gcm-encrypt": {
+   "pass": 300,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-aes-gcm-decrypt-openssl-sealed": {
+   "pass": 300,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-aes-gcm-openssl-decrypts-lib": {
+   "pass": 300,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-p256-public-key": {
+   "pass": 200,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-p256-ecdh": {
+   "pass": 200,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-p256-ecdh-compressed": {
+   "pass": 200,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-es256-lib-sign-openssl-verify": {
+   "pass": 200,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-es256-openssl-sign-lib-verify": {
+   "pass": 200,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-es256-openssl-sign-lib-verify-compressed-key": {
+   "pass": 200,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-der-openssl-to-raw": {
+   "pass": 200,
+   "fail": 0,
+   "notes": {}
+  },
+  "openssl-diff-der-lib-openssl-verify": {
+   "pass": 200,
+   "fail": 0,
+   "notes": {}
+  },
+  "generic-coreCaller-conformance": {
+   "pass": 1024,
+   "fail": 0,
+   "notes": {}
+  },
+  "no-trap-fuzz": {
+   "pass": 5000,
+   "fail": 0,
+   "notes": {}
+  },
+  "no-trap-fuzz-instance-healthy": {
+   "pass": 1,
+   "fail": 0,
+   "notes": {}
+  }
+ },
+ "failures": [],
+ "totals": {
+  "pass": 11681,
+  "fail": 0
+ },
+ "accepted": true
+}

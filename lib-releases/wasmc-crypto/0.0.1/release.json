@@ -1,0 +1,76 @@
+{
+  "schema": "wasmc.standalone-lib-release/v1",
+  "id": "wasmc-crypto",
+  "version": "0.0.1",
+  "tag": "wasmc-crypto-v0.0.1",
+  "latest": false,
+  "compatible_release": "v0.0.31",
+  "scope": "standalone additive import-free cryptographic primitive Lib; existing current catalog, LibSearch index, compiler, CoreLib, Host contracts, TLS Roots and channels unchanged",
+  "APIs": 16,
+  "profile": "value",
+  "imports": {
+    "core": 0,
+    "component": 0
+  },
+  "root_manifest": {
+    "path": "root/lib.json",
+    "bytes": 6226,
+    "sha256": "ee96bd4f0d9777306efcb40f39450fced5fce46e896efbdf5997387ecc782ec8",
+    "mode": "0644"
+  },
+  "root_core": {
+    "path": "root/artifact.wasm",
+    "bytes": 105779,
+    "sha256": "dd4aa0a7b38a54116ccaea53d82ec094bb1202e7ae5499d52e7f63db8090baa9",
+    "mode": "0644"
+  },
+  "root_component": {
+    "path": "root/component.wasm",
+    "bytes": 111885,
+    "sha256": "58b6c13cfad4c1049a9a8915a2b2c438bbdce5c2ad19c613711868d7fc941f4c",
+    "mode": "0644"
+  },
+  "root_wit": {
+    "path": "root/lib.wit",
+    "bytes": 2038,
+    "sha256": "f9ba2bd0904764f03d43e20e9ffa16a8c38e71fd639bcfee73bc51a5441cfe53",
+    "mode": "0644"
+  },
+  "root_inventory_sha256": "0f78759436faa43a98be1b57aa826497ebcbedf0d23d11001c90ee00c182b8a6",
+  "refresh_fingerprint": "5890c9b6237472edfa0cf1a80e1bfd6d1d7569936371e75b0ca74be18742c1b4",
+  "producer": {
+    "source": "private WAsmC Source 05696756c6a5252e62ab18a0fdfce34e63c37658 (v0.0.31 compiler source) built in maintainer custody",
+    "sha256": "389c057ab8261bac99fa3e078a5ae45346d79dd3b9d648a280c86f5062aca010",
+    "command": "wasmc lib build + wasmc lib verify via scripts/lib-refresh-v2.mjs"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "target": "wasm32-unknown-unknown"
+  },
+  "cargo_lock": {
+    "path": "authoring/Cargo.lock",
+    "bytes": 17681,
+    "sha256": "efb664bb6d37be5430350532cb631dc0affaad65126af7d5d4068846e595252d",
+    "mode": "0644"
+  },
+  "rust_dependencies": {
+    "sha2": "0.10.9",
+    "hmac": "0.12.1",
+    "hkdf": "0.12.4",
+    "aes-gcm": "0.10.3",
+    "p256": "0.13.2",
+    "ecdsa": "0.16.9",
+    "zeroize": "1.9.1",
+    "wit-bindgen": "0.62.0"
+  },
+  "license": "WAsmC Research-Only Non-Commercial License 1.0 (root/LICENSE); third-party notices retain original licenses (root/licenses/)",
+  "qualification": ".agents/workstreams/WS-20261201-wasmc-crypto-v1/qualification",
+  "nonclaims": [
+    "ordinary .wasmc source calls through the canonical Host SDK",
+    "admission into the v0.0.31 current catalog or LibSearch index",
+    "key generation, randomness or key custody",
+    "mobile or physical-device execution",
+    "independent formal audit of the RustCrypto crates",
+    "production readiness"
+  ]
+}
