@@ -6,7 +6,7 @@ fn current_core_snapshot_search_lookup_and_post_return_without_jit() {
     let bytes = std::fs::read(format!("{root}/artifact.wasm")).unwrap();
     assert_eq!(format!("{:x}", Sha256::digest(&bytes)), wasmc_lib_search_component::LIB_ARTIFACT_SHA256);
     let index = std::fs::read(std::env::var("WASMC_SEARCH_INDEX_PATH").unwrap()).unwrap();
-    assert_eq!(format!("{:x}", Sha256::digest(&index)), "54cf07485ffe413f8da96352591d66a27d8b5b91ea49f9f544b61489b05b21cd");
+    assert_eq!(format!("{:x}", Sha256::digest(&index)), "34523a32ffc3a6a7e2628e42edab8dc6c3ee129f9db2a4bc800be0018673a8db");
     let engine = Engine::default(); let module = Module::new(&engine, &bytes[..]).unwrap();
     assert_eq!(module.imports().count(), 0);
     let mut store = Store::new(&engine, ());
@@ -26,7 +26,7 @@ fn current_core_snapshot_search_lookup_and_post_return_without_jit() {
         let p=put(&mut store,&index);let result=snapshot.call(&mut store,(p,index.len()as i32)).unwrap();
         let mut v=[0;36];memory.read(&store,result as usize,&mut v).unwrap();assert_eq!(v[0],0);
         let n=|i|u32::from_le_bytes(v[i..i+4].try_into().unwrap());
-        assert_eq!((n(4),n(8),n(12),n(16)),(332,43,289,43));post_snapshot.call(&mut store,result).unwrap();
+        assert_eq!((n(4),n(8),n(12),n(16)),(370,44,326,44));post_snapshot.call(&mut store,result).unwrap();
         let p=put(&mut store,&index);let q=put(&mut store,b"base64");
         let result=search.call(&mut store,(p,index.len()as i32,q,6,0,0,0,0,0,0,1,0,64)).unwrap();
         let mut v=[0;12];memory.read(&store,result as usize,&mut v).unwrap();assert_eq!(v[0],0);assert!(u32::from_le_bytes(v[8..].try_into().unwrap())>=2);post_search.call(&mut store,result).unwrap();

@@ -1,0 +1,267 @@
+{
+  "schema": "wasmc.public-ci-suite/v1",
+  "label": "local-rust-node",
+  "family": "rust",
+  "runtime": "node",
+  "mirror": "github",
+  "source_commit": "d6a474695e3df426c8f019af0ffb6de3be5ca6ac",
+  "dirty": true,
+  "platform": "darwin",
+  "arch": "arm64",
+  "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+  "runtime_version": "v25.6.0",
+  "tests": [
+    {
+      "id": "lib-package-contracts",
+      "invocation": {
+        "command": "node",
+        "args": [
+          "scripts/validate-libs.mjs"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 846,
+      "observation": {
+        "accepted": true,
+        "schema": "wasmc.public-crypto-additive-projection/v1",
+        "catalog_sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
+        "prior_catalog_sha256": "6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d",
+        "prior_closure": {
+          "schema": "wasmc.public-json-derived-projection/v1",
+          "accepted": true,
+          "catalog_sha256": "6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d",
+          "prior_catalog_sha256": "355bcc7cf6e006616f9e7938b9c5222d922ef76590e27db633e88c64036816c2",
+          "receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
+          "authority_commit": "f0166ba76b8613f6decd1ab7c362ca8a9cd90031",
+          "packages": 43,
+          "root_files": 823,
+          "index_entries": 332,
+          "private_provenance_verified": false,
+          "release": false
+        },
+        "added": {
+          "id": "wasmc-crypto",
+          "version": "0.0.2",
+          "manifest_sha256": "6b0dbcccc46be956e047e324c1d83e79567321606462b6b7dad5a4ab0fdcd552",
+          "root_inventory_sha256": "3a3230fb2bdabe8eb9ff9e84085e99ecba36531bb247a1e5e1e27975366a28d8",
+          "refresh_receipt_sha256": "daffdba0273d2b5fcd26fc644666b0560ff3510b89a1fc37b09b34b1adf05fc8"
+        },
+        "packages": 44,
+        "root_files": 841,
+        "index_entries": 370,
+        "added_apis": 37,
+        "private_provenance_verified": false,
+        "release": false,
+        "scope": "current complete Roots, public WIT routes, source/notice pins and actual compiled Core Search; source-only Native remains unexecuted"
+      },
+      "rust_test_summaries": []
+    },
+    {
+      "id": "wasmtime-component-consumer-tests",
+      "invocation": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "--release"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 69582,
+      "observation": null,
+      "rust_test_summaries": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        }
+      ]
+    },
+    {
+      "id": "wasmi-wasmtime-runtime-sdk-tests",
+      "invocation": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "--release",
+          "-p",
+          "wasmc-core-runtime"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 62370,
+      "observation": null,
+      "rust_test_summaries": [
+        {
+          "result": "ok",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 18,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 14,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        }
+      ]
+    },
+    {
+      "id": "rust-generic-host-sdk-tests",
+      "invocation": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "sdk/wasmc-host/Cargo.toml"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 56317,
+      "observation": null,
+      "rust_test_summaries": [
+        {
+          "result": "ok",
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        }
+      ]
+    },
+    {
+      "id": "native-current-compiler-CLI-tests",
+      "invocation": {
+        "command": "cargo",
+        "args": [
+          "test",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "sdk/wasmc-native-compiler/Cargo.toml"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 101495,
+      "observation": null,
+      "rust_test_summaries": [
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        },
+        {
+          "result": "ok",
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered": 0
+        }
+      ]
+    },
+    {
+      "id": "current-generated-Component-SDK-full-index-execution",
+      "invocation": {
+        "command": "cargo",
+        "args": [
+          "run",
+          "--locked",
+          "--release"
+        ]
+      },
+      "accepted": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_ms": 1610,
+      "observation": {
+        "accepted": true,
+        "generated_sdk": true,
+        "packages": 44,
+        "entries": 370,
+        "component_calls": 1150,
+        "larger_page_and_full_index": true
+      },
+      "rust_test_summaries": []
+    }
+  ],
+  "accepted": true,
+  "rust_toolchain": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "profile": "release",
+    "build_jobs": null
+  }
+}
