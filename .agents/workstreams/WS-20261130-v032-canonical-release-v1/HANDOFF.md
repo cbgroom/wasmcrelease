@@ -45,3 +45,13 @@ versions on the exact dev tree. An exact-source macOS arm64 Native package
 passed the ordinary consumer and 12 rejection controls. See
 local-macos-supplement.json. These results supplement the published
 macos-15 CI requirements. Unassigned hosted jobs remain pending.
+
+The separate Native download-only recovery 46486244072 passed the four
+existing Linux and Windows packages, from the exact carrier build. It
+compiled no replacement CLI. Recovery ref
+work/WS-20261130-v032-macos-runner-recovery also dispatched the consolidated
+same-label macos-15 job 46486025491, using the exact frozen dev and Native
+carrier checkout. Both the original macOS ARM Native job and the recovery
+job are waiting for an assigned runner. Do not treat the macOS 26.6.2
+supplement as a hosted macos-15 result. Main requires successful exact
+consumer coverage, then prod needs the final two-model rehearsal review.
