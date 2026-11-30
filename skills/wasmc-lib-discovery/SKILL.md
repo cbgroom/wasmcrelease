@@ -7,7 +7,7 @@ metadata:
 
 # Library-first discovery
 
-Use the v0.0.31 product’s `catalog/libs-current-v2.json`, independently pinned
+Use the v0.0.32 product’s `catalog/libs-current-v2.json`, independently pinned
 below. It binds 43 complete current package Roots, including 17 native-source
 packages. LibSearch 0.6.0 executes lookup and paginated search over 43 package and
 289 API routes. A search result establishes discovery; channel authorities
@@ -19,8 +19,8 @@ physical-device support.
 Run from the verified immutable product or tooling root:
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 ac32312f3e06f7ca2b3f8e20d66ecd4914f1ffd10ad45ae1cef4ff06a9628192 --limit 8
-node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 ac32312f3e06f7ca2b3f8e20d66ecd4914f1ffd10ad45ae1cef4ff06a9628192 --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --limit 8
+node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --limit 8
 ```
 
 The first query returns identity

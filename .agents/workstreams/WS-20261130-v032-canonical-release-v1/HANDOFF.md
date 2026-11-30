@@ -13,3 +13,13 @@ instructions. Preserve outward licenses and notices. MCPGit deploys itself.
 
 Next: bind exact reused inputs to the old tag, materialize successor carriers
 and Host receipts, and run dev qualification on a separate version.
+
+The checked compiler and Runtime inputs are qualified. Native current Source
+and portable output have identical eight modules and identical frame for the
+public write fixture. Both profile routes and the transaction rollback remain
+covered. Thirty source-free compiler checks and fifteen Runtime commands
+passed across Node, Bun and Deno. The whole candidate explicitly reopens
+the published v0.0.31 Lib and SDK inputs and compares each retained digest
+before using them. The early Native job uses the exact carrier commit
+1178c0314fa9b1f3d70e20f51024ffa9d82f6502. Its evidence must bridge the final
+candidate's unchanged Native inputs before promotion.

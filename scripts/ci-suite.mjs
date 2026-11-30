@@ -42,7 +42,7 @@ export function canonicalHostCapacityCheck(version,runtime='node') {
     ?{id:'canonical-host-source-capacity',...js(runtime,'scripts/test-canonical-host-capacity-v031.mjs',[],['--allow-read'])}:null;
 }
 export function checkedChunkAdmissionCheck(version,runtime='node') {
-  return version==='0.0.31'
+  return ['0.0.31','0.0.32'].includes(version)
     ?{id:'checked-chunk-admission-contract',...js(runtime,'scripts/test-checked-chunk-admission-v031.mjs',[],['--allow-read'])}:null;
 }
 export function suiteCases(family,runtime='node',mirror='github') {

@@ -1,6 +1,7 @@
-# WAsmC 0.0.31
+# WAsmC 0.0.32
 
-WAsmC 0.0.31 includes JSON 0.2.4 for constructing values, applying ordered edits
+WAsmC 0.0.32 completes the Canonical Host table transaction call signature.
+The release retains JSON 0.2.4 for constructing values, applying ordered edits
 and reading typed values from ordinary WAsmC and the Rust 2024 SDK. The
 compiler and Host tooling accept larger inputs. Selected fixed limits on
 ordinary collections and JSON operations have been removed. Execution memory
@@ -44,7 +45,7 @@ The pinned catalog owns complete Roots, WIT, SDK views and dependency notices.
 Its 43 package routes and 289 API routes give 332 exact search entries.
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 ac32312f3e06f7ca2b3f8e20d66ecd4914f1ffd10ad45ae1cef4ff06a9628192 --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d --limit 8
 node examples/base64/run.mjs
 ```
 
@@ -80,4 +81,4 @@ capability. System Telemetry supports its declared Component resource view;
 ordinary-source direct resource methods remain unsupported. Client Foundation
 and Gateway remain incubating.
 
-See the [0.0.31 release notes](docs/RELEASE_V031.md) for the JSON API and validation scope.
+See the [0.0.32 release notes](docs/RELEASE_V032.md) for the Canonical Host profiles and validation scope.
