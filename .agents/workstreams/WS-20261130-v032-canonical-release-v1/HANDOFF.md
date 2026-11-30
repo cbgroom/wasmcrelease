@@ -38,3 +38,10 @@ Public gates in progress: full consumer 46480454463, LibSearch 46480454871
 and Native compiler 46479658006. The admitted Pi model routes both answered
 the preflight; the actual review runs on the exact prod rehearsal after the
 main acceptance. Default install remains v0.0.31.
+
+Independent macOS 26.6.2 arm64 replay passed all 3 compatibility cells,
+6 Runtime/mirror cells and 5 LibSearch cells at the workflow-pinned runtime
+versions on the exact dev tree. An exact-source macOS arm64 Native package
+passed the ordinary consumer and 12 rejection controls. See
+local-macos-supplement.json. These results supplement the published
+macos-15 CI requirements. Unassigned hosted jobs remain pending.
