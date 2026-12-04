@@ -1,0 +1,228 @@
+{
+  "schema": "wasmc.compiler-warm-paired-observation/v1",
+  "machine": "Apple M4",
+  "baseline_compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+  "optimized_compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+  "method": "24 within-fixture pairs following warmup, alternating compiler order and checking the output digest for each measured batch. Cold initialization excluded.",
+  "benchmark_script_sha256": "28f6aefcad8ea30e80ca692f84ec50b167e99f3e8d4389a8f2f2dd785bb66cef",
+  "engines": {
+    "node25": {
+      "version": "v25.6.0",
+      "source_observation_sha256": "352097a5a14d80c030f72c9907b5cc6edae160b012eb5961604c5f4cf23f44c7",
+      "measurements": [
+        {
+          "fixture": "small_scalar",
+          "source_bytes": 126,
+          "loops_per_sample": 800,
+          "baseline_median_ms": 0.0056579,
+          "optimized_median_ms": 0.0053013,
+          "paired_median_percent_change": -6.748
+        },
+        {
+          "fixture": "structured_variant",
+          "source_bytes": 697,
+          "loops_per_sample": 800,
+          "baseline_median_ms": 0.0367132,
+          "optimized_median_ms": 0.0356736,
+          "paired_median_percent_change": -3.582
+        },
+        {
+          "fixture": "policy_small",
+          "source_bytes": 2562,
+          "loops_per_sample": 443,
+          "baseline_median_ms": 0.0975415,
+          "optimized_median_ms": 0.0924116,
+          "paired_median_percent_change": -4.927
+        },
+        {
+          "fixture": "policy_large",
+          "source_bytes": 30995,
+          "loops_per_sample": 34,
+          "baseline_median_ms": 1.3324559,
+          "optimized_median_ms": 1.2669154,
+          "paired_median_percent_change": -4.937
+        },
+        {
+          "fixture": "std_mix_large",
+          "source_bytes": 112300,
+          "loops_per_sample": 12,
+          "baseline_median_ms": 4.5281128,
+          "optimized_median_ms": 4.3160834,
+          "paired_median_percent_change": -4.6
+        },
+        {
+          "fixture": "canonical_host",
+          "source_bytes": 17924,
+          "loops_per_sample": 3,
+          "baseline_median_ms": 38.8072222,
+          "optimized_median_ms": 37.3361597,
+          "paired_median_percent_change": -3.976
+        }
+      ]
+    },
+    "node26": {
+      "version": "v26.12.1",
+      "source_observation_sha256": "b29e2773f08e38668e8653b6b147aecdf4b0dbd513611502b50240944e40909a",
+      "measurements": [
+        {
+          "fixture": "small_scalar",
+          "source_bytes": 126,
+          "loops_per_sample": 800,
+          "baseline_median_ms": 0.0051659,
+          "optimized_median_ms": 0.0046851,
+          "paired_median_percent_change": -9.041
+        },
+        {
+          "fixture": "structured_variant",
+          "source_bytes": 697,
+          "loops_per_sample": 800,
+          "baseline_median_ms": 0.0350098,
+          "optimized_median_ms": 0.0324411,
+          "paired_median_percent_change": -6.924
+        },
+        {
+          "fixture": "policy_small",
+          "source_bytes": 2562,
+          "loops_per_sample": 478,
+          "baseline_median_ms": 0.0921366,
+          "optimized_median_ms": 0.0853868,
+          "paired_median_percent_change": -7.289
+        },
+        {
+          "fixture": "policy_large",
+          "source_bytes": 30995,
+          "loops_per_sample": 36,
+          "baseline_median_ms": 1.275489,
+          "optimized_median_ms": 1.1923594,
+          "paired_median_percent_change": -6.463
+        },
+        {
+          "fixture": "std_mix_large",
+          "source_bytes": 112300,
+          "loops_per_sample": 12,
+          "baseline_median_ms": 4.375875,
+          "optimized_median_ms": 4.1023715,
+          "paired_median_percent_change": -5.789
+        },
+        {
+          "fixture": "canonical_host",
+          "source_bytes": 17924,
+          "loops_per_sample": 3,
+          "baseline_median_ms": 36.7170347,
+          "optimized_median_ms": 35.9085555,
+          "paired_median_percent_change": -2.213
+        }
+      ]
+    },
+    "bun": {
+      "version": "1.3.14",
+      "source_observation_sha256": "ee0ea0fcc2e02b29c2bb08f43744cbcca7223db2f248055edd65d8f02c639290",
+      "measurements": [
+        {
+          "fixture": "small_scalar",
+          "source_bytes": 126,
+          "loops_per_sample": 800,
+          "baseline_median_ms": 0.0045309,
+          "optimized_median_ms": 0.0041791,
+          "paired_median_percent_change": -7.505
+        },
+        {
+          "fixture": "structured_variant",
+          "source_bytes": 697,
+          "loops_per_sample": 697,
+          "baseline_median_ms": 0.0308267,
+          "optimized_median_ms": 0.0292723,
+          "paired_median_percent_change": -4.883
+        },
+        {
+          "fixture": "policy_small",
+          "source_bytes": 2562,
+          "loops_per_sample": 393,
+          "baseline_median_ms": 0.0838984,
+          "optimized_median_ms": 0.0784037,
+          "paired_median_percent_change": -5.664
+        },
+        {
+          "fixture": "policy_large",
+          "source_bytes": 30995,
+          "loops_per_sample": 39,
+          "baseline_median_ms": 1.1641928,
+          "optimized_median_ms": 1.1069177,
+          "paired_median_percent_change": -4.614
+        },
+        {
+          "fixture": "std_mix_large",
+          "source_bytes": 112300,
+          "loops_per_sample": 12,
+          "baseline_median_ms": 3.9165104,
+          "optimized_median_ms": 3.782599,
+          "paired_median_percent_change": -3.528
+        },
+        {
+          "fixture": "canonical_host",
+          "source_bytes": 17924,
+          "loops_per_sample": 3,
+          "baseline_median_ms": 39.3025623,
+          "optimized_median_ms": 38.1703333,
+          "paired_median_percent_change": -2.64
+        }
+      ],
+      "node_compat_version": "v24.3.0"
+    },
+    "deno": {
+      "version": "2.9.4",
+      "source_observation_sha256": "1da508c6bddf443dbd9d0aa0eb1aa9c070ad1ad84461be072297209078e7aae6",
+      "measurements": [
+        {
+          "fixture": "small_scalar",
+          "source_bytes": 126,
+          "loops_per_sample": 800,
+          "baseline_median_ms": 0.0058315,
+          "optimized_median_ms": 0.0054033,
+          "paired_median_percent_change": -5.473
+        },
+        {
+          "fixture": "structured_variant",
+          "source_bytes": 697,
+          "loops_per_sample": 800,
+          "baseline_median_ms": 0.0372426,
+          "optimized_median_ms": 0.0354893,
+          "paired_median_percent_change": -4.908
+        },
+        {
+          "fixture": "policy_small",
+          "source_bytes": 2562,
+          "loops_per_sample": 449,
+          "baseline_median_ms": 0.0958459,
+          "optimized_median_ms": 0.0891724,
+          "paired_median_percent_change": -7.004
+        },
+        {
+          "fixture": "policy_large",
+          "source_bytes": 30995,
+          "loops_per_sample": 35,
+          "baseline_median_ms": 1.3001982,
+          "optimized_median_ms": 1.2186333,
+          "paired_median_percent_change": -6.381
+        },
+        {
+          "fixture": "std_mix_large",
+          "source_bytes": 112300,
+          "loops_per_sample": 12,
+          "baseline_median_ms": 4.3184705,
+          "optimized_median_ms": 4.0682049,
+          "paired_median_percent_change": -5.848
+        },
+        {
+          "fixture": "canonical_host",
+          "source_bytes": 17924,
+          "loops_per_sample": 3,
+          "baseline_median_ms": 36.8944722,
+          "optimized_median_ms": 36.5766875,
+          "paired_median_percent_change": -0.544
+        }
+      ],
+      "node_compat_version": "v26.3.0"
+    }
+  }
+}

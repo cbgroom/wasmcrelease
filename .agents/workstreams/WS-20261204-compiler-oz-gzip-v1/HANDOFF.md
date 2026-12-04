@@ -31,3 +31,7 @@ The Dev artifact download and gzip SDK replay passed. The pinned development,
 product candidate, and public workflow identities are recorded in task.json
 and dev-verification.json. Read the actual public results before promoting
 the same immutable product set.
+
+WAsmC v0.0.34 is formally published and selected by default. The release
+rehearsal tag, full CI, exact-tree independent review, gzip and anonymous
+install readback are recorded in the release channels and publication/.
