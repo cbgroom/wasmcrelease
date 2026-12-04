@@ -5,7 +5,7 @@ use wasmc_lib_search_component::{
 use sha2::{Digest, Sha256};
 fn input() -> (String, Vec<String>) {
     let bytes = std::fs::read(std::env::var("WASMC_SEARCH_INDEX_PATH").unwrap()).unwrap();
-    assert_eq!(format!("{:x}", Sha256::digest(&bytes)), "34523a32ffc3a6a7e2628e42edab8dc6c3ee129f9db2a4bc800be0018673a8db");
+    assert_eq!(format!("{:x}", Sha256::digest(&bytes)), "5fb2e74a466bd174b37be774dbc3c0e3446680ecc554dc7144f17d0af8860a63");
     let index: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
     let mut identities = Vec::new();
     for p in index["packages"].as_array().unwrap() {
@@ -30,7 +30,7 @@ fn main() {
     let catalog = api.wasmc_lib_search_catalog();
     let snapshot = catalog.call_snapshot(&mut store, &index).unwrap().unwrap();
     assert_eq!((snapshot.entry_count, snapshot.package_count, snapshot.api_count, snapshot.bound_package_count), (370, 44, 326, 44));
-    assert_eq!(snapshot.index_sha256, "34523a32ffc3a6a7e2628e42edab8dc6c3ee129f9db2a4bc800be0018673a8db");
+    assert_eq!(snapshot.index_sha256, "5fb2e74a466bd174b37be774dbc3c0e3446680ecc554dc7144f17d0af8860a63");
     for id in &identities { assert_eq!(catalog.call_lookup(&mut store, &index, id).unwrap().unwrap().unwrap().identity, *id); }
     let query = Query { text: String::new(), package_id: None, profile: None, bound_only: false };
     let mut all = Vec::new();

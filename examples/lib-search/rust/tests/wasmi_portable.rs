@@ -6,7 +6,7 @@ fn current_core_snapshot_search_lookup_and_post_return_without_jit() {
     let bytes = std::fs::read(format!("{root}/artifact.wasm")).unwrap();
     assert_eq!(format!("{:x}", Sha256::digest(&bytes)), wasmc_lib_search_component::LIB_ARTIFACT_SHA256);
     let index = std::fs::read(std::env::var("WASMC_SEARCH_INDEX_PATH").unwrap()).unwrap();
-    assert_eq!(format!("{:x}", Sha256::digest(&index)), "34523a32ffc3a6a7e2628e42edab8dc6c3ee129f9db2a4bc800be0018673a8db");
+    assert_eq!(format!("{:x}", Sha256::digest(&index)), "5fb2e74a466bd174b37be774dbc3c0e3446680ecc554dc7144f17d0af8860a63");
     let engine = Engine::default(); let module = Module::new(&engine, &bytes[..]).unwrap();
     assert_eq!(module.imports().count(), 0);
     let mut store = Store::new(&engine, ());

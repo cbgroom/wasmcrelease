@@ -1,6 +1,6 @@
 # WAsmC 0.0.35
 
-WAsmC v0.0.35 retains the compiler Wasm 2.0-compatible Binaryen `-Oz`, with raw Wasm and gzip downloads. The import-free `wasmc-crypto` 0.0.2 Lib remains in the default
+WAsmC v0.0.35 retains the compiler built with Wasm 2.0-compatible Binaryen `-Oz`, with raw Wasm and gzip downloads. The import-free `wasmc-crypto` 0.0.2 Lib remains in the default
 catalog: SHA-2, HMAC, HKDF, AES-128-GCM and P-256 ECDH/ECDSA, usable from
 ordinary WAsmC through the Canonical Host SDK. The compiler, CoreLib and Host
 ABI are carried forward unchanged from 0.0.32. The release retains JSON 0.2.4 for constructing values, applying ordered edits
