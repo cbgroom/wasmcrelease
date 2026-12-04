@@ -73,5 +73,151 @@
       "message": "unreachable"
     }
   ],
-  "ordinary_std_sdk_qualified": false
+  "ordinary_std_sdk_qualified": false,
+  "component_rust_2024_sdk": {
+    "accepted": true,
+    "rust_edition": "2024",
+    "wasmtime": "49.0.0",
+    "generated_component_sdk": true,
+    "input_bytes": 8388608,
+    "peak_buffer_bytes": 16777219,
+    "numeric_cases": 12,
+    "bounds_atomicity": true,
+    "resource_dropped": true,
+    "core_sha256": "3035c89f70628fe684f71bde0920443eac3f537694e77563b67fa78c6d5120c6",
+    "component_sha256": "1d20795c01faf5d4dd28cf35d5818b7bd6c063d74fbe82108441adaf31aa570e"
+  },
+  "v035_std_control_install": {
+    "schema": "wasmc.public-lib-install/v2",
+    "lock_sha256": "c723363c3a911d7ab3b879f95e8c7ea4dc246b4941afb0dd672ec9d94eefeb59",
+    "catalog_sha256": "9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396",
+    "artifact_commit": "6ab985bfc232dd5a26e83c80824c1823f439d271",
+    "id": "wasmc-std",
+    "version": "1.5.2",
+    "profile": "resource",
+    "delivery_kind": "wasm-core-component",
+    "files_verified": 26,
+    "mirror": "github",
+    "publication": "exclusive-directory-symlink",
+    "authority_granted": false,
+    "device_qualified": false
+  },
+  "wit_fastabi_probes": {
+    "runtimes": [
+      "node",
+      "deno"
+    ],
+    "identical_runtime_receipts": true,
+    "probe_source_sha256": "00450b439675d650bfe59ca2e89fb36e2cae5d7d5a0d9d0d4e9035327fc2076d",
+    "ordinary_installed_candidate": false,
+    "cases": [
+      {
+        "name": "no_plan_default",
+        "accepted": false,
+        "error": "parse error at byte 78: typed-resource ordinary AST: unknown type `byte_buffer`"
+      },
+      {
+        "name": "installed_std_152_control",
+        "accepted": true,
+        "core_sha256": "f9eb082ac6bfeb0434453aef185341d5d809d0465f32ee6a7cefe89ae8457f69",
+        "corelib_sha256": "8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e",
+        "app_sha256": "b693fe1ee69d15cb51381a107c06a4aa156fcc7023b19654e93e1799ebef810e"
+      },
+      {
+        "name": "existing_freestanding_resource",
+        "accepted": true,
+        "imports": [
+          {
+            "module": "wasmc:std/bytes-probe",
+            "name": "new",
+            "kind": "function"
+          },
+          {
+            "module": "wasmc:std/bytes-probe",
+            "name": "byte-buffer.drop",
+            "kind": "function"
+          },
+          {
+            "module": "wasmc:std/bytes-probe",
+            "name": "len",
+            "kind": "function"
+          }
+        ]
+      },
+      {
+        "name": "batch_from_list_using_actual_std_core",
+        "accepted": true,
+        "app_sha256": "36b3e666ca5d9b75e9c80e9cf67fa5cf9828f71de3484b72ca0bb4ad5a133192",
+        "core_sha256": "3035c89f70628fe684f71bde0920443eac3f537694e77563b67fa78c6d5120c6",
+        "input_bytes": [
+          3,
+          1048576,
+          2097152
+        ],
+        "next_size_rejected_by_existing_window": 2097153,
+        "retry_passed": true,
+        "released": true
+      },
+      {
+        "name": "read_range_enum_no_owned_transport",
+        "accepted": false,
+        "error": "parse error at byte 0: owned error adapters require exactly one owned error transport"
+      },
+      {
+        "name": "read_range_enum_with_owned_transport",
+        "accepted": false,
+        "error": "parse error at byte 0: payload-bearing WIT errors require exactly one owned error transport"
+      },
+      {
+        "name": "extend_enum_no_owned_transport",
+        "accepted": false,
+        "error": "parse error at byte 0: owned error adapters require exactly one owned error transport"
+      },
+      {
+        "name": "extend_enum_with_owned_transport",
+        "accepted": false,
+        "error": "parse error at byte 0: payload-bearing WIT errors require exactly one owned error transport"
+      },
+      {
+        "name": "read_u64_checked_i64",
+        "accepted": false,
+        "error": "parse error at byte 0: owned error adapters require exactly one owned error transport"
+      },
+      {
+        "name": "read_u64_even_with_admitted_payload_errors",
+        "accepted": false,
+        "error": "parse error at byte 0: typed-resource result adapter does not match public result and Core signature"
+      },
+      {
+        "name": "read_s64_with_altered_wit_control",
+        "accepted": true
+      },
+      {
+        "name": "read_u32_i32_status",
+        "accepted": true,
+        "imports": [
+          {
+            "module": "wasmc:std/bytes-probe",
+            "name": "new",
+            "kind": "function"
+          },
+          {
+            "module": "wasmc:std/bytes-probe",
+            "name": "byte-buffer.drop",
+            "kind": "function"
+          },
+          {
+            "module": "wasmc:std/bytes-probe",
+            "name": "read-u32",
+            "kind": "function"
+          }
+        ]
+      }
+    ]
+  },
+  "published_release": {
+    "tag": "v0.0.35",
+    "tag_commit": "0b2895515cf70b555eb757277535089ddc68e55f",
+    "std_version": "1.5.2"
+  }
 }

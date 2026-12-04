@@ -37,8 +37,47 @@ failed in the projection probe. The generated candidate package has only
 the Rust Component SDK view. The explicit test bindings qualify behavior
 and serve as a comparison for a production binding.
 
-The next integration step is to qualify the existing mixed WIT binding
-with the byte-window and resource lifecycle path, emit the supported
-ordinary Std binding, and install and execute both package views before
-freezing a formal candidate. The v0.0.35 tag and default catalog remain
-the published baseline.
+## Installed control and existing WIT window
+
+The unmodified v0.0.35 releases resolve and anonymously install Std 1.5.2
+from the exact package-authority commit. All 26 files verified. The
+downloaded Std Core and typed resource plan compile and run
+`bytes::new`, `bytes::push`, and `bytes::len` using the pinned current CoreLib.
+The unconfigured portable auto entry rejects the resource at source parsing.
+The normal installed path is the positive control for the selected package plan.
+
+`probe-wit-fastabi.mjs ROOT_1_6_0 INSTALLED_ROOT_1_5_2` uses published
+compiler bytes, candidate WIT and candidate Core. The selected WIT window
+compiles ordinary `bytes::from_list` and passes 3 bytes, 1 MiB and 2 MiB to
+the Rust Core. The compiled caller traps at 2 MiB plus one byte before the
+call enters Std, then succeeds on retry. The emitted memory is fixed at
+32 pages. Node and Deno produced identical receipts. This selected probe
+carries no package admission or default selection.
+
+The exact `byte-error` enum causes checked byte-result and checked unit
+adapters to reject a plan without an owned error transport. Supplying
+that transport also rejects because the WIT error does not have string
+payloads. A probe-only payload variant reaches a separate check:
+`result<u64, byte-error>` does not match the available signed-i64 adapter.
+The equivalent signed control compiles. The enum and original signedness
+remain intact in Std. The current checked-owner Root SDK also checks that
+the original logical narrow types survive and rejects s16/u16 in this
+projection. The existing typed-resource plan does not carry guest-memory
+transport, while the Canonical value route rejects resource arguments.
+
+The Rust 2024 test in `native-component-probe.rs` uses only the candidate's
+generated `wasmc-std-component` crate and Wasmtime 49.0.0. It took an 8 MiB
+input, verified an 8 MiB copied result and grew the buffer to 16 MiB plus
+three bytes. It exercised signed and unsigned 16-, 32- and 64-bit values
+in both byte orders, rejected an out-of-range overwrite atomically and
+dropped the resource. To repeat, use the probe as a Cargo binary with
+edition 2024, a local path dependency on the candidate's `bindings/rust`,
+and pass that candidate's `component.wasm` as its sole argument.
+
+The next release step requires a complete installed binding that preserves
+the resource, enum and integer widths and uses range transport without a
+Std-owned capacity. Neither the tested window nor the existing Root plan
+can supply that contract with the current compiler bytes. Do not cut a
+candidate or promote a Component-only Root as the default. Keep the
+formal v0.0.35 and Std 1.5.2 identities pinned until an installed successor
+passes all three execution profiles.
