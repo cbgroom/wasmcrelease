@@ -1,0 +1,19 @@
+package local:std_binary_bridge;
+interface binary {
+    append_frame: func(size:u32) -> bool;
+    move_header: func(source:u32, target:u32, length:u32) -> bool;
+    resize_frame: func(length:u32) -> bool;
+    write_word: func(offset:u32, big:bool, value:u64) -> bool;
+    read_word: func(offset:u32, big:bool) -> u64;
+}
+interface app {
+    run: func(length:u32, big:bool, value:u64) -> u64 {
+        if (length < 5) { return 0; }
+        if (!append_frame(length)) { return 0; }
+        if (!move_header(0, 1, 4)) { return 0; }
+        if (!resize_frame(length + 8)) { return 0; }
+        if (!write_word(length - 1, big, value)) { return 0; }
+        return read_word(length - 1, big);
+    }
+}
+world app { import binary; export app; }

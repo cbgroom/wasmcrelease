@@ -1,0 +1,77 @@
+{
+  "schema": "wasmc.std-binary-candidate-qualification/v1",
+  "candidate": "wasmc-std@1.6.0",
+  "release_baseline": "v0.0.35",
+  "formal_release": false,
+  "compiler_changed": false,
+  "corelib_changed": false,
+  "producer_sha256": "816c69ee662a8ef3e4191b014abc5f27b1eb32b91ed109bd4a26a3776e94d86c",
+  "baseline_orientation_failure_sha256": "d6fa7e852087cd0ba70056962dd5f7d49339082df5bf49008e230018ac209872",
+  "artifact": {
+    "bytes": 165252,
+    "sha256": "3035c89f70628fe684f71bde0920443eac3f537694e77563b67fa78c6d5120c6"
+  },
+  "component": {
+    "bytes": 191127,
+    "sha256": "1d20795c01faf5d4dd28cf35d5818b7bd6c063d74fbe82108441adaf31aa570e"
+  },
+  "manifest_sha256": "53be42e76341a4e9e01ac2c1c53019eaa4f94ab5ca2980a01a0276565cf62216",
+  "generated_component_sdk_operations": 92,
+  "identical_repeat_roots": true,
+  "core_canonical_abi": {
+    "accepted": true,
+    "bulk_input_bytes": 1048576,
+    "retained_bytes": 2097152,
+    "numeric_cases": 36,
+    "unaligned": true,
+    "overlapping_copy": true,
+    "bounds_preserved_buffer": true,
+    "allocation_failure_preserved_buffer": true,
+    "core_sha256": "3035c89f70628fe684f71bde0920443eac3f537694e77563b67fa78c6d5120c6",
+    "canonical_resources_released": true
+  },
+  "component_execution": {
+    "accepted": true,
+    "bulk_input_bytes": 1048576,
+    "retained_bytes": 2097152,
+    "numeric_cases": 36,
+    "unaligned": true,
+    "overlapping_copy": true,
+    "bounds_preserved_buffer": true,
+    "allocation_failure_preserved_buffer": true
+  },
+  "ordinary_explicit_bindings": {
+    "accepted": true,
+    "scope": "ordinary WAsmC via explicit test bindings",
+    "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+    "positive_input_bytes": [
+      9,
+      1048576
+    ],
+    "app_cases": 4,
+    "negative_cases": 2,
+    "std_calls": 21
+  },
+  "memory_budget": {
+    "runtime_limit_bytes": 4194304,
+    "requested_bytes": 5242880,
+    "accepted": true,
+    "unchanged_after_allocation_failure": true,
+    "successful_retry_bytes": 1048576
+  },
+  "direct_ordinary_projection_probes": [
+    {
+      "control": "released resource plan",
+      "executed": true
+    },
+    {
+      "canonical_resource_result_rejected": true,
+      "reason": "typed-resource Canonical values cannot contain private resources"
+    },
+    {
+      "scalar_record_compiled": false,
+      "message": "unreachable"
+    }
+  ],
+  "ordinary_std_sdk_qualified": false
+}
