@@ -42,7 +42,7 @@ export function canonicalHostCapacityCheck(version,runtime='node') {
     ?{id:'canonical-host-source-capacity',...js(runtime,'scripts/test-canonical-host-capacity-v031.mjs',[],['--allow-read'])}:null;
 }
 export function checkedChunkAdmissionCheck(version,runtime='node') {
-  return ['0.0.31','0.0.32','0.0.33'].includes(version)
+  return ['0.0.31','0.0.32','0.0.33','0.0.34'].includes(version)
     ?{id:'checked-chunk-admission-contract',...js(runtime,'scripts/test-checked-chunk-admission-v031.mjs',[],['--allow-read'])}:null;
 }
 export function suiteCases(family,runtime='node',mirror='github') {
@@ -58,7 +58,10 @@ export function suiteCases(family,runtime='node',mirror='github') {
     item('install-no-clobber-and-faults','scripts/test-lib-install.mjs',[],fixturePermissions),
     item('compiler-expression-only','scripts/validate-current.mjs',['--compile-only'],['--allow-read','--allow-write','--allow-run','--allow-env'])
   ];
+  const delivery=current && JSON.parse(readFileSync(join(root,'current/compiler-release.json'))).version==='0.0.34'
+    ?[item('compiler-optimized-gzip-delivery','scripts/test-compiler-delivery.mjs',['current','compiler-delivery-v034.json'],['--allow-read','--allow-net=127.0.0.1'])]:[];
   if(family==='integrity')return [
+    ...delivery,
     ...mixedModuleChecks,
     ...[checkedChunkAdmissionCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),
     ...(current.jsonDerived?[item('json-derived-ci-routing','scripts/test-ci-json-derived-routing-v1.mjs',[],fixturePermissions)]:[]),
@@ -87,6 +90,7 @@ export function suiteCases(family,runtime='node',mirror='github') {
     item('deterministic-fresh-agent-regression','scripts/wasmc-fresh-agent-evaluation-v0.mjs',['--release-root','.', '--json-out','target/ci/fresh-agent.json'])
   ];
   if(family==='candidate')return [
+    ...delivery,
     ...[compilerCarrierCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),
     ...[canonicalHostCapacityCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),
     ...[checkedChunkAdmissionCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),

@@ -11,6 +11,7 @@ const check = value => assertCompilerQualification(value, compiler.version, comp
 assert.equal(check(q), true);
 // Validator-only synthetic successor: real execution receipts are produced separately.
 const successor = structuredClone(q); successor.version = '0.0.31';
+successor.rejection_controls.result.actual_rejections = 6;
 for (const run of successor.runs) {
   if (['scripts/test-canonical-host-sdk.mjs',currentHostQualificationScript(compiler.version)].includes(run.args.at(-1))) {
     run.args[run.args.length-1] = currentHostQualificationScript('0.0.31');
@@ -121,6 +122,7 @@ if(requiresStringStorageQualification(compiler.version)){mutations.push(x=>x.run
 for (const mutate of mutations) {const changed = structuredClone(q); mutate(changed); assert.throws(() => check(changed)); rejected++;}
 // Schema compatibility fixture, never written as historical execution evidence.
 const legacy = structuredClone(q); legacy.version = '0.0.22';
+legacy.rejection_controls.result.actual_rejections = 6;
 const successorOnlyTests = new Set([
   currentStringQualificationScript(compiler.version), currentCheckedQualificationScript(compiler.version),
   currentHostQualificationScript(compiler.version), currentImportDemandQualificationScript(compiler.version),

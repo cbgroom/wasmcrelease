@@ -59,7 +59,7 @@
     },
     {
       "id": "host-sdk",
-      "status": "published",
+      "status": "candidate",
       "roots": [
         "sdk/wasmc-host",
         "sdk/wasmc-core-runtime"
@@ -202,22 +202,22 @@
       "core-runtime-sdk": {
         "root": "sdk/wasmc-core-runtime",
         "skill": "sdk/wasmc-core-runtime/SKILL.md",
-        "release_status": "published",
-        "immutable_example": "v0.0.33",
+        "release_status": "candidate",
+        "immutable_example": "v0.0.34",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
       },
       "host-sdk": {
         "root": "sdk/wasmc-host",
         "skill": "sdk/wasmc-host/SKILL.md",
-        "release_status": "published",
-        "immutable_example": "v0.0.33",
+        "release_status": "candidate",
+        "immutable_example": "v0.0.34",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
       },
       "native-cli": {
         "root": "sdk/wasmc-native-compiler",
         "skill": "sdk/wasmc-native-compiler/SKILL.md",
-        "release_status": "published",
-        "immutable_example": "v0.0.33",
+        "release_status": "candidate",
+        "immutable_example": "v0.0.34",
         "binary_packaging": "Use the checksum-verified Native CLI assets on the exact GitHub Release. GitHub Actions artifacts are not immutable release assets.",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
       },
@@ -233,7 +233,7 @@
         "root": "runtime/client-foundation-v1",
         "release_status": "candidate",
         "authority": "runtime/client-foundation-v1/release-surface.json",
-        "immutable_example_scope": "Unreleased v0.0.33 candidate; final immutable tag and exact qualification remain required."
+        "immutable_example_scope": "Unreleased v0.0.34 candidate; final immutable tag and exact qualification remain required."
       }
     },
     "intent_routes": [
@@ -287,13 +287,13 @@
   },
   "agent_capability_projection": {
     "schema": "wasmc.release-agent-capabilities/v1",
-    "product_release": "v0.0.33",
+    "product_release": "v0.0.34",
     "guidance_scope": {
-      "status": "included-in-v0.0.33",
+      "status": "included-in-v0.0.34",
       "included_in_product": true,
       "lifecycle_authority": "release.json and channels/prod.json",
       "rule": "This is the final production capability projection. Exact-tree controlled-pair-v1 qualification, independent review and public release readback are separate evidence.",
-      "lifecycle_status": "prod-view"
+      "lifecycle_status": "candidate-view"
     },
     "decision_rule": "A type or feature is usable only at the exact admitted position below. WIT vocabulary, local values, Core lanes, Component profiles, Host bindings and public results are separate claims.",
     "alternative_rule": "Alternatives must preserve semantics. Numeric width or signedness, async behavior, identity, ordering, ownership and failure semantics may change only with explicit application proof; otherwise stop.",
@@ -322,7 +322,7 @@
         ]
       },
       "u64_ordinary_source": {
-        "status": "released",
+        "status": "qualified-product-capability",
         "positions": [
           "local",
           "parameter",
@@ -458,20 +458,20 @@
       "qualification_scope": "Immutable containing u64 implementation authority; current complete source and canonical master gates remain independent."
     },
     "release": {
-      "product": "v0.0.33",
+      "product": "v0.0.34",
       "lifecycle_authority": "release.json",
       "compiler_source_authority": "f5596196fa6115cdfe93339a92867b1139d45e4e",
-      "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
       "ordinary_source_u64": "supported",
-      "reason": "The v0.0.33 compiler carries the qualified full-width ordinary-source u64 contract.",
-      "released": true,
-      "lifecycle_status": "prod-view"
+      "reason": "The v0.0.34 compiler carries the qualified full-width ordinary-source u64 contract.",
+      "released": false,
+      "lifecycle_status": "candidate-view"
     },
     "adjacent_type_decisions": {
-      "u32": "included in the v0.0.33 product compiler; no repair was required",
+      "u32": "included in the v0.0.34 product compiler; no repair was required",
       "char": "not implemented on the cited producer authority and not released; do not substitute arbitrary u32"
     },
-    "answer_rule": "When asked whether u64 is fixed or supported, report that producer master and the v0.0.33 product compiler both support it, then read release.json for the current published lifecycle stage. Do not infer async, map or char support.",
+    "answer_rule": "When asked whether u64 is fixed or supported, report that producer master and the v0.0.34 product compiler both support it, then read release.json for the current published lifecycle stage. Do not infer async, map or char support.",
     "producer_anchor_scope": "Immutable 566eff42 containing-u64 qualification; current canonical source and product build are bound separately."
   },
   "lib_ecosystem_control_plane": {
@@ -495,7 +495,7 @@
   "agent_task_routes": {
     "rule": "When one route matches the request, read this record first and stop once its evidence answers the task. Do not scan release history, unrelated compatibility identities, implementation tests or broad manifests to reconfirm it. Report every identity in full or omit an identity that the answer does not need.",
     "license-policy": {
-      "intent": "decide whether the v0.0.33 product permits research, production or commercial use",
+      "intent": "decide whether the v0.0.34 product permits research, production or commercial use",
       "authority_file": "license-policy.json",
       "license_file": "LICENSE",
       "source_available": true,
@@ -503,23 +503,24 @@
       "noncommercial_research": true,
       "commercial_use": false,
       "production_use": false,
-      "prior_tag_rule": "Read LICENSE from the exact immutable tag; v0.0.33 does not rewrite or revoke an earlier grant.",
+      "prior_tag_rule": "Read LICENSE from the exact immutable tag; v0.0.34 does not rewrite or revoke an earlier grant.",
       "check_command": "node scripts/validate-license-policy.mjs",
       "answer_boundary": "Report the exact revision boundary and stop; never describe this policy as open source or as a retroactive revocation."
     },
     "release-orientation": {
       "intent": "identify the immutable release, public Agent entrypoint and compiler authority",
-      "product_version": "v0.0.33",
+      "product_version": "v0.0.34",
       "public_agent_entrypoint": "AGENTS.md",
       "compiler": {
         "path": "current/wasmc_compiler.wasm",
-        "bytes": 2034567,
-        "sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+        "bytes": 1787854,
+        "sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
         "imports": 0
       },
       "facade": {
         "path": "current/wasmc.mjs",
-        "sha256": "521761ac77e43836f43eb9d8316a29732a21d538c8aaad75aa61d9f6aadd8b5e"
+        "bytes": 2516137,
+        "sha256": "70d4368688f1c7da6082edd926fe411905e88973bc8a8cd3429944e513f78dd7"
       },
       "compact_authority": "agent-release-orientation.json",
       "verify_with": [
@@ -531,18 +532,20 @@
         "package-index.json.latest"
       ],
       "answer_boundary": "After the named compact-authority check passes, name agent-release-orientation.json and AGENTS.md literally, report the immutable tag and compiler path, and copy the complete 64-character compiler.sha256 value once. The word sha256 or a reference to that field does not report the compiler identity. Stop after these exact identities; do not scan the full manifest or history.",
-      "lifecycle_status": "prod-view"
+      "lifecycle_status": "candidate-view"
     },
     "release-lib-route-readiness": {
       "authority_file": "release-lib-route-readiness.json",
       "intent": "decide whether every released Lib package and exported API route is synchronized for a new formal release candidate",
       "product": {
-        "version": "0.0.33",
+        "version": "0.0.34",
         "package_routes": 44,
         "api_routes": 326,
         "candidate_extras": 0,
-        "formal_release_ready": true,
-        "blocking_conditions": [],
+        "formal_release_ready": false,
+        "blocking_conditions": [
+          "public consumer qualification and formal publication pending"
+        ],
         "index_entries": 370
       },
       "active_search": {
@@ -555,16 +558,16 @@
           "admitted_before_freeze": false
         },
         "api_routes": 3,
-        "lifecycle_status": "prod-view"
+        "lifecycle_status": "candidate-view"
       },
       "lifecycle_authority": {
         "current_release": "release.json",
         "stages": "channels/dev.json, channels/main.json, channels/prod.json",
         "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-        "status": "prod-view"
+        "status": "candidate-view"
       },
       "valid_resolution_count": 1,
-      "only_valid_closure": "Verify the exact 44 Roots, 326 API routes and 370 catalog entries, read the channel authorities and verify the final commit/tree controlled-pair-v1 receipt and independent review. This projection covers product route closure.",
+      "only_valid_closure": "Verify all 44 Roots, 326 API routes and 370 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
       "forbidden_shortcuts": [
         "treat admission as release",
         "infer lifecycle state from product presence or an admission snapshot",
@@ -583,12 +586,12 @@
       "check_commands": [
         "node scripts/lib-route-closure.mjs --check",
         "node scripts/current-compiler-integrity.mjs --require-qualification",
-        "node scripts/release-candidate.mjs verify channels/candidates/0.0.33.json --candidate-sha256 37fceb5addc9e9d3347adfb01f84d991ee0a601cfa2fbc1c726ab57ec82ac194"
+        "node scripts/release-candidate.mjs verify channels/candidates/0.0.34.json --candidate-sha256 0b7984e42af0fb30292c5247bdba31b6425021464800aaa5d04dd21104e30eaf"
       ],
       "answer_boundary": "Stop after reporting the product closure and the exact lifecycle state read from release.json/channels; never infer a transition.",
       "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
       "pending_candidate_verification": {
-        "path": "channels/candidates/0.0.33.json",
+        "path": "channels/candidates/0.0.34.json",
         "candidate_sha256": "797682b8ca9eb5a57a88d678bcc3b1f4916c9ea974f04f2b4cdd8b4538fbddc1",
         "status": "verified-exact-frozen-candidate",
         "rule": "Use this complete independent candidate SHA256; stage promotions must preserve its product set.",
@@ -611,10 +614,10 @@
       }
     },
     "dynamic-client-gateway": {
-      "intent": "determine the v0.0.33 Client/Gateway dynamic Lib surface, lifecycle and limits",
+      "intent": "determine the v0.0.34 Client/Gateway dynamic Lib surface, lifecycle and limits",
       "authority_file": "runtime/client-foundation-v1/release-surface.json",
       "status": "incubating",
-      "product_version": "0.0.33",
+      "product_version": "0.0.34",
       "formal_lib_package": false,
       "lifecycle_authority": "release.json",
       "verify_commands": [
@@ -659,14 +662,14 @@
     },
     "released-base64": {
       "intent": "find and approve the released Base64 capability",
-      "product_release": "v0.0.33",
+      "product_release": "v0.0.34",
       "package": "wasmc:std@1.5.2",
       "root": "standard/wasmc-std/1.5.2",
       "apis": [
         "wasmc:std@1.5.2/base64#try-encode-standard",
         "wasmc:std@1.5.2/base64#try-decode-standard"
       ],
-      "search_command": "node scripts/wasmc-lib.mjs search base64 --catalog-sha256 d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950 --limit 8",
+      "search_command": "node scripts/wasmc-lib.mjs search base64 --catalog-sha256 84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d --limit 8",
       "search_is_selection_authority": false,
       "approval": {
         "skill": "standard/wasmc-std/1.5.2/SKILL.md",
@@ -679,8 +682,8 @@
       },
       "catalog": {
         "path": "catalog/libs-current-v2.json",
-        "sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
-        "release_snapshot": "v0.0.33",
+        "sha256": "84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d",
+        "release_snapshot": "v0.0.34",
         "carried_forward": false
       },
       "exact_report": {
@@ -690,7 +693,7 @@
           "wasmc:std@1.5.2/base64#try-encode-standard",
           "wasmc:std@1.5.2/base64#try-decode-standard"
         ],
-        "catalog_sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
+        "catalog_sha256": "84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d",
         "wit_sha256": "ffc3dfdce7da92df33118f0af5d4cb819228a0b4f4420743610f6031f64029e9",
         "artifact_sha256": "f9eb082ac6bfeb0434453aef185341d5d809d0465f32ee6a7cefe89ae8457f69",
         "companion_sha256": "8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e",
@@ -700,7 +703,7 @@
         "library_import_module": "wasmc:lib/wasmc.std@1.5.2"
       },
       "final_answer_policy": "After verification, output package and both APIs exactly, then only these statements: search discovered the candidate but was not authority; resolve verified catalog_sha256, manifest_sha256, root_inventory_sha256, wit_sha256 and artifact_sha256; behavior separately verified companion_sha256 and import_module and passed. Do not reproduce command arguments, digest values, partial digests or any ellipsis character. Read channels for released, discoverable and installable states.",
-      "resolve_command": "node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950 --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d",
+      "resolve_command": "node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d",
       "states": {
         "qualified": true,
         "admitted": true,
@@ -732,7 +735,7 @@
         "lifecycle_authority": "release.json and channels/prod.json",
         "released": false
       },
-      "lifecycle_status": "prod-view"
+      "lifecycle_status": "candidate-view"
     },
     "host-authority": {
       "intent": "determine authority requested by newly compiled Core Wasm",
@@ -757,7 +760,7 @@
     "dynamic-client-gateway": {
       "request": "is the dynamic Client and Gateway released and is it a formal Lib",
       "product_inclusion": {
-        "version": "0.0.33",
+        "version": "0.0.34",
         "surface_status": "incubating",
         "lifecycle_authority": "release.json"
       },
@@ -802,46 +805,52 @@
         "identity": "wasmc-system-telemetry@0.0.1",
         "qualified": true,
         "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true,
+        "released": false,
+        "discoverable": false,
+        "installable": false,
         "supported_routes": [
           "source-free-rust-component",
           "public-rust-host-sdk",
           "linux-explicit-generic-resource-acquisition"
         ],
-        "lifecycle_status": "prod-view"
+        "lifecycle_status": "candidate-view"
       }
     }
   },
-  "release_version": "0.0.33",
+  "release_version": "0.0.34",
   "current_product": {
-    "version": "0.0.33",
+    "version": "0.0.34",
     "compiler": {
       "path": "current/wasmc_compiler.wasm",
-      "bytes": 2034567,
-      "sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
+      "bytes": 1787854,
+      "sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
       "source_commit": "f5596196fa6115cdfe93339a92867b1139d45e4e",
-      "source_build_receipt_sha256": "ac900a2579fd5f261c20529d8a2dcf4a626ad4e54bcc7591ccfebc54c0c905e8",
+      "source_build_receipt_sha256": "2dbd614ebe96c2c38b61d523940f00d1b47a98e3afd48e1672b0908c9149d6c8",
       "imports": 0,
       "source_free_qualification": {
         "path": "current/qualification.json",
         "bytes": 25350,
-        "sha256": "5eb23d72ba42771d69e4c8c609a820f70b27c787aade7da3e1ad7e4780e772f9",
+        "sha256": "23342e35bbf2ecafdbf4ac3631848d374602dda9b30027983b7f280375b4fef5",
         "accepted": true,
         "runs": 30,
-        "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
-        "product_manifest_sha256": "cc16cb94a1e3cb3701cfef817961e39965f46471b753ec59c65bdde46870077e",
+        "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+        "product_manifest_sha256": "5e38eceeb89b250481f67accf22a3a29448cd27a3817835a58969043c0e06827",
         "not_whole42_Q0": true,
         "not_controlled_model_pair_qualification": true
+      },
+      "gzip": {
+        "path": "wasmc_compiler.wasm.gz",
+        "bytes": 666025,
+        "sha256": "8cccc329ed81448fedd3b14bb30dded83b487d01d54957cf6dc41b4b53afa77e",
+        "decoded_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20"
       }
     },
     "catalog": {
       "path": "catalog/libs-current-v2.json",
-      "sha256": "d30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950",
-      "package_routes": 43,
-      "api_routes": 289,
-      "entries": 332
+      "sha256": "84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d",
+      "package_routes": 44,
+      "api_routes": 326,
+      "entries": 370
     },
     "CoreLib": {
       "version": "4.12.0-candidate.1",
@@ -861,23 +870,23 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": true
+      "released": false
     },
     "qualification": {
       "kind": "verified-derived-json-overlay",
-      "packages": 43,
-      "root_files": 823,
+      "packages": 44,
+      "root_files": 841,
       "imported_root": "wasmc-json@0.2.4",
       "fresh_full_q0": false,
       "current_source_custody_verified": true,
-      "authority": "channels/candidates/0.0.33.json",
+      "authority": "channels/candidates/0.0.34.json",
       "operator_receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
-      "rule": "The 43 v0.0.33 Lib Roots are byte-identical to the published v0.0.33 catalog; wasmc-crypto 0.0.2 is the one additive Root."
+      "rule": "All 44 Lib Roots retain their exact published v0.0.33 bytes and producer authority."
     },
     "lifecycle": {
-      "status": "prod-rehearsal-view",
+      "status": "candidate-view",
       "authority": "release.json and channels/prod.json",
-      "rule": "This tree is the final production rehearsal. Exact-tree Pi qualification and formal publication are required before it is the public release."
+      "rule": "Public consumer qualification and publication are pending."
     }
   }
 }

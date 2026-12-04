@@ -55,4 +55,4 @@ if (Number(product.version.split('.')[2]) >= 31) {
   assertCompilerQualification(receipt, product.version, product.compiler.sha256, receipt.product_manifest_sha256);
 }
 writeFileSync(root+'current/qualification.json',JSON.stringify(receipt,null,2)+'\n');
-console.log(JSON.stringify({accepted:true,engines:3,api_cli_outputs:180,execution_oracles:runs.length,standard_consumer_calls:23040,actual_rejections:6,compileLib_oracles:9,instantiateLib_oracles:9,managed_Lib_calls:2304,boolean_conditional_calls:booleanConditionalCalls,boolean_numeric_rejections:booleanNumericRejections,product_manifest_sha256:receipt.product_manifest_sha256}));
+console.log(JSON.stringify({accepted:true,engines:3,api_cli_outputs:180,execution_oracles:runs.length,standard_consumer_calls:23040,actual_rejections:receipt.rejection_controls.result.actual_rejections,compileLib_oracles:9,instantiateLib_oracles:9,managed_Lib_calls:2304,boolean_conditional_calls:booleanConditionalCalls,boolean_numeric_rejections:booleanNumericRejections,product_manifest_sha256:receipt.product_manifest_sha256}));

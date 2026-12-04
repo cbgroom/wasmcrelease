@@ -8,11 +8,11 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { loadWasmcBrowserCompiler } from '../current/index.mjs';
 
-const [directory] = process.argv.slice(2);
-if (!directory) throw new Error('usage: test-compiler-delivery.mjs PREPARED_DIRECTORY');
+const [directory, receiptName = 'compiler-delivery.json'] = process.argv.slice(2);
+if (!directory) throw new Error('usage: test-compiler-delivery.mjs PREPARED_DIRECTORY [RECEIPT_NAME]');
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const receipt = JSON.parse(await readFile(join(directory, 'compiler-delivery.json'), 'utf8'));
+const receipt = JSON.parse(await readFile(join(directory, receiptName), 'utf8'));
 assert.equal(receipt.schema, 'wasmc.compiler-delivery-preparation/v1');
 const wasm = await readFile(join(directory, 'wasmc_compiler.wasm'));
 const gzip = await readFile(join(directory, 'wasmc_compiler.wasm.gz'));

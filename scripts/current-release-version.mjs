@@ -50,7 +50,7 @@ export function assertCompilerQualification(q, version, compilerSha256, manifest
   assert.deepEqual([...new Set(q.runs.map(r => r.engine))].sort(), ['bun', 'deno', 'node']);
   assert.equal(q.rejection_controls.exit_code, 0);
   assert.equal(q.rejection_controls.result.accepted, true);
-  assert.equal(q.rejection_controls.result.actual_rejections, 6);
+  assert.equal(q.rejection_controls.result.actual_rejections, version==='0.0.34' ? 7 : 6);
   assert.equal(q.rejection_controls.result.restored, true);
   for (const engine of ['node', 'bun', 'deno']) {
     const runs = q.runs.filter(r => r.engine === engine);

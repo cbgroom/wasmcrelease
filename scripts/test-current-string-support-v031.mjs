@@ -1,6 +1,6 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {createCanonicalHostCompiler} from '../current/canonical-host.mjs';
 const root=new URL('../',import.meta.url),fixture='examples/current/string-support-v2/',read=p=>fs.readFileSync(new URL(p,root)),sha=b=>createHash('sha256').update(b).digest('hex');const profile=JSON.parse(read(fixture+'profile.json'));
-assert.equal(profile.schema,'wasmc.current-string-profile/v2');assert.ok(['0.0.31','0.0.32','0.0.33'].includes(profile.version));assert.equal(profile.CoreLib_version,'4.12.0-candidate.1');
+assert.equal(profile.schema,'wasmc.current-string-profile/v2');assert.ok(['0.0.31','0.0.32','0.0.33','0.0.34'].includes(profile.version));assert.equal(profile.CoreLib_version,'4.12.0-candidate.1');
 for(const p of [profile.compiler,profile.facade,profile.CoreLib,profile.Root,profile.Root_core,profile.Root_wit,...profile.fixture_files]){const b=read(p.path);assert.equal(b.length,p.bytes,p.path);assert.equal(sha(b),p.sha256,p.path);}
 const core=new WebAssembly.Module(read(profile.CoreLib.path));assert.equal(WebAssembly.Module.imports(core).length,0);assert.equal(WebAssembly.Module.exports(core).length,51);
 const source=read(fixture+'source.wasmc').toString(),activation=JSON.parse(read(fixture+'activation.json')),descriptor=JSON.parse(read(fixture+'modules/descriptor.json'));
