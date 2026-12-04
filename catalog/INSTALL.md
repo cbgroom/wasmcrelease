@@ -7,8 +7,8 @@ is bound to Std 1.5.2 at public artifact commit
 
 ```sh
 wasmc_install_demo=$(mktemp -d)
-node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d > "$wasmc_install_demo/lock.json"
-node scripts/wasmc-lib.mjs install "$wasmc_install_demo/lock.json" "$wasmc_install_demo/lib" --catalog-sha256 84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d --lock-sha256 5e75b74f4339489b11e6ab219fe81bb7a7ed1f4d0bc99cd7d044bc867009eac2 --mirror github
+node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396 --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d > "$wasmc_install_demo/lock.json"
+node scripts/wasmc-lib.mjs install "$wasmc_install_demo/lock.json" "$wasmc_install_demo/lib" --catalog-sha256 9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396 --lock-sha256 c723363c3a911d7ab3b879f95e8c7ea4dc246b4941afb0dd672ec9d94eefeb59 --mirror github
 node examples/base64/run.mjs --installed "$wasmc_install_demo/lib"
 ```
 

@@ -20,7 +20,8 @@ const catalogReleasePins = new Map([
   ['0.0.31', 'ac32312f3e06f7ca2b3f8e20d66ecd4914f1ffd10ad45ae1cef4ff06a9628192'],
   ['0.0.32', '6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d'],
   ['0.0.33', 'd30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950'],
-  ['0.0.34', '84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d']
+  ['0.0.34', '84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d'],
+  ['0.0.35', '9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396']
 ]);
 
 export function pinnedCurrentCatalog(bytes) {

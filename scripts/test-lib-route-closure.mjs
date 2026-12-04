@@ -7,7 +7,7 @@ const root=new URL('../',import.meta.url).pathname;
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const catalogBytes=read('catalog/libs-current-v2.json');
 const {catalog,sha256:pin}=pinnedCurrentCatalog(catalogBytes);
-const overlay=['0.0.31','0.0.32','0.0.33','0.0.34'].includes(catalog.version),additive=['0.0.33','0.0.34'].includes(catalog.version),packages=additive?44:43;
+const overlay=['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(catalog.version),additive=['0.0.33','0.0.34','0.0.35'].includes(catalog.version),packages=additive?44:43;
 const model=buildClosure();
 assert.equal(model.schema,'wasmc.lib-route-closure/v3');assert.equal(model.release_bindings.length,packages);
 assert.equal(model.search_index.api_routes,additive?326:overlay?289:277);assert.equal(model.search_index.entries,additive?370:overlay?332:320);

@@ -42,7 +42,7 @@ export function canonicalHostCapacityCheck(version,runtime='node') {
     ?{id:'canonical-host-source-capacity',...js(runtime,'scripts/test-canonical-host-capacity-v031.mjs',[],['--allow-read'])}:null;
 }
 export function checkedChunkAdmissionCheck(version,runtime='node') {
-  return ['0.0.31','0.0.32','0.0.33','0.0.34'].includes(version)
+  return ['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(version)
     ?{id:'checked-chunk-admission-contract',...js(runtime,'scripts/test-checked-chunk-admission-v031.mjs',[],['--allow-read'])}:null;
 }
 export function suiteCases(family,runtime='node',mirror='github') {
@@ -58,7 +58,7 @@ export function suiteCases(family,runtime='node',mirror='github') {
     item('install-no-clobber-and-faults','scripts/test-lib-install.mjs',[],fixturePermissions),
     item('compiler-expression-only','scripts/validate-current.mjs',['--compile-only'],['--allow-read','--allow-write','--allow-run','--allow-env'])
   ];
-  const delivery=current && JSON.parse(readFileSync(join(root,'current/compiler-release.json'))).version==='0.0.34'
+  const delivery=current && ['0.0.34','0.0.35'].includes(JSON.parse(readFileSync(join(root,'current/compiler-release.json'))).version)
     ?[item('compiler-optimized-gzip-delivery','scripts/test-compiler-delivery.mjs',['current','compiler-delivery-v034.json'],['--allow-read','--allow-net=127.0.0.1'])]:[];
   if(family==='integrity')return [
     ...delivery,

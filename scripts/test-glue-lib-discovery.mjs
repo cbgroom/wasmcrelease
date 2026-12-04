@@ -34,4 +34,21 @@ assert.equal(generated.inputs['libspec/discovery-hints.json'],
 const snapshot = preview.snapshot();
 assert.equal(snapshot.tag, 'ok');
 assert.equal(snapshot.value.index_sha256, hash(generated.bytes));
-console.log(JSON.stringify({ accepted: true, snapshot: snapshot.value, recovered_json_routes: result.length }));
+
+let boundSnapshot = null;
+if (catalog.version === '0.0.35') {
+  const index = read(catalog.index.path);
+  assert.equal(hash(index), catalog.index.sha256);
+  const bound = new CurrentSearchCaller(index, artifact, abi);
+  const found = bound.search({...query('json parse'), bound_only: true}, 0, 16);
+  assert.equal(found.tag, 'ok');
+  assert.equal(found.value.length, 8);
+  assert.ok(found.value.some(hit => hit.wit_route === 'wasmc:json@0.2.4/document#select-values-bytes'));
+  assert.ok(found.value.every(hit => hit.delivery.manifest_sha256 ===
+    catalog.packages.find(row => row.id === hit.package_id).manifest_sha256));
+  const boundResult = bound.snapshot();
+  assert.equal(boundResult.tag, 'ok');
+  boundSnapshot = boundResult.value;
+  assert.equal(boundSnapshot.bound_package_count, catalog.packages.length);
+}
+console.log(JSON.stringify({ accepted: true, snapshot: snapshot.value, bound_snapshot: boundSnapshot, recovered_json_routes: result.length }));

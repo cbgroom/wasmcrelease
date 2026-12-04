@@ -49,6 +49,7 @@ jobs:
           "${runner[@]}" examples/lib-search/run.mjs | tee target/lib-search/client.json
           if [[ "$RUNTIME" == node26 ]]; then
             node scripts/test-glue-lib-discovery.mjs | tee target/lib-search/glue-discovery.json
+            node scripts/test-memory-browser-sdk.mjs | tee target/lib-search/browser-sdk.json
           fi
           printf '%s\n' "Exact tested source: $GITHUB_SHA; runtime: $RUNTIME" >> "$GITHUB_STEP_SUMMARY"
           cat target/lib-search/api.json >> "$GITHUB_STEP_SUMMARY"

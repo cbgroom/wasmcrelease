@@ -109,8 +109,8 @@ assert.deepEqual(routeReadiness.active_search,routeReadinessAuthority.active_sea
 assert.equal(routeReadiness.valid_resolution_count,routeReadinessAuthority.valid_resolution_count);
 assert.equal(routeReadiness.only_valid_closure,routeReadinessAuthority.only_valid_closure);
 assert.equal(typeof routeReadiness.product.formal_release_ready,'boolean');
-assert.equal(routeReadiness.product.package_routes,['0.0.33','0.0.34'].includes(catalog.version)?44:43);
-assert.equal(routeReadiness.product.api_routes,['0.0.33','0.0.34'].includes(catalog.version)?326:['0.0.31','0.0.32'].includes(catalog.version)?289:277);
+assert.equal(routeReadiness.product.package_routes,['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?44:43);
+assert.equal(routeReadiness.product.api_routes,['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?326:['0.0.31','0.0.32'].includes(catalog.version)?289:277);
 assert.equal(routeReadiness.product.formal_release_ready,routeReadiness.product.blocking_conditions.length===0);
 assert.equal(routeReadiness.product.candidate_extras,0);
 assert.ok(Array.isArray(routeReadiness.product.blocking_conditions));

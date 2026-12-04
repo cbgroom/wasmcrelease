@@ -167,7 +167,7 @@ export function buildClosure() {
   const catalogPath='catalog/libs-current-v2.json';
   const catalogBytes=read(catalogPath),catalog=JSON.parse(catalogBytes);
   const readProduct=currentProductReader(root),paths=currentProductPaths(root);
-  const overlay=['0.0.31','0.0.32','0.0.33','0.0.34'].includes(catalog.version);
+  const overlay=['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(catalog.version);
   const admissionPath=overlay?catalog.cohort.path:'admission/current-product-v3.json';
   const pin=overlay?pinnedCurrentCatalog(catalogBytes).sha256:json(admissionPath).catalog_sha256;
   let closure;

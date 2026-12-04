@@ -9,6 +9,7 @@ import {checkedCurrentCatalog} from './current-lib-release-v3.mjs';
 import {CurrentSearchCaller,currentIndexEntries} from './current-lib-search-v3.mjs';
 import {parseWitRoutes} from './lib-route-closure.mjs';
 import {verifyPublicJsonOverlayPinned} from './json-overlay-public-v1.mjs';
+import {assertDiscoveryHintsConsumed, describeDiscoveryRoute, discoveryHintsPath, readDiscoveryHints} from './lib-discovery-hints.mjs';
 
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const parse=b=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));
@@ -34,6 +35,23 @@ export const priorRelease=Object.freeze({
 });
 export const added=Object.freeze({id:'wasmc-crypto',version:'0.0.2',source:'libspec/wasmc-crypto'});
 const sourceFiles=['adapter.rs','delta.rs','lib.json','lib.wit'];
+
+export function projectBoundDiscoveryHints(index, hintsBytes) {
+  const hints = readDiscoveryHints(hintsBytes);
+  const packages = index.packages.map(row => ({
+    ...row,
+    apis: row.apis.map(api => ({
+      ...api,
+      description: describeDiscoveryRoute(hints, row.package_id + '/' + api.route, api.description)
+    }))
+  }));
+  assertDiscoveryHintsConsumed(hints);
+  const source_fingerprint = hash(JSON.stringify({
+    prior: index.source_fingerprint,
+    [discoveryHintsPath]: hash(hintsBytes)
+  }));
+  return {...index, source_fingerprint, packages};
+}
 
 // The fingerprint chains the prior index fingerprint with the added authoring
 // files, because the prior one covers sources held in producer custody.
@@ -86,8 +104,9 @@ export function buildCryptoAdditiveOverlay({read,rootPaths,version,authorityComm
   const row=addedCatalogRow(read,rootPaths,spec);
   const delivery={manifest_sha256:row.manifest_sha256,receipt_sha256:receiptSha,artifact_kind:'wasm-core-component',
     artifact_path:row.delivery.artifact.path,artifact_sha256:row.delivery.artifact.sha256,component_sha256:row.delivery.component.sha256};
-  const index={schema:priorIndex.schema,registry_sha256:hash(registryBytes),source_fingerprint:additiveFingerprint(priorIndex.source_fingerprint,read),
+  const baseIndex={schema:priorIndex.schema,registry_sha256:hash(registryBytes),source_fingerprint:additiveFingerprint(priorIndex.source_fingerprint,read),
     packages:[...priorIndex.packages,addedIndexPackage(read,policy.target,delivery)].sort(identityOrder)};
+  const index=version==='0.0.35'?projectBoundDiscoveryHints(baseIndex,read(discoveryHintsPath)):baseIndex;
   const indexBytes=Buffer.from(JSON.stringify(index)+'\n');
   const cohort={schema:'wasmc.crypto-additive-overlay-cohort/v1',prior_catalog_sha256:priorRelease.catalog_sha256,prior_index_sha256:priorRelease.index_sha256,
     added:{id:added.id,version:added.version,manifest_sha256:row.manifest_sha256,root_inventory_sha256:row.root_inventory_sha256,refresh_receipt_sha256:receiptSha},public_admission:false};
@@ -141,7 +160,16 @@ export function verifyCryptoAdditiveOverlay({catalogBytes,catalogSha,read,produc
   assert.deepEqual(new Set(registry.libs.map(r=>r.id)),new Set(catalog.packages.map(r=>r.id)),'registry and catalog identities');
   for(const r of registry.libs)assert.equal(r.source,'libspec/'+r.id);
   // Index: every prior entry unchanged, one added entry recomputed.
-  const indexBytes=pinned(catalog.index,read),index=parse(indexBytes),priorIndex=parse(priorIndexBytes);
+  const indexBytes=pinned(catalog.index,read),deliveredIndex=parse(indexBytes),priorIndex=parse(priorIndexBytes);
+  let index=deliveredIndex;
+  if(catalog.version==='0.0.35'){
+    const policy=parse(read('libspec/rust-policy.json'));
+    const entry=addedIndexPackage(read,policy.target,{manifest_sha256:row.manifest_sha256,receipt_sha256:cohort.added.refresh_receipt_sha256,
+      artifact_kind:'wasm-core-component',artifact_path:row.delivery.artifact.path,artifact_sha256:row.delivery.artifact.sha256,component_sha256:row.delivery.component.sha256});
+    index={schema:priorIndex.schema,registry_sha256:catalog.registry.sha256,
+      source_fingerprint:additiveFingerprint(priorIndex.source_fingerprint,read),packages:[...priorIndex.packages,entry].sort(identityOrder)};
+    assert.deepEqual(deliveredIndex,projectBoundDiscoveryHints(index,read(discoveryHintsPath)),'bound discovery hint projection drift');
+  }
   assert.equal(index.schema,priorIndex.schema);assert.equal(index.registry_sha256,catalog.registry.sha256);
   assert.equal(index.source_fingerprint,additiveFingerprint(priorIndex.source_fingerprint,read),'additive fingerprint');
   const oldItems=new Map(priorIndex.packages.map(p=>[p.package_id,p]));
@@ -156,7 +184,7 @@ export function verifyCryptoAdditiveOverlay({catalogBytes,catalogSha,read,produc
   // Complete Root inventory and the actual Core Search over the new index.
   const paths=catalog.packages.flatMap(r=>r.files.map(f=>(pinned(f,read),f.path)));
   assert.deepEqual([...productPaths].sort(),paths.sort(),'complete Root inventory');
-  const entries=currentIndexEntries(index),search=catalog.packages.find(p=>p.id==='wasmc-lib-search');assert.ok(search);
+  const entries=currentIndexEntries(deliveredIndex),search=catalog.packages.find(p=>p.id==='wasmc-lib-search');assert.ok(search);
   const caller=new CurrentSearchCaller(indexBytes,read(search.root+'/artifact.wasm'),read(search.root+'/core-abi.json'));
   assert.deepEqual(caller.snapshot(),{tag:'ok',value:{entry_count:entries.length,package_count:catalog.packages.length,api_count:entries.length-catalog.packages.length,bound_package_count:catalog.packages.length,registry_sha256:catalog.registry.sha256,index_sha256:hash(indexBytes)}});
   for(const e of entries)assert.deepEqual(caller.lookup(e.identity),{tag:'ok',value:e});

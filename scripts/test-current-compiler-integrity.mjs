@@ -20,7 +20,7 @@ function mutate(path,change) {
   assert.equal(check().status,0,`restore: ${path}`);
 }
 mutate('current/wasmc_compiler.wasm',b=>Buffer.concat([b,Buffer.from([0])]));
-if(version==='0.0.34')mutate('current/wasmc_compiler.wasm.gz',b=>b.subarray(0,b.length-1));
+if(['0.0.34','0.0.35'].includes(version))mutate('current/wasmc_compiler.wasm.gz',b=>b.subarray(0,b.length-1));
 mutate('current/compiler-release.json',b=>{
   const m=JSON.parse(b);m.compiler.sha256='0'.repeat(64);return JSON.stringify(m);
 });

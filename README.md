@@ -1,6 +1,6 @@
-# WAsmC 0.0.34
+# WAsmC 0.0.35
 
-The v0.0.34 compiler uses Wasm 2.0-compatible Binaryen `-Oz` and is delivered as Wasm and gzip. The import-free `wasmc-crypto` 0.0.2 Lib remains in the default
+WAsmC v0.0.35 retains the compiler Wasm 2.0-compatible Binaryen `-Oz`, with raw Wasm and gzip downloads. The import-free `wasmc-crypto` 0.0.2 Lib remains in the default
 catalog: SHA-2, HMAC, HKDF, AES-128-GCM and P-256 ECDH/ECDSA, usable from
 ordinary WAsmC through the Canonical Host SDK. The compiler, CoreLib and Host
 ABI are carried forward unchanged from 0.0.32. The release retains JSON 0.2.4 for constructing values, applying ordered edits
@@ -47,7 +47,7 @@ The pinned catalog owns complete Roots, WIT, SDK views and dependency notices.
 Its 44 package routes and 326 API routes give 370 exact search entries.
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396 --limit 8
 node examples/base64/run.mjs
 ```
 
@@ -83,4 +83,4 @@ capability. System Telemetry supports its declared Component resource view;
 ordinary-source direct resource methods remain unsupported. Client Foundation
 and Gateway remain incubating.
 
-See the [v0.0.34 delivery notes](docs/RELEASE_V034.md) and the [v0.0.33 crypto admission](docs/RELEASE_V033.md).
+See the [v0.0.35 delivery notes](docs/RELEASE_V035.md) and the [v0.0.33 crypto admission](docs/RELEASE_V033.md).

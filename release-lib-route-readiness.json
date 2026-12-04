@@ -1,9 +1,9 @@
 {
   "schema": "wasmc.release-lib-route-readiness/v1",
   "route": "release-lib-route-readiness",
-  "request": "does this v0.0.34 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
+  "request": "does this v0.0.35 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
   "product": {
-    "version": "0.0.34",
+    "version": "0.0.35",
     "package_routes": 44,
     "api_routes": 326,
     "candidate_extras": 0,
@@ -49,11 +49,11 @@
   "check_commands": [
     "node scripts/lib-route-closure.mjs --check",
     "node scripts/current-compiler-integrity.mjs --require-qualification",
-    "node scripts/release-candidate.mjs verify channels/candidates/0.0.34.json --candidate-sha256 0b7984e42af0fb30292c5247bdba31b6425021464800aaa5d04dd21104e30eaf"
+    "node scripts/release-candidate.mjs verify channels/candidates/0.0.35.json --candidate-sha256 0b7984e42af0fb30292c5247bdba31b6425021464800aaa5d04dd21104e30eaf"
   ],
   "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
   "current_product": {
-    "version": "0.0.34",
+    "version": "0.0.35",
     "compiler": {
       "path": "current/wasmc_compiler.wasm",
       "bytes": 1787854,
@@ -81,7 +81,7 @@
     },
     "catalog": {
       "path": "catalog/libs-current-v2.json",
-      "sha256": "84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d",
+      "sha256": "9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396",
       "package_routes": 44,
       "api_routes": 326,
       "entries": 370
@@ -113,7 +113,7 @@
       "imported_root": "wasmc-json@0.2.4",
       "fresh_full_q0": false,
       "current_source_custody_verified": true,
-      "authority": "channels/candidates/0.0.34.json",
+      "authority": "channels/candidates/0.0.35.json",
       "operator_receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
       "rule": "All 44 Lib Roots retain their exact published v0.0.33 bytes and producer authority."
     },
@@ -124,7 +124,7 @@
     }
   },
   "pending_candidate_verification": {
-    "path": "channels/candidates/0.0.34.json",
+    "path": "channels/candidates/0.0.35.json",
     "candidate_sha256": "0b7984e42af0fb30292c5247bdba31b6425021464800aaa5d04dd21104e30eaf",
     "status": "verified-exact-frozen-candidate",
     "rule": "Use this complete independent candidate SHA256; stage promotions must preserve its product set."
@@ -136,7 +136,7 @@
     "imported_root": "wasmc-json@0.2.4",
     "fresh_full_q0": false,
     "current_source_custody_verified": true,
-    "authority": "channels/candidates/0.0.34.json",
+    "authority": "channels/candidates/0.0.35.json",
     "operator_receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
     "rule": "JSON 0.2.4 was reproduced byte-for-byte from the pinned producer. Release preflight checked the complete current Root inventory."
   }

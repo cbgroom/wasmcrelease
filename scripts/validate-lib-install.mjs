@@ -15,7 +15,8 @@ const lockPins=new Map([
   ['0.0.31','bdcce45fef79c1cd7bd7e146b7f3d00353c4f1dee3a8fad9f9364f5471b34734'],
   ['0.0.32','c1e42dfee4d580d731f4a9d83494a5f2e8a8896265b36a45987872a74e980978'],
   ['0.0.33','fd187207ff90e273dc0a2ac4c9408c536b29c749652e19aa4ca9f3917fd886f1'],
-  ['0.0.34','5e75b74f4339489b11e6ab219fe81bb7a7ed1f4d0bc99cd7d044bc867009eac2']
+  ['0.0.34','5e75b74f4339489b11e6ab219fe81bb7a7ed1f4d0bc99cd7d044bc867009eac2'],
+  ['0.0.35','c723363c3a911d7ab3b879f95e8c7ea4dc246b4941afb0dd672ec9d94eefeb59']
 ]);
 if(hash(lockBytes)!==lockPins.get(catalog.version))throw Error('independent approved Std lock drift');
 const mirror=process.argv[2]??'github',fixture=mkdtempSync(join(tmpdir(),'wasmc-current-live-install-'));

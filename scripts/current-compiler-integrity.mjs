@@ -51,7 +51,7 @@ if(custody.postprocessing){
   assert.equal(build.compiler_sha256,pin);
   assert.equal(build.compiler_bytes,canonical.length);
 }
-if(productVersion==='0.0.34')assert.ok(custody.postprocessing,'optimized compiler custody is required');
+if(['0.0.34','0.0.35'].includes(productVersion))assert.ok(custody.postprocessing,'optimized compiler custody is required');
 assert.equal(proof.actual_build_receipt_sha256,custody.actual_build_receipt.sha256);
 assert.equal(proof.actual_build_source,build.Source);assert.equal(proof.actual_build_tree,build.tree);
 assert.equal(proof.canonical_source,refresh?options['--source-commit']:prior.source_commit);
