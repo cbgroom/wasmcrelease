@@ -130,3 +130,28 @@ candidate at the missing generated resource Core SDK. The Native Canonical
 value build rejects the unpacked Std resource Core at the import-free
 requirement. That profile cannot substitute for the ordinary resource path.
 Neither failure was bypassed, and the formal product release remains open.
+
+## Compatibility baseline for the generic WIT binding change
+
+Use `node scripts/test-std-binary-legacy-compat.mjs V035_TREE INSTALLED_STD_152 COMPILER_WASM COMPILER_SHA256`
+with the actual downloaded Std 1.5.2 Root. The runner compiles ordinary
+`bytes::` and Base64 calls on the selected compiler, checks the seven old
+Core imports, and executes all 256 byte values with the released CoreLib.
+It also verifies the eight original Canonical Host checked-result modules
+and the exact frame. The released compiler passed both checks on Node and
+Deno. The published Canonical checked-result execution oracle passed 800
+calls independently. A successor compiler has yet to run these checks.
+
+The proposed binding extension must be explicitly versioned. Old WIT,
+plan and Core lane definitions must continue to be selected by their
+existing identities. A forward-compatibility check runs the successor
+compiler with old installs. A back-version check ensures the existing
+compiler cleanly rejects an unsupported new profile before installation.
+
+The private Source check found overlapping path claims at the exact
+remote String-root and resource SDK workstream tips in the receipt. The
+older scoped record-call reassignment and v0.0.31 SDK integration applied
+to their recorded ranges. This workstream requires an actor-bound
+scope reduction or exact Source Integrator reassignment for the new
+generic WIT binding changes. The test can be consumed independently of
+that handoff.

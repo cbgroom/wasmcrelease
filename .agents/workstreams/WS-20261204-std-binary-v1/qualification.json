@@ -425,5 +425,57 @@
       }
     },
     "formal_release": false
+  },
+  "legacy_binding_compatibility_control": {
+    "runner": "scripts/test-std-binary-legacy-compat.mjs",
+    "baseline_tag": "v0.0.35",
+    "runtimes": [
+      "node",
+      "deno"
+    ],
+    "each_runtime": {
+      "accepted": true,
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "released_compiler_control": true,
+      "installed_std": "1.5.2",
+      "installed_std_core_sha256": "f9eb082ac6bfeb0434453aef185341d5d809d0465f32ee6a7cefe89ae8457f69",
+      "installed_std_calls": 256,
+      "app_sha256": "427d43c8a95a5c4948e522dfcc77850f5a6304a6ab3cdcea5dde3d811cfa4414",
+      "legacy_canonical_modules_byte_identical": 8,
+      "legacy_frame_sha256": "2478fb5925f9b8bb4dea6a3953971c79ae723b53dedc32d91f5dfd94015d2e55"
+    },
+    "live_checked_result_fixture": {
+      "accepted": true,
+      "runtime": "node",
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "compiled_frames": 4,
+      "modules_per_frame": 8,
+      "http_only_imports": 13,
+      "old_cold_tuple_rejected": true,
+      "app_engine_admitted": true,
+      "execution_profile": "canonical-app-multi-memory",
+      "guest_calls": 800,
+      "same_instance": true,
+      "service_calls": 800,
+      "response_drops": 580,
+      "owned_error_drops": 760,
+      "malformed_rejections": 180,
+      "pending_counters_zero": 3,
+      "fresh_dynamic_inputs": true,
+      "exact_error_case_decisions": 5,
+      "rejection_then_recovery": true,
+      "real_Host_effects": false,
+      "business_Guest_executed": false
+    },
+    "successor_compiler_qualified": false,
+    "source_claim_check": {
+      "canonical_source": "f5596196fa6115cdfe93339a92867b1139d45e4e",
+      "scope": "new generic WIT resource result lowering for ordinary Std binary operations",
+      "confirmed_overlapping_refs": {
+        "work/WS-20261010-std-lib-local-string-root-v1": "1240c150525a1178bc735e3fde76ccc978f18182",
+        "work/WS-20261002-resource-sdk-complex-closure-v1": "11317403e1b43ca9a861c449f878114f3dd76de8"
+      },
+      "serialized_admission_for_this_scope": false
+    }
   }
 }
