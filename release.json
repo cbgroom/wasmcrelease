@@ -1,11 +1,11 @@
 {
   "schema": "wasmc-public-release/v2",
   "name": "wasmc",
-  "version": "0.0.34",
-  "tag": "v0.0.34",
+  "version": "0.0.35",
+  "tag": "v0.0.35",
   "stage": "prod",
   "lib_source_authority": "6ab985bfc232dd5a26e83c80824c1823f439d271",
-  "staged_product_manifest": "channels/candidates/0.0.34.json",
+  "staged_product_manifest": "channels/candidates/0.0.35.json",
   "staged_qualification": "channels/main.json",
   "source_available": false,
   "compiler_source_available": false,
@@ -20,7 +20,7 @@
   },
   "source_commit": "f5596196fa6115cdfe93339a92867b1139d45e4e",
   "source_tree": "22db1cf23a31bcab0ea78af7ea0bb434ec1823a1",
-  "cdn": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@227da4b441d29c6971ecfd04696ab9110eb05717",
+  "cdn": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@v0.0.35",
   "capabilities": [
     "package-manager-free Runtime compiler bootstrap on Node/Deno/Bun adapters",
     "compiler-owned structured diagnostics for Runtime repair loops",
@@ -54,7 +54,10 @@
     "Whole-product Native CLI qualified on the five supported desktop targets.",
     "Canonical Host table transactions carry the exact cold-export parameter counts for native composition",
     "Import-free wasmc-crypto 0.0.2 (SHA-2, HMAC, HKDF, AES-128-GCM, P-256 ECDH and deterministic ECDSA) usable from ordinary WAsmC through the Canonical Host SDK, with RFC 8291/8292 byte-exact qualification.",
-    "Wasm 2.0-compatible size-optimized default compiler with raw and gzip delivery"
+    "Wasm 2.0-compatible size-optimized default compiler with raw and gzip delivery",
+    "Memory-next browser OPFS and IndexedDB with Git archive backup and verified restore",
+    "Native managed run and configurable source, output, memory, and fuel budgets",
+    "Bound LibSearch JSON and UTF-8 discovery hints"
   ],
   "nonclaims": [
     "private compiler source",
@@ -84,7 +87,7 @@
     "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
     "product_candidate_commit": "28fe78ff19a02bcafbaf5759db73c929d0ac0a7f",
     "product_candidate_repository": "cbgroom/wasmcrelease",
-    "evidence_commit": "cfddfdcb90916c5eaeee27a1f15d42006e2d5961",
+    "evidence_commit": "9a2006464fb186168fbb4b8bd2b54a2eaae58910",
     "source_free_archive_sha256": "0a468ec9fb403ed9c7bab63d431d0cf92588c210813998ba616eac058f0ca75a",
     "host_providers": [
       "node",
@@ -100,10 +103,10 @@
   "artifact_inventory": {
     "path": "manifest.json",
     "integrity": "SHA256SUMS",
-    "artifacts": 1715
+    "artifacts": 1740
   },
-  "product_candidate_commit": "9a040341eac60444f1afb56a9bfcdefd9b5af34a",
-  "evidence_commit": "cfddfdcb90916c5eaeee27a1f15d42006e2d5961",
+  "product_candidate_commit": "aadb0bf95c565a3300a2ff5aa928027cf7772c53",
+  "evidence_commit": "9a2006464fb186168fbb4b8bd2b54a2eaae58910",
   "compiler_delivery": {
     "preparation_receipt": "current/compiler-delivery-v034.json",
     "compatibility": "wasm2",
@@ -120,5 +123,12 @@
       "sha256": "8cccc329ed81448fedd3b14bb30dded83b487d01d54957cf6dc41b4b53afa77e",
       "decoded_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20"
     }
+  },
+  "browser_sdk": {
+    "path": "sdk/mcpgit-resident-memory-browser/0.1.0/sdk.json",
+    "sha256": "df2576c7de42cf93e8714ed874abca34d5efbe54919881c3743657b9f8497a3e",
+    "identity": "mcpgit-resident-memory-browser@0.1.0",
+    "release_asset": "mcpgit-resident-memory-browser-v0.1.0.tar.gz",
+    "archive_sha256": "f2db41b7c340626a6a2e9d37656b157b402685632e936cbc20af291517bff370"
   }
 }
