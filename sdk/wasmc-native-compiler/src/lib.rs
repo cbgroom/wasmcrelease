@@ -26,7 +26,7 @@ impl Default for Limits {
         Self {
             fuel: 500_000_000,
             memory_bytes: 256 * 1024 * 1024,
-            source_bytes: 1024 * 1024,
+            source_bytes: 16 * 1024 * 1024,
             output_bytes: 16 * 1024 * 1024,
         }
     }
@@ -118,7 +118,10 @@ impl Compiler {
         let pointer = self.call0(&format!("wasmc_{prefix}_ptr"))? as u32 as usize;
         let length = self.call0(&format!("wasmc_{prefix}_len"))? as u32 as usize;
         if length > self.limits.output_bytes {
-            return Err("output limit exceeded".into());
+            return Err(format!(
+                "compiler {prefix} limit exceeded: {length} bytes (limit {} bytes)",
+                self.limits.output_bytes
+            ));
         }
         let mut bytes = vec![0; length];
         self.memory
@@ -128,17 +131,30 @@ impl Compiler {
     }
 
     pub fn compile(&mut self, source: &str) -> Result<Vec<u8>, String> {
+        self.compile_with(source, "wasmc_compile")
+    }
+
+    /// Compile ordinary managed source against the matching released CoreLib.
+    pub fn compile_managed(&mut self, source: &str) -> Result<Vec<u8>, String> {
+        self.compile_with(source, "wasmc_compile_lib_auto")
+    }
+
+    fn compile_with(&mut self, source: &str, export: &str) -> Result<Vec<u8>, String> {
         if self.poisoned {
             return Err("compiler instance poisoned".into());
         }
-        if source.len() > self.limits.source_bytes || source.len() > i32::MAX as usize {
-            return Err("source limit exceeded".into());
+        let source_limit = self.limits.source_bytes.min(i32::MAX as usize);
+        if source.len() > source_limit {
+            return Err(format!(
+                "compiler source limit exceeded: {} bytes (limit {source_limit} bytes)",
+                source.len()
+            ));
         }
         self.store
             .set_fuel(self.limits.fuel)
             .map_err(|e| format!("{e:#}"))?;
         self.poisoned = true;
-        let result = self.compile_inner(source);
+        let result = self.compile_inner(source, export);
 
         // Cleanup gets an independent bounded budget even when compilation ran
         // out of fuel. Failure leaves the instance poisoned.
@@ -162,7 +178,7 @@ impl Compiler {
         }
     }
 
-    fn compile_inner(&mut self, source: &str) -> Result<(i32, Vec<u8>), String> {
+    fn compile_inner(&mut self, source: &str, export: &str) -> Result<(i32, Vec<u8>), String> {
         let pointer = self
             .instance
             .get_typed_func::<i32, i32>(&mut self.store, "wasmc_alloc")
@@ -174,7 +190,7 @@ impl Compiler {
             .map_err(|e| format!("{e:#}"))?;
         let status = self
             .instance
-            .get_typed_func::<(i32, i32), i32>(&mut self.store, "wasmc_compile")
+            .get_typed_func::<(i32, i32), i32>(&mut self.store, export)
             .map_err(|e| format!("{e:#}"))?
             .call(&mut self.store, (pointer, source.len() as i32))
             .map_err(|e| format!("{e:#}"))?;

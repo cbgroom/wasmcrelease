@@ -1,6 +1,6 @@
 ---
 name: wasmc-native-cli
-description: Use the source-free WAsmC CLI to run its supported import-free App profile, emit portable Core Wasm, or build a target-local Wasmtime AOT executable and cache.
+description: Use the source-free WAsmC CLI to run import-free Apps or Apps using bundled CoreLib, emit portable Core Wasm, or build a target-local Wasmtime AOT executable.
 parent_skill: wasmc-sdk-discovery
 ---
 
@@ -17,6 +17,7 @@ and check it against `NATIVE-SHA256SUMS`. GitHub Actions artifacts carry qualifi
 
 ```bash
 wasmc run INPUT.wasmc [scalar-arg ...]
+wasmc run --managed INPUT.wasmc [scalar-arg ...]
 wasmc build INPUT.wasmc -o OUTPUT.wasm
 wasmc build --target native INPUT.wasmc -o EXECUTABLE
 ```
@@ -25,6 +26,8 @@ The roles are intentionally different:
 
 - `run` compiles the source and executes the documented import-free scalar App
   profile through Wasmi for low cold-start overhead.
+- `run --managed` selects bundled CoreLib for in-App strings, records and
+  collections. See the [README](README.md) for compiler budget overrides.
 - `build` emits portable App Core Wasm.
 - `build --target native` builds/reuses a target-local Wasmtime AOT cache and
   emits a standalone executable.

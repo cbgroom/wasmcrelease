@@ -38,6 +38,18 @@ async function boundFixture(t) {
   return {...f,run,pkg,receipt,bindings:[{run_root:run,receipt_sha256:sha(rbytes)}]};
 }
 test('source-only index is deterministic and preserves same-WIT implementations',async t=>{const f=await fixture(t);const a=await currentIndex(f.root),b=await currentIndex(f.root);assert.deepEqual(a.bytes,b.bytes);assert.equal(a.summary.packages,2);assert.equal(a.summary.apis,2);assert.equal(a.summary.bound_packages,0);});
+test('discovery hints change search descriptions and are bound to exported routes', async t => {
+  const {root} = await fixture(t);
+  const before = await currentIndex(root);
+  const hints = join(root, 'libspec/discovery-hints.json');
+  await writeFile(hints, JSON.stringify({'ios-display/screen#read': 'Capture a frame.'}));
+  const after = await currentIndex(root);
+  assert.notEqual(after.index.source_fingerprint, before.index.source_fingerprint);
+  assert.deepEqual(indexEntries(after.index).map(({identity}) => identity), indexEntries(before.index).map(({identity}) => identity));
+  assert.equal(after.index.packages[1].apis[0].description, 'Capture a frame. read pixels');
+  await writeFile(hints, JSON.stringify({'ios-display/screen#missing': 'Stale hint.'}));
+  await assert.rejects(() => currentIndex(root), /hint without an exported WIT route/);
+});
 test('registry order does not alter entry order',async t=>{const f=await fixture(t);const a=await currentIndex(f.root);f.registry.libs.reverse();await writeFile(join(f.root,'libspec/registry.json'),JSON.stringify(f.registry));assert.deepEqual(indexEntries((await currentIndex(f.root)).index),indexEntries(a.index));});
 test('new current WIT changes the index, not a frozen catalog',async t=>{const f=await fixture(t);const before=await currentIndex(f.root);const p=join(f.root,'libspec/ios-display/lib.wit');await writeFile(p,(await readFile(p,'utf8')).replace('read:','extra: func()->u32; read:'));const after=await currentIndex(f.root);assert.equal(after.summary.apis,3);assert.notEqual(after.summary.index_sha256,before.summary.index_sha256);});
 test('duplicate IDs reject',async t=>{const f=await fixture(t);f.registry.libs.push(f.registry.libs[0]);await writeFile(join(f.root,'libspec/registry.json'),JSON.stringify(f.registry));await assert.rejects(()=>currentIndex(f.root),/duplicate/);});

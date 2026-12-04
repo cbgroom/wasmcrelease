@@ -1,7 +1,7 @@
 # Canonical Host compilation SDK
 
-This is the v0.0.24 candidate SDK. The immutable release and channel receipts
-determine publication and installation status.
+Use the SDK from the same immutable release as the compiler and Lib Root.
+The release and channel receipts determine publication and installation status.
 
 Import `createCanonicalHostCompiler` from `current/canonical-host.mjs` and pass
 the exact compiler bytes from the selected product. Call `compile` with ordinary
@@ -22,12 +22,11 @@ it on success or failure. A compiler instance accepts one compilation at a time.
 Dispose it when finished. Root selection, Host contracts, engine limits,
 installation, application decisions and persistence remain caller responsibilities.
 
-`node scripts/test-canonical-host-sdk.mjs` runs the included source/contract
+`node scripts/test-canonical-host-sdk-v031.mjs` runs the current source/contract
 conformance fixture. The same test supports Bun and Deno. It checks all eight
 generated modules against the independently qualified Native frame, recovery
 after rejection and a freshly bound source on the same compiler instance.
 It does not invoke a real Host or establish platform installation acceptance.
 
-The included fixture selects the complete JSON0.0.6 Root and its generated
-producer assets. Its expected frame pins all eight modules and the exact
-source-bound activation; the SDK itself remains package-independent.
+The fixture pins the selected Root and its generated producer assets. Its
+expected frame binds all eight modules and the exact source-bound activation.

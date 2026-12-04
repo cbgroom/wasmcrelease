@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { pinnedCurrentCatalog } from './current-lib-release-v3.mjs';
+import { currentStringQualificationScript } from './current-release-version.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const quickstart = JSON.parse(readFileSync(new URL('../agent-quickstart.json', import.meta.url), 'utf8'));
@@ -63,6 +64,18 @@ for(const file of quickstart.routes['library-first-selection'].required_addition
 const pair = run('examples/agent-quickstart/run-pair.mjs');
 assert.equal(pair.core_sha256, quickstart.routes['ordinary-source-positive'].result.core_sha256);
 assert.deepEqual(pair.result, [1, 1]);
+const text = catalog.packages.find(row => row.id === 'wasmc-text');
+const compiler = JSON.parse(readFileSync(new URL('../current/compiler-release.json', import.meta.url)));
+const agentDoc = readFileSync(new URL('../AGENTS.md', import.meta.url), 'utf8');
+const stringCheck = currentStringQualificationScript(compiler.version);
+assert.ok(agentDoc.includes('`node ' + stringCheck + '`'), 'public string command differs from current qualification');
+const stringProfile = JSON.parse(readFileSync(new URL('../examples/current/string-support-v2/profile.json', import.meta.url)));
+assert.equal(stringProfile.Root.path, text.root + '/lib.json');
+const string = run(stringCheck);
+assert.equal(string.compiler_sha256, compiler.compiler.sha256);
+assert.ok(string.Guest_calls > 0 ||
+  (string.host === 'bun' && string.execution_profile === 'compiler-frames-only'),
+  'public string command did not prove its announced engine profile');
 const base64 = run('examples/base64/run.mjs');
 assert.equal(base64.artifact_sha256, quickstart.routes['library-first-selection'].artifact_sha256);
 assert.equal(base64.import_module,quickstart.routes['library-first-selection'].exact_report.import_module);

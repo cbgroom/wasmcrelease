@@ -96,6 +96,8 @@ if(mode==='build'||mode==='verify') {
   const binary=await verify(directory,source,target);
   const receipt=JSON.parse(command(process.execPath,['scripts/test-native-compiler.mjs',binary]));
   if(!receipt.accepted||receipt.byte_parity_cases!==7||receipt.wasmi_run_cases!==6||
-    receipt.native_execution_cases!==6||receipt.no_clobber_cases!==13)throw Error('invalid behavior receipt');
+    receipt.native_execution_cases!==6||receipt.no_clobber_cases!==13||
+    receipt.managed_run_cases!==3||receipt.managed_import_rejections!==1||
+    receipt.large_source_bytes!==2*1024*1024||receipt.compiler_budget_rejections!==2)throw Error('invalid behavior receipt');
   console.log(JSON.stringify({accepted:true,source,target,profile:profileName,license_snapshots:7,original_notice_manifest_bound:true,...receipt}));
 }

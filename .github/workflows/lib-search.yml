@@ -47,6 +47,9 @@ jobs:
           node scripts/test-lib-route-closure.mjs
           "${runner[@]}" scripts/validate-libs.mjs | tee target/lib-search/api.json
           "${runner[@]}" examples/lib-search/run.mjs | tee target/lib-search/client.json
+          if [[ "$RUNTIME" == node26 ]]; then
+            node scripts/test-glue-lib-discovery.mjs | tee target/lib-search/glue-discovery.json
+          fi
           printf '%s\n' "Exact tested source: $GITHUB_SHA; runtime: $RUNTIME" >> "$GITHUB_STEP_SUMMARY"
           cat target/lib-search/api.json >> "$GITHUB_STEP_SUMMARY"
       - if: always()

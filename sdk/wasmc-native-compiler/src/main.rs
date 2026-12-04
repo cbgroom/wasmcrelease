@@ -20,6 +20,9 @@ const NATIVE_VERSION: u32 = 1;
 const NATIVE_FOOTER_LEN: usize = 60;
 const WASMTIME_VERSION: &str = "49.0.2";
 const AOT_PROFILE: &str = "core-speed-v1";
+const CORELIB_WASM: &[u8] = include_bytes!("../../../current/lib_core.wasm");
+const CORELIB_SHA256: &str = "8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e";
+const CORELIB_MODULE: &str = "wasmc:lib/wasmc.lib_managed_object_heap@4.9.0";
 
 fn main() {
     match maybe_run_native_image() {
@@ -39,7 +42,12 @@ fn main() {
 fn run() -> Result<(), String> {
     let args = env::args_os().collect::<Vec<_>>();
     match args.as_slice() {
-        [_, command, input, rest @ ..] if command == "run" => run_source(input, rest),
+        [_, command, flag, input, rest @ ..] if command == "run" && flag == "--managed" => {
+            run_source(input, rest, true)
+        }
+        [_, command, input, rest @ ..] if command == "run" && input != "--managed" => {
+            run_source(input, rest, false)
+        }
         [_, command, input, flag, output] if command == "build" && flag == "-o" => {
             build_wasm(input, output)
         }
@@ -53,25 +61,59 @@ fn run() -> Result<(), String> {
         }
         [_, command, input, output] if command == "compile" => build_wasm(input, output),
         _ => Err(
-            "usage:\n  wasmc run INPUT.wasmc [scalar-arg ...]\n  wasmc build INPUT.wasmc -o OUTPUT.wasm\n  wasmc build --target native INPUT.wasmc -o EXECUTABLE"
+            "usage:\n  wasmc run [--managed] INPUT.wasmc [scalar-arg ...]\n  wasmc build INPUT.wasmc -o OUTPUT.wasm\n  wasmc build --target native INPUT.wasmc -o EXECUTABLE"
                 .into(),
         ),
     }
 }
 
-fn read_source(path: &std::ffi::OsStr) -> Result<String, String> {
-    let path = PathBuf::from(path);
-    let limits = Limits::default();
-    let metadata = fs::metadata(&path).map_err(|e| e.to_string())?;
-    if metadata.len() > limits.source_bytes as u64 {
-        return Err("source limit exceeded".into());
+fn configured_limit<T>(name: &str, default: T) -> Result<T, String>
+where
+    T: std::str::FromStr + Default + PartialEq,
+{
+    match env::var(name) {
+        Ok(raw) => raw
+            .parse::<T>()
+            .ok()
+            .filter(|value| *value != T::default())
+            .ok_or_else(|| format!("{name} must be a positive integer")),
+        Err(env::VarError::NotPresent) => Ok(default),
+        Err(env::VarError::NotUnicode(_)) => Err(format!("{name} must be a positive integer")),
     }
-    fs::read_to_string(path).map_err(|e| e.to_string())
 }
 
-fn compile_source(path: &std::ffi::OsStr) -> Result<Vec<u8>, String> {
-    let source = read_source(path)?;
-    Compiler::new(Limits::default())?.compile(&source)
+fn compile_source(path: &std::ffi::OsStr, managed: bool) -> Result<Vec<u8>, String> {
+    let defaults = Limits::default();
+    let limits = Limits {
+        source_bytes: configured_limit("WASMC_COMPILER_SOURCE_BYTES", defaults.source_bytes)?,
+        output_bytes: configured_limit("WASMC_COMPILER_OUTPUT_BYTES", defaults.output_bytes)?,
+        memory_bytes: configured_limit("WASMC_COMPILER_MEMORY_BYTES", defaults.memory_bytes)?,
+        fuel: configured_limit("WASMC_COMPILER_FUEL", defaults.fuel)?,
+    };
+    let source_limit = limits.source_bytes.min(i32::MAX as usize);
+    let file = fs::File::open(path).map_err(|error| error.to_string())?;
+    let checked_length = |length| {
+        if length > source_limit as u64 {
+            Err(format!(
+                "compiler source limit exceeded: {length} bytes (limit {source_limit} bytes)"
+            ))
+        } else {
+            Ok(())
+        }
+    };
+    checked_length(file.metadata().map_err(|error| error.to_string())?.len())?;
+    let mut bytes = Vec::new();
+    file.take(source_limit as u64 + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|error| error.to_string())?;
+    checked_length(bytes.len() as u64)?;
+    let source = String::from_utf8(bytes).map_err(|error| error.to_string())?;
+    let mut compiler = Compiler::new(limits)?;
+    if managed {
+        compiler.compile_managed(&source)
+    } else {
+        compiler.compile(&source)
+    }
 }
 
 fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
@@ -84,25 +126,52 @@ fn write_new(path: &Path, bytes: &[u8]) -> Result<(), String> {
 }
 
 fn build_wasm(input: &std::ffi::OsStr, output: &std::ffi::OsStr) -> Result<(), String> {
-    let wasm = compile_source(input)?;
+    let wasm = compile_source(input, false)?;
     write_new(&PathBuf::from(output), &wasm)
 }
 
-fn run_source(input: &std::ffi::OsStr, args: &[std::ffi::OsString]) -> Result<(), String> {
-    let wasm = compile_source(input)?;
+fn run_source(
+    input: &std::ffi::OsStr,
+    args: &[std::ffi::OsString],
+    managed: bool,
+) -> Result<(), String> {
+    let wasm = compile_source(input, managed)?;
     let engine = WasmiEngine::default();
     let module = WasmiModule::new(&engine, &wasm).map_err(|e| e.to_string())?;
-    if let Some(import) = module.imports().next() {
-        return Err(format!(
-            "`wasmc run` v1 requires an import-free App; unresolved import {}.{}",
-            import.module(),
-            import.name()
-        ));
+    for import in module.imports() {
+        if !managed || import.module() != CORELIB_MODULE {
+            return Err(format!(
+                "unresolved App import {}.{}; `wasmc run` accepts {}",
+                import.module(),
+                import.name(),
+                if managed {
+                    "bundled CoreLib imports only"
+                } else {
+                    "import-free Apps"
+                }
+            ));
+        }
     }
     let mut store = WasmiStore::new(&engine, ());
-    let instance = WasmiLinker::<()>::new(&engine)
+    let mut linker = WasmiLinker::<()>::new(&engine);
+    if managed {
+        bind_corelib(&engine, &mut store, &mut linker, &module)?;
+    }
+    let instance = linker
         .instantiate_and_start(&mut store, &module)
         .map_err(|e| e.to_string())?;
+    if managed {
+        let init = instance
+            .get_typed_func::<(), i32>(&store, "__wasmc_managed_init")
+            .map_err(|error| error.to_string())?;
+        if init
+            .call(&mut store, ())
+            .map_err(|error| error.to_string())?
+            != 0
+        {
+            return Err("managed App initialization failed".into());
+        }
+    }
     let function = instance
         .get_func(&store, "run")
         .ok_or("missing export `run`")?;
@@ -130,6 +199,44 @@ fn run_source(input: &std::ffi::OsStr, args: &[std::ffi::OsString]) -> Result<()
         .call(&mut store, &params, &mut results)
         .map_err(|e| e.to_string())?;
     print_wasmi_results(&results);
+    Ok(())
+}
+
+fn bind_corelib(
+    engine: &WasmiEngine,
+    store: &mut WasmiStore<()>,
+    linker: &mut WasmiLinker<()>,
+    app: &WasmiModule,
+) -> Result<(), String> {
+    if sha256_hex(CORELIB_WASM) != CORELIB_SHA256 {
+        return Err("bundled CoreLib digest mismatch".into());
+    }
+    let module = WasmiModule::new(engine, CORELIB_WASM).map_err(|error| error.to_string())?;
+    let corelib = linker
+        .instantiate_and_start(&mut *store, &module)
+        .map_err(|error| error.to_string())?;
+    let init = corelib
+        .get_typed_func::<(i32, i32), i32>(&*store, "provider_domain_init")
+        .map_err(|error| error.to_string())?;
+    // The command creates exactly one CoreLib domain in one fresh Store.
+    if init
+        .call(&mut *store, (52, 1))
+        .map_err(|error| error.to_string())?
+        != 0
+    {
+        return Err("CoreLib initialization failed".into());
+    }
+    let mut bound = std::collections::BTreeSet::new();
+    for import in app.imports() {
+        if bound.insert(import.name()) {
+            let function = corelib
+                .get_func(&*store, import.name())
+                .ok_or_else(|| format!("bundled CoreLib function missing: {}", import.name()))?;
+            linker
+                .define(CORELIB_MODULE, import.name(), function)
+                .map_err(|error| error.to_string())?;
+        }
+    }
     Ok(())
 }
 
@@ -173,7 +280,7 @@ fn print_wasmi_results(values: &[wasmi::Val]) {
 }
 
 fn build_native(input: &std::ffi::OsStr, output: &std::ffi::OsStr) -> Result<(), String> {
-    let wasm = compile_source(input)?;
+    let wasm = compile_source(input, false)?;
     let (cwasm, cache, hit) = native_cache_or_precompile(&wasm)?;
     let runner =
         fs::read(env::current_exe().map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;

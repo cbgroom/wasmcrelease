@@ -33,6 +33,21 @@ export async function currentIndex(repo, bindings = [], witTool = null) {
   const policy = JSON.parse(policyBytes);
   const lockHash = sha(await readFile(join(repo, 'libspec/Cargo.lock')));
   const source = {}, sources = new Map();
+  const hintsPath = 'libspec/discovery-hints.json';
+  const hintsBytes = await readFile(join(repo, hintsPath)).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  const hints = new Map();
+  if (hintsBytes !== null) {
+    const data = JSON.parse(hintsBytes);
+    assert.ok(data && typeof data === 'object' && !Array.isArray(data), 'invalid discovery hints');
+    for (const [route, hint] of Object.entries(data)) {
+      assert.ok(typeof hint === 'string' && hint.trim() === hint && hint.length, 'invalid discovery hint: ' + route);
+      hints.set(route, hint);
+    }
+    source[hintsPath] = sha(hintsBytes);
+  }
   for (const row of registry.libs) {
     assert.match(row.id, /^[a-z0-9][a-z0-9-]*$/);
     assert.equal(row.source, 'libspec/' + row.id);
@@ -126,10 +141,16 @@ export async function currentIndex(repo, bindings = [], witTool = null) {
       const suffix = route.slice(routes.identity.length + 1);
       const leaf = suffix.split('#')[1];
       const api = leaf.startsWith('[constructor]') ? 'constructor' : leaf.replace(/^\[(?:static|method)\][^.]+\./, '');
-      const description = spec.apis.find(a => a.api === suffix.split('#')[0] + '-' + api || a.api === api)?.delta ?? 'Public WIT resource operation: ' + leaf;
+      const baseDescription = spec.apis.find(a => a.api === suffix.split('#')[0] + '-' + api || a.api === api)?.delta ?? 'Public WIT resource operation: ' + leaf;
+      const hintKey = row.id + '/' + suffix;
+      const hint = hints.get(hintKey);
+      const description = hint === undefined ? baseDescription : hint + ' ' + baseDescription;
+      assert.ok(Buffer.byteLength(description) <= 4096, 'search description exceeds index contract: ' + hintKey);
+      hints.delete(hintKey);
       entries.push({ ...base, identity: packageIdentity + '/' + suffix, kind: 'api', wit_route: route, description });
     }
   }
+  assert.equal(hints.size, 0, 'discovery hint without an exported WIT route: ' + [...hints.keys()].join(', '));
   entries.sort((a, b) => order(a.identity, b.identity));
   assert.equal(new Set(entries.map(e => e.identity)).size, entries.length, 'duplicate search identity');
   // Frozen Search 0.5.0 rejects larger snapshots; successor Roots allocate

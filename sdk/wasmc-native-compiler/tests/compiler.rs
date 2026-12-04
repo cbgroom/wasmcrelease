@@ -70,11 +70,13 @@ fn resident_diagnostic_recovery_and_repeat() {
 }
 #[test]
 fn rejects_source_and_zero_limits() {
-    assert!(Compiler::new(Limits {
-        fuel: 0,
-        ..Limits::default()
-    })
-    .is_err());
+    assert!(
+        Compiler::new(Limits {
+            fuel: 0,
+            ..Limits::default()
+        })
+        .is_err()
+    );
     let mut compiler = Compiler::new(Limits {
         source_bytes: 1,
         ..Limits::default()

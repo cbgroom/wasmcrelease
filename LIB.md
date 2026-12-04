@@ -23,8 +23,8 @@ finite managed roots; caller-pinned JSON plans are not application source.
 
 Begin reusable-compute discovery with
 [the Library-first Skill](skills/wasmc-lib-discovery/SKILL.md) and the exact
-[current catalog](catalog/libs-current-v2.json). It describes 43 complete Roots,
-326 exported API routes and 370 index entries. Read the selected Root's own
+[current catalog](catalog/libs-current-v2.json). Use that catalog and its
+compiled Search index for the current inventory. Read the selected Root's own
 `SKILL.md`, `lib.wit` and `lib.json`; use its declared SDK paths and verify its
 full manifest/inventory before installation. Core, Component and native-source
 profiles have separate contracts. Seventeen native-source identities remain

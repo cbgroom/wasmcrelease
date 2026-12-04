@@ -1,8 +1,8 @@
-import { readFile, mkdtemp, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { compile } from '../current/wasmc.mjs';
+import { compile, instantiateLib } from '../current/wasmc.mjs';
 
 const binary = resolve(process.argv[2] ?? `sdk/wasmc-native-compiler/target/debug/${process.platform === 'win32' ? 'wasmc.exe' : 'wasmc'}`);
 const directory = await mkdtemp(join(tmpdir(), 'wasmc-native-parity-'));
@@ -61,12 +61,66 @@ try {
     if (nativeClobber.status === 0) throw new Error(`${name}: native clobber accepted`);
     noClobber++;
   }
+  const managedInput = resolve('sdk/wasmc-native-compiler/tests/fixtures/managed-collection.wasmc');
+  const managedSource = await readFile(managedInput, 'utf8');
+  const app = await instantiateLib(managedSource);
+  const counts = [0, 7, 10000];
+  for (const count of counts) {
+    const expected = [app.exports.run(count)].flat().join(' ');
+    const run = command(['run', '--managed', managedInput, String(count)]);
+    if (run.status !== 0 || run.stdout.trim() !== expected) {
+      throw new Error(`managed collection mismatch: ${run.stderr || run.stdout}`);
+    }
+  }
+  const unapproved = join(directory, 'managed-with-host.wasmc');
+  await writeFile(unapproved, `
+package local:managed_with_host;
+interface host { double: func(value: s32) -> s32; }
+interface api {
+  run: func(value: s32) -> s32 {
+    let mut values: list<s32> = list.new();
+    values.push(value);
+    return double(value);
+  }
+}
+world app { import host; export api; }
+`);
+  const managedHost = command(['run', '--managed', unapproved, '7']);
+  if (managedHost.status !== 1 || !managedHost.stderr.includes('unresolved App import')) {
+    throw new Error(`managed runner accepted a non-CoreLib import: ${managedHost.stderr}`);
+  }
+
+  const source = await readFile(resolve('examples/agent-quickstart/pair.wasmc'), 'utf8');
+  const largeSource = source.padEnd(2 * 1024 * 1024);
+  const largeInput = join(directory, 'large.wasmc');
+  const largeOutput = join(directory, 'large.wasm');
+  await writeFile(largeInput, largeSource);
+  const largeBuild = command(['build', largeInput, '-o', largeOutput]);
+  if (largeBuild.status !== 0 || !Buffer.from(await compile(largeSource)).equals(await readFile(largeOutput))) {
+    throw new Error(`large-source compiler parity failed: ${largeBuild.stderr}`);
+  }
+  const sourceBudget = command(['build', largeInput, '-o', join(directory, 'over-source.wasm')], {
+    env: { ...process.env, WASMC_COMPILER_SOURCE_BYTES: '1048576' },
+  });
+  if (sourceBudget.status !== 1 || !sourceBudget.stderr.includes('2097152 bytes (limit 1048576 bytes)')) {
+    throw new Error(`source budget was not applied: ${sourceBudget.stderr}`);
+  }
+  const outputBudget = command(['build', largeInput, '-o', join(directory, 'over-output.wasm')], {
+    env: { ...process.env, WASMC_COMPILER_OUTPUT_BYTES: '1' },
+  });
+  if (outputBudget.status !== 1 || !outputBudget.stderr.includes('output limit exceeded: 49 bytes (limit 1 bytes)')) {
+    throw new Error(`output budget was not applied: ${outputBudget.stderr}`);
+  }
   console.log(JSON.stringify({
     accepted: true,
     byte_parity_cases: parity,
     wasmi_run_cases: execution,
     native_execution_cases: nativeExecution,
     no_clobber_cases: noClobber,
+    managed_run_cases: counts.length,
+    managed_import_rejections: 1,
+    large_source_bytes: Buffer.byteLength(largeSource),
+    compiler_budget_rejections: 2,
   }));
 } finally {
   await rm(directory, { recursive: true, force: true });
