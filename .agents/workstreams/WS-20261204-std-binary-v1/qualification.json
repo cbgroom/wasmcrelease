@@ -219,5 +219,107 @@
     "tag": "v0.0.35",
     "tag_commit": "0b2895515cf70b555eb757277535089ddc68e55f",
     "std_version": "1.5.2"
+  },
+  "allocation_growth_followup": {
+    "version": "1.6.0",
+    "artifact": {
+      "bytes": 165411,
+      "sha256": "c52246b22c53d85ae78026cc2c72ae71252cf9b812f79039b31ca0f5fd277eb6"
+    },
+    "component": {
+      "bytes": 191286,
+      "sha256": "5b0244469716475781531d7b7b66f34079225829a06b0ebcc1c2f9d5fb4bf2ac"
+    },
+    "manifest_sha256": "962bafd10a1bc4845b8f93df64607519efd35e3714c32ba656be4d85d9d3653a",
+    "core_abi": {
+      "bytes": 26564,
+      "sha256": "488adb61190cff1fb40d120470cb79d5984dea87beb30c9213c8775e0f94e917"
+    },
+    "generated_component_sdk_operations": 92,
+    "same_wit_as_previous_candidate": true,
+    "identical_repeat_roots": true,
+    "producer_reopen_accepted": true,
+    "before_runtime_limit_bytes": 14680064,
+    "before": [
+      {
+        "operation": "resize-after-resize",
+        "grew": false,
+        "error": "allocation",
+        "length": 8388608
+      },
+      {
+        "operation": "append-small-after-resize",
+        "grew": false,
+        "error": "allocation",
+        "length": 8388608
+      },
+      {
+        "operation": "append-owned-into-empty",
+        "grew": false,
+        "error": "allocation",
+        "length": 0
+      }
+    ],
+    "before_failed_regression_stderr_sha256": "3a67e51323b4c917ae603b27cfbaf1197d1dfdd4886f134715445bbe1c08e78f",
+    "after_constrained_core_component": {
+      "accepted": true,
+      "runtime_limit_bytes": 14680064,
+      "core_sha256": "c52246b22c53d85ae78026cc2c72ae71252cf9b812f79039b31ca0f5fd277eb6",
+      "core": true,
+      "component": true,
+      "buffer_bytes": 8388608,
+      "resize_and_small_append_fit": true,
+      "large_append_to_empty_fits": true,
+      "real_allocation_failure_atomic_with_retry": true
+    },
+    "after_core_regression": {
+      "accepted": true,
+      "bulk_input_bytes": 1048576,
+      "retained_bytes": 2097152,
+      "numeric_cases": 36,
+      "unaligned": true,
+      "overlapping_copy": true,
+      "bounds_preserved_buffer": true,
+      "allocation_failure_preserved_buffer": true,
+      "core_sha256": "c52246b22c53d85ae78026cc2c72ae71252cf9b812f79039b31ca0f5fd277eb6",
+      "canonical_resources_released": true
+    },
+    "after_component_regression": {
+      "accepted": true,
+      "bulk_input_bytes": 1048576,
+      "retained_bytes": 2097152,
+      "numeric_cases": 36,
+      "unaligned": true,
+      "overlapping_copy": true,
+      "bounds_preserved_buffer": true,
+      "allocation_failure_preserved_buffer": true
+    },
+    "after_native_component_sdk": {
+      "accepted": true,
+      "rust_edition": "2024",
+      "wasmtime": "49.0.0",
+      "generated_component_sdk": true,
+      "input_bytes": 8388608,
+      "peak_buffer_bytes": 16777219,
+      "numeric_cases": 12,
+      "bounds_atomicity": true,
+      "resource_dropped": true,
+      "core_sha256": "c52246b22c53d85ae78026cc2c72ae71252cf9b812f79039b31ca0f5fd277eb6",
+      "component_sha256": "5b0244469716475781531d7b7b66f34079225829a06b0ebcc1c2f9d5fb4bf2ac"
+    },
+    "after_explicit_ordinary_fixture": {
+      "accepted": true,
+      "scope": "ordinary WAsmC via explicit test bindings",
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "positive_input_bytes": [
+        9,
+        1048576
+      ],
+      "app_cases": 4,
+      "negative_cases": 2,
+      "std_calls": 21
+    },
+    "installed_ordinary_std_candidate": false,
+    "product_release": false
   }
 }

@@ -155,6 +155,14 @@ fn byte_range(offset: u32, length: usize, available: usize) -> Result<Range<usiz
     Ok(start..end)
 }
 
+fn reserve_bytes(value: &mut Vec<u8>, additional: usize) -> Result<(), ByteError> {
+    // Keep amortized growth when it fits, then retry with only the required capacity.
+    value
+        .try_reserve(additional)
+        .or_else(|_| value.try_reserve_exact(additional))
+        .map_err(|_| ByteError::Allocation)
+}
+
 impl ByteBuffer {
     pub fn new() -> Self {
         Self::default()
@@ -175,12 +183,14 @@ impl ByteBuffer {
         output.extend_from_slice(&value[range]);
         Ok(output)
     }
-    pub fn extend_from_list(&self, source: &[u8]) -> Result<(), ByteError> {
+    pub fn extend_from_list(&self, source: Vec<u8>) -> Result<(), ByteError> {
         let mut value = self.0.borrow_mut();
-        value
-            .try_reserve(source.len())
-            .map_err(|_| ByteError::Allocation)?;
-        value.extend_from_slice(source);
+        if value.is_empty() && source.len() > value.capacity() {
+            *value = source;
+            return Ok(());
+        }
+        reserve_bytes(&mut value, source.len())?;
+        value.extend_from_slice(&source);
         Ok(())
     }
     pub fn write_at(&self, offset: u32, source: &[u8]) -> Result<(), ByteError> {
@@ -201,9 +211,7 @@ impl ByteBuffer {
         let length = length as usize;
         if length > value.len() {
             let additional = length - value.len();
-            value
-                .try_reserve(additional)
-                .map_err(|_| ByteError::Allocation)?;
+            reserve_bytes(&mut value, additional)?;
         }
         value.resize(length, fill);
         Ok(())

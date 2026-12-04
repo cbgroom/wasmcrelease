@@ -81,3 +81,26 @@ can supply that contract with the current compiler bytes. Do not cut a
 candidate or promote a Component-only Root as the default. Keep the
 formal v0.0.35 and Std 1.5.2 identities pinned until an installed successor
 passes all three execution profiles.
+
+## Bulk allocation under the runtime memory budget
+
+The previous candidate returned allocation errors for a growth of eight bytes
+and an append of two bytes to an 8 MiB buffer under a 14 MiB linear-memory
+budget. Appending a WIT byte list of 8 MiB to an empty buffer also failed.
+The first two cases hit the optional amortized reservation. The third case
+attempted to copy the incoming Rust vector into another allocation.
+
+Std now retries a failed amortized reserve with Rust's exact reservation.
+An empty destination takes ownership of an incoming vector when its own
+capacity cannot fit it. Existing capacity remains usable for smaller appends.
+The three historical failures and the successful post-fix checks are in
+`qualification.json`. Both true over-budget resize and append errors
+preserve existing contents and allow a smaller retry.
+
+The updated Root passed producer reopen and matched an independent warm
+repeat byte for byte. Its Core, JCO Component and generated Rust 2024
+Component SDK passed the byte oracles, and the same Core passed the
+explicit ordinary WAsmC fixture. Run the new focused oracle with
+`node --wasm-max-mem-pages=224 scripts/test-std-binary-memory.mjs CORE_WASM COMPONENT_JS_BINDINGS`.
+WIT, compiler and CoreLib identities are unchanged. Formal release still
+requires the complete ordinary installed binding described above.

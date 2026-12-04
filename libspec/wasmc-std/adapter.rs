@@ -235,7 +235,7 @@ impl BytesGuest for Adapter {
     }
 
     fn extend_from_list(value: ByteBufferBorrow<'_>, source: Vec<u8>) -> Result<(), ByteError> {
-        Ok(value.get::<delta::ByteBuffer>().extend_from_list(&source)?)
+        Ok(value.get::<delta::ByteBuffer>().extend_from_list(source)?)
     }
 
     fn write_at(
