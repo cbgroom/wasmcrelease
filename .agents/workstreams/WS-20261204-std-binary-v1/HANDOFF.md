@@ -104,3 +104,29 @@ explicit ordinary WAsmC fixture. Run the new focused oracle with
 `node --wasm-max-mem-pages=224 scripts/test-std-binary-memory.mjs CORE_WASM COMPONENT_JS_BINDINGS`.
 WIT, compiler and CoreLib identities are unchanged. Formal release still
 requires the complete ordinary installed binding described above.
+
+## Archive consumer qualification
+
+The existing release notice generator captured original license notices from
+the exact successful build lock and the pinned Rust 1.96.0 target-library
+copyright. Every crate archive was checked against its lock checksum before
+its files were read. The full lock includes flatbuffers without a shipped
+notice file. The actual locked Std Wasm dependency tree excludes it. The
+existing package helper attached the reviewed baseline LICENSE and eight
+verbatim notice snapshots, pinning the license in the generated Rust SDK
+manifest. Both Wasm artifacts retain the preceding candidate digests.
+
+The resulting 18-file candidate archive is 206,178 bytes and contains
+no Lib implementation source. Reopening its exact extracted inventory with
+the producer passed. The same extracted files passed the direct Core tests,
+Component tests through JCO and Rust 2024 Wasmtime, and the 14 MiB constrained
+regression. A modified notice failed real producer verification.
+
+An actual Std-only invocation of the current Refresh V2 tool was rejected
+before any build because the existing wasmc-json projection carries WIT and
+metadata only. The same invocation against an exact v0.0.35 checkout yields
+the same failure. The dual-view package verifier also rejects this Std
+candidate at the missing generated resource Core SDK. The Native Canonical
+value build rejects the unpacked Std resource Core at the import-free
+requirement. That profile cannot substitute for the ordinary resource path.
+Neither failure was bypassed, and the formal product release remains open.

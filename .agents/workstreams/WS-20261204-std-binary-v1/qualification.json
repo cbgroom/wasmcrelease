@@ -321,5 +321,109 @@
     },
     "installed_ordinary_std_candidate": false,
     "product_release": false
+  },
+  "unpacked_candidate_followup": {
+    "archive": {
+      "name": "wasmc-std-1.6.0-candidate.tar.gz",
+      "bytes": 206178,
+      "sha256": "94ef12c58ceafcae2f9ec1b8f76db41d2f04bb5a90f0a327c84ebeb0c839b1f9"
+    },
+    "archive_members_exact": true,
+    "implementation_source_files": 0,
+    "producer_reopen_exact": true,
+    "unpacked_root": {
+      "manifest_sha256": "0b1e7e99ac7cb358a2fe4f4569091fa37cd6a6512b289e0c78ccb468d9bb74e0",
+      "inventory_sha256": "5da7b2d65637e0f94ce169e0e98d17c779daa5a898c8c95bc19d16ab372490b4",
+      "files": 18,
+      "license_files": 9,
+      "views": [
+        "rust_component"
+      ],
+      "complete_resource_core_root_accepted": false
+    },
+    "dependency_notices": {
+      "packages": 115,
+      "files": 8,
+      "bytes": 1895117,
+      "without_shipped_license_file": [
+        "flatbuffers@25.12.19 (Apache-2.0)"
+      ]
+    },
+    "notice_inputs_sha256": "88b8cfddc34ad1a54e925d7279e85f319ed42332c569b8efd8cf6c5d9141ff8b",
+    "build_cargo_lock_sha256": "687697f29d15f424a948fa2fc64d3b1a58b1cee53913a73ff6c4007ca4935cfe",
+    "dependency_with_no_shipped_notice_in_std_wasm_dependency_tree": false,
+    "altered_notice_rejected": "error: runtime error: invalid-input: license input must be a real file with declared length",
+    "core": {
+      "accepted": true,
+      "bulk_input_bytes": 1048576,
+      "retained_bytes": 2097152,
+      "numeric_cases": 36,
+      "unaligned": true,
+      "overlapping_copy": true,
+      "bounds_preserved_buffer": true,
+      "allocation_failure_preserved_buffer": true,
+      "core_sha256": "c52246b22c53d85ae78026cc2c72ae71252cf9b812f79039b31ca0f5fd277eb6",
+      "canonical_resources_released": true
+    },
+    "component_jco": {
+      "accepted": true,
+      "bulk_input_bytes": 1048576,
+      "retained_bytes": 2097152,
+      "numeric_cases": 36,
+      "unaligned": true,
+      "overlapping_copy": true,
+      "bounds_preserved_buffer": true,
+      "allocation_failure_preserved_buffer": true
+    },
+    "component_rust_sdk": {
+      "accepted": true,
+      "rust_edition": "2024",
+      "wasmtime": "49.0.0",
+      "generated_component_sdk": true,
+      "input_bytes": 8388608,
+      "peak_buffer_bytes": 16777219,
+      "numeric_cases": 12,
+      "bounds_atomicity": true,
+      "resource_dropped": true,
+      "core_sha256": "c52246b22c53d85ae78026cc2c72ae71252cf9b812f79039b31ca0f5fd277eb6",
+      "component_sha256": "5b0244469716475781531d7b7b66f34079225829a06b0ebcc1c2f9d5fb4bf2ac"
+    },
+    "constrained_runtime": {
+      "accepted": true,
+      "runtime_limit_bytes": 14680064,
+      "core_sha256": "c52246b22c53d85ae78026cc2c72ae71252cf9b812f79039b31ca0f5fd277eb6",
+      "core": true,
+      "component": true,
+      "buffer_bytes": 8388608,
+      "resize_and_small_append_fit": true,
+      "large_append_to_empty_fits": true,
+      "real_allocation_failure_atomic_with_retry": true
+    },
+    "ordinary_explicit_fixture": {
+      "accepted": true,
+      "scope": "ordinary WAsmC via explicit test bindings",
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "positive_input_bytes": [
+        9,
+        1048576
+      ],
+      "app_cases": 4,
+      "negative_cases": 2,
+      "std_calls": 21
+    },
+    "ordinary_native_canonical_build_rejected": "error: parse error at byte 0: Native original Root rejected: Canonical SDK bridge: Canonical Core artifact must be hermetic and import-free",
+    "official_refresh_preflight": {
+      "std-only": {
+        "accepted": false,
+        "reason": "wasmc-json: authored implementation inventory drift",
+        "stderr_sha256": "b3d02e4cfc95e86ca0c572b40b8d4072e9bbb7a8216f4c47ba0bda7b7435a65c"
+      },
+      "baseline": {
+        "accepted": false,
+        "reason": "wasmc-json: authored implementation inventory drift",
+        "stderr_sha256": "1e1a8c2d686abda78229e4a1786014d96d325bb3ea250f1489e7b566626d8ec3"
+      }
+    },
+    "formal_release": false
   }
 }
