@@ -7,10 +7,8 @@
     "package_routes": 44,
     "api_routes": 326,
     "candidate_extras": 0,
-    "formal_release_ready": false,
-    "blocking_conditions": [
-      "public consumer qualification and formal publication pending"
-    ],
+    "formal_release_ready": true,
+    "blocking_conditions": [],
     "index_entries": 370
   },
   "active_search": {
@@ -23,13 +21,13 @@
       "admitted_before_freeze": false
     },
     "api_routes": 3,
-    "lifecycle_status": "candidate-view"
+    "lifecycle_status": "prod-view"
   },
   "lifecycle_authority": {
     "current_release": "release.json",
     "stages": "channels/dev.json, channels/main.json, channels/prod.json",
     "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-    "status": "candidate-view"
+    "status": "prod-view"
   },
   "valid_resolution_count": 1,
   "only_valid_closure": "Verify all 44 Roots, 326 API routes and 370 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -106,7 +104,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": false
+      "released": true
     },
     "qualification": {
       "kind": "verified-derived-json-overlay",
@@ -120,9 +118,9 @@
       "rule": "All 44 Lib Roots retain their exact published v0.0.33 bytes and producer authority."
     },
     "lifecycle": {
-      "status": "candidate-view",
+      "status": "prod-rehearsal-view",
       "authority": "release.json and channels/prod.json",
-      "rule": "Public consumer qualification and publication are pending."
+      "rule": "The exact production rehearsal requires independent Pi approval and publication."
     }
   },
   "pending_candidate_verification": {

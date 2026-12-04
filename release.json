@@ -1,11 +1,11 @@
 {
   "schema": "wasmc-public-release/v2",
   "name": "wasmc",
-  "version": "0.0.33",
-  "tag": "v0.0.33",
+  "version": "0.0.34",
+  "tag": "v0.0.34",
   "stage": "prod",
   "lib_source_authority": "6ab985bfc232dd5a26e83c80824c1823f439d271",
-  "staged_product_manifest": "channels/candidates/0.0.33.json",
+  "staged_product_manifest": "channels/candidates/0.0.34.json",
   "staged_qualification": "channels/main.json",
   "source_available": false,
   "compiler_source_available": false,
@@ -20,7 +20,7 @@
   },
   "source_commit": "f5596196fa6115cdfe93339a92867b1139d45e4e",
   "source_tree": "22db1cf23a31bcab0ea78af7ea0bb434ec1823a1",
-  "cdn": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@v0.0.33",
+  "cdn": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@v0.0.34",
   "capabilities": [
     "package-manager-free Runtime compiler bootstrap on Node/Deno/Bun adapters",
     "compiler-owned structured diagnostics for Runtime repair loops",
@@ -53,7 +53,8 @@
     "Rust 2024 Host SDK with WAsmC ordinary-call JSON and copied-byte memory bindings.",
     "Whole-product Native CLI qualified on the five supported desktop targets.",
     "Canonical Host table transactions carry the exact cold-export parameter counts for native composition",
-    "Import-free wasmc-crypto 0.0.2 (SHA-2, HMAC, HKDF, AES-128-GCM, P-256 ECDH and deterministic ECDSA) usable from ordinary WAsmC through the Canonical Host SDK, with RFC 8291/8292 byte-exact qualification."
+    "Import-free wasmc-crypto 0.0.2 (SHA-2, HMAC, HKDF, AES-128-GCM, P-256 ECDH and deterministic ECDSA) usable from ordinary WAsmC through the Canonical Host SDK, with RFC 8291/8292 byte-exact qualification.",
+    "Wasm 2.0-compatible size-optimized default compiler with raw and gzip delivery"
   ],
   "nonclaims": [
     "private compiler source",
@@ -79,12 +80,12 @@
     "package": "wasmc:runtime@0.1.0-runtime-v0",
     "path": "runtime/wasmc-runtime-v0",
     "registry": "runtime/registry-v0",
-    "compiler_bytes": 2034567,
-    "compiler_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9",
-    "product_candidate_commit": "1178c0314fa9b1f3d70e20f51024ffa9d82f6502",
+    "compiler_bytes": 1787854,
+    "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+    "product_candidate_commit": "28fe78ff19a02bcafbaf5759db73c929d0ac0a7f",
     "product_candidate_repository": "cbgroom/wasmcrelease",
-    "evidence_commit": "442e6fcf88f6153bfd565ec509c899f2b576ce18",
-    "source_free_archive_sha256": "00e99abb2e20f26995dde18cab463fa6c12c517d46fa0052ddda3579c1b370e3",
+    "evidence_commit": "cfddfdcb90916c5eaeee27a1f15d42006e2d5961",
+    "source_free_archive_sha256": "0a468ec9fb403ed9c7bab63d431d0cf92588c210813998ba616eac058f0ca75a",
     "host_providers": [
       "node",
       "bun",
@@ -95,12 +96,29 @@
     "python_active_tree_allowed": false,
     "archive_scope": "Exact source-free Runtime subset archive; 15 actual Runtime steps; formal whole-public archive is independently verified after publication"
   },
-  "release_date": "2026-11-30",
+  "release_date": "2026-12-04",
   "artifact_inventory": {
     "path": "manifest.json",
     "integrity": "SHA256SUMS",
-    "artifacts": 1708
+    "artifacts": 1715
   },
-  "product_candidate_commit": "73b307a38a624867cfb803a7ee9c5fe9306e8996",
-  "evidence_commit": "442e6fcf88f6153bfd565ec509c899f2b576ce18"
+  "product_candidate_commit": "9a040341eac60444f1afb56a9bfcdefd9b5af34a",
+  "evidence_commit": "cfddfdcb90916c5eaeee27a1f15d42006e2d5961",
+  "compiler_delivery": {
+    "preparation_receipt": "current/compiler-delivery-v034.json",
+    "compatibility": "wasm2",
+    "wasm": {
+      "path": "wasmc_compiler.wasm",
+      "bytes": 1787854,
+      "sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "imports": 0,
+      "exports": 19
+    },
+    "gzip": {
+      "path": "wasmc_compiler.wasm.gz",
+      "bytes": 666025,
+      "sha256": "8cccc329ed81448fedd3b14bb30dded83b487d01d54957cf6dc41b4b53afa77e",
+      "decoded_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20"
+    }
+  }
 }
