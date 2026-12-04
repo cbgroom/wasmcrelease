@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {admissibleCompilerSourceDiff} from './compiler-source-diff-policy.mjs';
+import {verifyCompilerDelivery} from './compiler-delivery-integrity.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,readdirSync,lstatSync,existsSync} from 'node:fs';
@@ -40,8 +41,17 @@ assert.equal(custody.schema,'wasmc.compiler-source-build-custody/v1');
 for(const input of [custody.actual_build_receipt,custody.canonical_input_proof])assert.deepEqual(input,row(input.path));
 assert.equal(sha(read(custodyPath)),refresh?options['--build-receipt-sha256']:prior.source_build_receipt_sha256);
 assert.equal(proof.schema,'wasmc.compiler-canonical-input-custody/v1');
-assert.equal(build.exit,0);assert.equal(build.compiler_sha256,pin);assert.equal(proof.compiler_sha256,pin);
-assert.equal(build.compiler_bytes,canonical.length);assert.equal(proof.compiler_bytes,canonical.length);
+assert.equal(build.exit,0);
+assert.equal(build.compiler_sha256,proof.compiler_sha256);
+assert.equal(build.compiler_bytes,proof.compiler_bytes);
+if(custody.postprocessing){
+  assert.deepEqual(custody.postprocessing,row('current/compiler-delivery-v034.json'));
+  verifyCompilerDelivery(read,{bytes:build.compiler_bytes,sha256:build.compiler_sha256},{bytes:canonical.length,sha256:pin});
+}else{
+  assert.equal(build.compiler_sha256,pin);
+  assert.equal(build.compiler_bytes,canonical.length);
+}
+if(productVersion==='0.0.34')assert.ok(custody.postprocessing,'optimized compiler custody is required');
 assert.equal(proof.actual_build_receipt_sha256,custody.actual_build_receipt.sha256);
 assert.equal(proof.actual_build_source,build.Source);assert.equal(proof.actual_build_tree,build.tree);
 assert.equal(proof.canonical_source,refresh?options['--source-commit']:prior.source_commit);
@@ -83,6 +93,7 @@ if(refresh){
  ...(Number(productVersion.split('.')[2])>=30?['scripts/test-current-string-support.mjs']:[]),
  ...(Number(productVersion.split('.')[2])>=31?['scripts/test-current-string-support-v031.mjs']:[]),
  ...(Number(productVersion.split('.')[2])>=31?['scripts/compiler-source-diff-policy.mjs','scripts/test-compiler-source-diff-policy.mjs']:[]),
+ ...(custody.postprocessing?['scripts/compiler-delivery-integrity.mjs','scripts/prepare-compiler-delivery.mjs','scripts/test-compiler-delivery.mjs']:[]),
  'compatibility/core-artifacts-'+versionKey+'.json','scripts/core-compatibility.mjs','scripts/test-current-lib-api-v021.mjs','scripts/current-compiler-integrity.mjs','scripts/test-current-compiler-integrity.mjs','scripts/test-current-compiler.mjs','scripts/test-current-private-helpers.mjs','scripts/qualify-current-compiler.mjs',
  'runtime/wasmc-runtime-v0/compiler.wasm','runtime/wasmc-runtime-v0/manifest.json','runtime/wasmc-runtime-v0/receipts/compiler-wasm.json','runtime/registry-v0/packages/wasmc-runtime/0.1.0-runtime-v0.json','runtime/registry-v0/channels/dev.json'].sort();
  put('current/compiler-release.json',{schema:'wasmc.current-compiler/v2',version:options['--version'],source_commit:options['--source-commit'],source_branch:options['--source-branch'],source_build_receipt_sha256:options['--build-receipt-sha256'],cargo_lock_sha256:options['--cargo-lock-sha256'],compiler:row('current/wasmc_compiler.wasm'),imports:0,...(legacyMaxCompilerBytes===null?{}:{max_bytes:legacyMaxCompilerBytes}),standard_app_sha256:options['--standard-app-sha256'],active_compiler_versions:1,binary_paths:binaries,embedded_paths:embeddings,artifacts:paths.map(row),immutable_selection:'Use the whole product candidate digest and fixed public commit; mutable main is discovery.',scope:'Current compiler identity and carrier integrity; whole product and publication require independent release admission'});
