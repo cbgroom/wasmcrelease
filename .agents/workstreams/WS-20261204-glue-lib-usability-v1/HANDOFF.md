@@ -56,3 +56,23 @@ read back and checked against their manifests and compiler digest. The
 discovery-hint regression passed on Node, Bun and Deno with the exact existing
 Search Wasm. Formal LibSearch qualification still requires a newly bound
 release index and successor candidate.
+
+## v0.0.35 Memory-next intake
+
+The release receiving branch is `work/WS-20261204-glue-lib-usability-v1`.
+Build the Memory-next delivery in its own worktree. The browser package can
+enter under `sdk/mcpgit-resident-memory-browser/<sdk-version>/` with the
+Wasm and MJS files, the API entry point, file digests and distribution notices.
+Register the SDK as its own release surface. Bind browser discovery to that
+versioned delivery and keep the existing Core and Component routes intact.
+
+The frozen `v0.0.34` and the receiving baseline have the same Git tree
+`4b8fc1b33c0e535f7bbc7159e0448321710d4e2d` at
+`current-libs/mcpgit-resident-memory/0.2.0`. Verify that tree at intake.
+
+Intake needs a remote commit, the SDK manifest and file digests, and a browser
+receipt for Git archive creation, restore into a fresh instance, and readback.
+The release check will verify the packaged SDK files and a LibSearch hit for
+the browser delivery in the bound product index. Hold the candidate freeze
+until the final upstream merge commit can be read back and included alongside
+the receiving branch changes.
