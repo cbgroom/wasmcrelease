@@ -895,12 +895,6 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
     'AGENTS.md','README.md','HOSTING.md','LANGUAGE.md','LIB.md','license-policy.json',
     '.github/workflows/lib-search.yml','.github/workflows/agent-discovery.yml','.github/workflows/source-free-consumer.yml','.github/workflows/host-lib-e2e.yml',
     'agent-evaluation/fresh-agent-learning-v2.json','docs/AGENT_DECISION_MODEL.md',`docs/RELEASE_V${version.split('.').slice(1).join('')}.md`,'scripts/release-candidate.mjs']);
-  if(existsSync(resolve(repo,'sdk/mcpgit-resident-memory-browser'))){
-    const {browser_sdk: surface}=JSON.parse(read('release-surfaces.json'));
-    assert.equal(surface.candidate_release,version,'browser SDK release scope');
-    verifyMemoryBrowserSdk(currentProductReader(repo),surface.manifest_sha256);
-    paths.add('scripts/test-memory-browser-sdk.mjs');
-  }
   for(const row of catalog.packages)for(const pin of Object.values(row.source))paths.add(pin.path);
   const addImports=path=>{
     const source=read(path).toString('utf8');

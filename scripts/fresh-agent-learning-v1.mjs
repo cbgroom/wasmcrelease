@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { requiresPrivateHelperQualification } from './current-release-version.mjs';
+import { pinnedCurrentCatalog } from './current-lib-release-v3.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const predecessorPath = 'agent-evaluation/fresh-agent-learning-v2.json';
@@ -38,12 +39,8 @@ export function loadBoundProtocol(read) {
     assert.equal(binding.facade_sha256, hash(read('current/wasmc.mjs')));
     assert.equal(binding.catalog_sha256, hash(read('catalog/libs-current-v2.json')));
     if (['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(binding.version)) {
-      const catalogPin = binding.version === '0.0.31' ? v031Std.catalogSha256
-        : binding.version === '0.0.32' ? '6885185a026116bdfdefd829c20d1a63ec2ac94ebe4ae035a4a658ec1440751d'
-        : binding.version === '0.0.33' ? 'd30b4a688799ab020342b4d06588957c410e1cb9a29add5b0e6c84dc8e1aa950'
-        : '84640ddbe0ad7c0b1af0237b2c0bf474904ddc3685da823fde42158317b95a2d';
+      const {catalog,sha256:catalogPin} = pinnedCurrentCatalog(read('catalog/libs-current-v2.json'));
       assert.equal(binding.catalog_sha256, catalogPin);
-      const catalog = JSON.parse(read('catalog/libs-current-v2.json'));
       const std = catalog.packages.find(row => row.id === 'wasmc-std');
       for (const key of ['version','manifest_sha256','root_inventory_sha256','wit_sha256']) assert.equal(std?.[key],v031Std[key]);
       assert.equal(std.delivery.artifact.sha256,v031Std.artifactSha256);

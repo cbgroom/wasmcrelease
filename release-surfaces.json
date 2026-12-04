@@ -65,7 +65,7 @@
     },
     {
       "id": "host-sdk",
-      "status": "published",
+      "status": "candidate",
       "roots": [
         "sdk/wasmc-host",
         "sdk/wasmc-core-runtime"
@@ -208,21 +208,21 @@
       "core-runtime-sdk": {
         "root": "sdk/wasmc-core-runtime",
         "skill": "sdk/wasmc-core-runtime/SKILL.md",
-        "release_status": "published",
+        "release_status": "candidate",
         "immutable_example": "v0.0.35",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
       },
       "host-sdk": {
         "root": "sdk/wasmc-host",
         "skill": "sdk/wasmc-host/SKILL.md",
-        "release_status": "published",
+        "release_status": "candidate",
         "immutable_example": "v0.0.35",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
       },
       "native-cli": {
         "root": "sdk/wasmc-native-compiler",
         "skill": "sdk/wasmc-native-compiler/SKILL.md",
-        "release_status": "published",
+        "release_status": "candidate",
         "immutable_example": "v0.0.35",
         "binary_packaging": "Use the checksum-verified Native CLI assets on the exact GitHub Release. GitHub Actions artifacts are not immutable release assets.",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
@@ -299,7 +299,7 @@
       "included_in_product": true,
       "lifecycle_authority": "release.json and channels/prod.json",
       "rule": "This is the final production capability projection. Exact-tree controlled-pair-v1 qualification, independent review and public release readback are separate evidence.",
-      "lifecycle_status": "prod-view"
+      "lifecycle_status": "candidate-view"
     },
     "decision_rule": "A type or feature is usable only at the exact admitted position below. WIT vocabulary, local values, Core lanes, Component profiles, Host bindings and public results are separate claims.",
     "alternative_rule": "Alternatives must preserve semantics. Numeric width or signedness, async behavior, identity, ordering, ownership and failure semantics may change only with explicit application proof; otherwise stop.",
@@ -328,7 +328,7 @@
         ]
       },
       "u64_ordinary_source": {
-        "status": "released",
+        "status": "qualified-product-capability",
         "positions": [
           "local",
           "parameter",
@@ -470,8 +470,8 @@
       "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
       "ordinary_source_u64": "supported",
       "reason": "The v0.0.35 compiler carries the qualified full-width ordinary-source u64 contract.",
-      "released": true,
-      "lifecycle_status": "prod-view"
+      "released": false,
+      "lifecycle_status": "candidate-view"
     },
     "adjacent_type_decisions": {
       "u32": "included in the v0.0.35 product compiler; no repair was required",
@@ -538,7 +538,7 @@
         "package-index.json.latest"
       ],
       "answer_boundary": "After the named compact-authority check passes, name agent-release-orientation.json and AGENTS.md literally, report the immutable tag and compiler path, and copy the complete 64-character compiler.sha256 value once. The word sha256 or a reference to that field does not report the compiler identity. Stop after these exact identities; do not scan the full manifest or history.",
-      "lifecycle_status": "prod-view"
+      "lifecycle_status": "candidate-view"
     },
     "release-lib-route-readiness": {
       "authority_file": "release-lib-route-readiness.json",
@@ -548,8 +548,10 @@
         "package_routes": 44,
         "api_routes": 326,
         "candidate_extras": 0,
-        "formal_release_ready": true,
-        "blocking_conditions": [],
+        "formal_release_ready": false,
+        "blocking_conditions": [
+          "public consumer qualification and formal publication pending"
+        ],
         "index_entries": 370
       },
       "active_search": {
@@ -562,13 +564,13 @@
           "admitted_before_freeze": false
         },
         "api_routes": 3,
-        "lifecycle_status": "prod-view"
+        "lifecycle_status": "candidate-view"
       },
       "lifecycle_authority": {
         "current_release": "release.json",
         "stages": "channels/dev.json, channels/main.json, channels/prod.json",
         "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-        "status": "prod-view"
+        "status": "candidate-view"
       },
       "valid_resolution_count": 1,
       "only_valid_closure": "Verify all 44 Roots, 326 API routes and 370 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -590,7 +592,7 @@
       "check_commands": [
         "node scripts/lib-route-closure.mjs --check",
         "node scripts/current-compiler-integrity.mjs --require-qualification",
-        "node scripts/release-candidate.mjs verify channels/candidates/0.0.35.json --candidate-sha256 0b7984e42af0fb30292c5247bdba31b6425021464800aaa5d04dd21104e30eaf"
+        "node scripts/release-candidate.mjs verify channels/candidates/0.0.35.json --candidate-sha256 55eefa857e21646948dbf103a24a20d79f37bbf275f59a555b4c526755c4c947"
       ],
       "answer_boundary": "Stop after reporting the product closure and the exact lifecycle state read from release.json/channels; never infer a transition.",
       "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
@@ -739,7 +741,7 @@
         "lifecycle_authority": "release.json and channels/prod.json",
         "released": false
       },
-      "lifecycle_status": "prod-view"
+      "lifecycle_status": "candidate-view"
     },
     "host-authority": {
       "intent": "determine authority requested by newly compiled Core Wasm",
@@ -809,15 +811,15 @@
         "identity": "wasmc-system-telemetry@0.0.1",
         "qualified": true,
         "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true,
+        "released": false,
+        "discoverable": false,
+        "installable": false,
         "supported_routes": [
           "source-free-rust-component",
           "public-rust-host-sdk",
           "linux-explicit-generic-resource-acquisition"
         ],
-        "lifecycle_status": "prod-view"
+        "lifecycle_status": "candidate-view"
       }
     }
   },
@@ -834,11 +836,11 @@
       "source_free_qualification": {
         "path": "current/qualification.json",
         "bytes": 25350,
-        "sha256": "23342e35bbf2ecafdbf4ac3631848d374602dda9b30027983b7f280375b4fef5",
+        "sha256": "227fc8a9f44e045c9a09eff34522ce1350957899a4c589152ae2af45c970b949",
         "accepted": true,
         "runs": 30,
         "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
-        "product_manifest_sha256": "5e38eceeb89b250481f67accf22a3a29448cd27a3817835a58969043c0e06827",
+        "product_manifest_sha256": "50b14d5b467831d41cfbf8efbbd6c69726b1a02b37dfe60c673271a573886a68",
         "not_whole42_Q0": true,
         "not_controlled_model_pair_qualification": true
       },
@@ -874,7 +876,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": true
+      "released": false
     },
     "qualification": {
       "kind": "verified-derived-json-overlay",
@@ -885,12 +887,12 @@
       "current_source_custody_verified": true,
       "authority": "channels/candidates/0.0.35.json",
       "operator_receipt_sha256": "6b827fc92e3de5b73fe55e7f5112404737bbdc5a2fcba295a6a35849bbc7fb28",
-      "rule": "All 44 Lib Roots retain their exact published v0.0.33 bytes and producer authority."
+      "rule": "All 44 Lib Roots retain their exact published v0.0.34 bytes and producer authority."
     },
     "lifecycle": {
-      "status": "prod-rehearsal-view",
+      "status": "candidate-view",
       "authority": "release.json and channels/prod.json",
-      "rule": "The exact production rehearsal requires independent Pi approval and publication."
+      "rule": "Public consumer qualification and publication are pending."
     }
   }
 }

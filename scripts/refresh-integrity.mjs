@@ -45,6 +45,7 @@ if (usesCurrentProductV3(releaseJson.version)) {
   const candidate=JSON.parse(await readFile(join(root,releaseJson.staged_product_manifest),'utf8'));
   if(candidate.schema!=='wasmc.release-product-candidate/v3'||candidate.version!==releaseJson.version)throw Error('exact current v3 candidate required');
   const data=new Map();for(const r of candidate.product_files)data.set(r.path,await readFile(join(root,r.path)));
+  for(const path of candidate.stage_metadata_paths)data.set(path,await readFile(join(root,path)));
   validateCandidate(candidate,p=>data.get(p));
   const stagePaths=(await walk('channels')).filter(p=>p.startsWith('channels/'+releaseJson.version+'/')||['channels/dev.json','channels/main.json','channels/prod.json',releaseJson.staged_product_manifest].includes(p));
   const paths=[...new Set([...candidate.product_files.map(r=>r.path),...candidate.stage_metadata_paths,...stagePaths,

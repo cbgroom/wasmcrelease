@@ -125,6 +125,7 @@ if(usesCurrentProductV3(release.version)) {
   assert.equal(candidate.lib_source_authority,release.lib_source_authority);
   for(const k of ['source_commit','source_tree','lib_source_authority','product_candidate_commit','evidence_commit'])assert.match(release[k]??'',/^[0-9a-f]{40}$/);
   const bytes=new Map();for(const r of candidate.product_files)bytes.set(r.path,await readFile(join(root,r.path)));
+  for(const path of candidate.stage_metadata_paths)bytes.set(path,await readFile(join(root,path)));
   validateCandidate(candidate,p=>bytes.get(p));
   const rows=new Map(manifest.artifacts.map(r=>[r.path,r]));
   for(const path of candidate.stage_metadata_paths)assert.ok(rows.has(path),'lifecycle projection missing from final manifest: '+path);
