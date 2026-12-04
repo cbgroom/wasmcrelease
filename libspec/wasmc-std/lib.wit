@@ -1,4 +1,4 @@
-package wasmc:std@1.5.2;
+package wasmc:std@1.6.0;
 
 interface %string {
   resource text;
@@ -71,6 +71,29 @@ interface bytes {
   eq: func(left: borrow<byte-buffer>, right: borrow<byte-buffer>) -> bool;
   contains: func(value: borrow<byte-buffer>, needle: borrow<byte-buffer>) -> bool;
   count-byte: func(value: borrow<byte-buffer>, item: u8) -> u32;
+
+  enum byte-order { little-endian, big-endian }
+  enum byte-error { bounds, allocation }
+
+  from-list: func(source: list<u8>) -> own<byte-buffer>;
+  read-range: func(value: borrow<byte-buffer>, offset: u32, length: u32) -> result<list<u8>, byte-error>;
+  extend-from-list: func(value: borrow<byte-buffer>, source: list<u8>) -> result<_, byte-error>;
+  write-at: func(value: borrow<byte-buffer>, offset: u32, source: list<u8>) -> result<_, byte-error>;
+  copy-within: func(value: borrow<byte-buffer>, source: u32, target: u32, length: u32) -> result<_, byte-error>;
+  resize: func(value: borrow<byte-buffer>, length: u32, fill: u8) -> result<_, byte-error>;
+  truncate: func(value: borrow<byte-buffer>, length: u32);
+  read-u16: func(value: borrow<byte-buffer>, offset: u32, order: byte-order) -> result<u16, byte-error>;
+  write-u16: func(value: borrow<byte-buffer>, offset: u32, order: byte-order, field: u16) -> result<_, byte-error>;
+  read-s16: func(value: borrow<byte-buffer>, offset: u32, order: byte-order) -> result<s16, byte-error>;
+  write-s16: func(value: borrow<byte-buffer>, offset: u32, order: byte-order, field: s16) -> result<_, byte-error>;
+  read-u32: func(value: borrow<byte-buffer>, offset: u32, order: byte-order) -> result<u32, byte-error>;
+  write-u32: func(value: borrow<byte-buffer>, offset: u32, order: byte-order, field: u32) -> result<_, byte-error>;
+  read-s32: func(value: borrow<byte-buffer>, offset: u32, order: byte-order) -> result<s32, byte-error>;
+  write-s32: func(value: borrow<byte-buffer>, offset: u32, order: byte-order, field: s32) -> result<_, byte-error>;
+  read-u64: func(value: borrow<byte-buffer>, offset: u32, order: byte-order) -> result<u64, byte-error>;
+  write-u64: func(value: borrow<byte-buffer>, offset: u32, order: byte-order, field: u64) -> result<_, byte-error>;
+  read-s64: func(value: borrow<byte-buffer>, offset: u32, order: byte-order) -> result<s64, byte-error>;
+  write-s64: func(value: borrow<byte-buffer>, offset: u32, order: byte-order, field: s64) -> result<_, byte-error>;
 }
 
 interface base64 {

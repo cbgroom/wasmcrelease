@@ -1,7 +1,7 @@
 {
   "schema": "wasmc.lib-refresh-source/v2",
   "id": "wasmc-std",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "profile": "resource",
   "crate": "wasmc_std_memory_v031",
   "artifact_name": "wasmc_std_memory_v031",
@@ -75,6 +75,15 @@
       "support": "supported"
     },
     {
+      "api": "bytes-copy-within",
+      "delta": "Copy a byte range within one buffer. Overlapping ranges are supported.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
       "api": "bytes-count-byte",
       "delta": "Preserve the declared WIT operation and resource ownership through ordinary Rust business logic and complete Core/Component views.",
       "ecosystem": "Rust standard library and exact cohort ecosystem dependencies",
@@ -87,6 +96,24 @@
       "api": "bytes-eq",
       "delta": "Preserve the declared WIT operation and resource ownership through ordinary Rust business logic and complete Core/Component views.",
       "ecosystem": "Rust standard library and exact cohort ecosystem dependencies",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-extend-from-list",
+      "delta": "Append a complete byte list. Allocation failure preserves the buffer.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-from-list",
+      "delta": "Create a buffer from a complete byte list.",
+      "ecosystem": "Rust standard library",
       "host_authorities": [],
       "implementation": "lib",
       "origin": "adapted",
@@ -120,9 +147,153 @@
       "support": "supported"
     },
     {
+      "api": "bytes-read-range",
+      "delta": "Copy an exact byte range into a list. A short range returns bounds.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-read-s16",
+      "delta": "Read a 16-bit signed integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-read-s32",
+      "delta": "Read a 32-bit signed integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-read-s64",
+      "delta": "Read a 64-bit signed integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-read-u16",
+      "delta": "Read a 16-bit unsigned integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-read-u32",
+      "delta": "Read a 32-bit unsigned integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-read-u64",
+      "delta": "Read a 64-bit unsigned integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-resize",
+      "delta": "Grow with a fill byte or shrink the buffer. Allocation failure preserves the buffer.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
       "api": "bytes-set",
       "delta": "Preserve the declared WIT operation and resource ownership through ordinary Rust business logic and complete Core/Component views.",
       "ecosystem": "Rust standard library and exact cohort ecosystem dependencies",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-truncate",
+      "delta": "Shorten the buffer without growing it.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-write-at",
+      "delta": "Overwrite an existing range. Failure preserves the buffer.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-write-s16",
+      "delta": "Overwrite a 16-bit signed integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-write-s32",
+      "delta": "Overwrite a 32-bit signed integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-write-s64",
+      "delta": "Overwrite a 64-bit signed integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-write-u16",
+      "delta": "Overwrite a 16-bit unsigned integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-write-u32",
+      "delta": "Overwrite a 32-bit unsigned integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
+      "host_authorities": [],
+      "implementation": "lib",
+      "origin": "adapted",
+      "support": "supported"
+    },
+    {
+      "api": "bytes-write-u64",
+      "delta": "Overwrite a 64-bit unsigned integer in the selected byte order.",
+      "ecosystem": "Rust standard library",
       "host_authorities": [],
       "implementation": "lib",
       "origin": "adapted",

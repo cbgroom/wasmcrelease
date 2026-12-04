@@ -1,7 +1,9 @@
 use crate::delta;
 use crate::exports::wasmc::std::{
     base64::Guest as Base64Guest,
-    bytes::{ByteBuffer, ByteBufferBorrow, Guest as BytesGuest, GuestByteBuffer},
+    bytes::{
+        ByteBuffer, ByteBufferBorrow, ByteError, ByteOrder, Guest as BytesGuest, GuestByteBuffer,
+    },
     hex::Guest as HexGuest,
     integer_text::Guest as IntegerTextGuest,
     iterator::{Guest as IteratorGuest, GuestS32Iterator, S32Iterator, S32IteratorBorrow},
@@ -170,6 +172,22 @@ impl IteratorGuest for Adapter {
         value.get::<delta::S32Iterator>().fold_add(initial)
     }
 }
+impl From<delta::ByteError> for ByteError {
+    fn from(error: delta::ByteError) -> Self {
+        match error {
+            delta::ByteError::Bounds => Self::Bounds,
+            delta::ByteError::Allocation => Self::Allocation,
+        }
+    }
+}
+
+fn in_byte_order<T>(order: ByteOrder, little: T, big: T) -> T {
+    match order {
+        ByteOrder::LittleEndian => little,
+        ByteOrder::BigEndian => big,
+    }
+}
+
 impl BytesGuest for Adapter {
     type ByteBuffer = delta::ByteBuffer;
     fn new() -> ByteBuffer {
@@ -201,6 +219,194 @@ impl BytesGuest for Adapter {
     fn eq(left: ByteBufferBorrow<'_>, right: ByteBufferBorrow<'_>) -> bool {
         left.get::<delta::ByteBuffer>()
             .eq(right.get::<delta::ByteBuffer>())
+    }
+    fn from_list(source: Vec<u8>) -> ByteBuffer {
+        ByteBuffer::new(delta::ByteBuffer::from_list(source))
+    }
+
+    fn read_range(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        length: u32,
+    ) -> Result<Vec<u8>, ByteError> {
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .read_range(offset, length)?)
+    }
+
+    fn extend_from_list(value: ByteBufferBorrow<'_>, source: Vec<u8>) -> Result<(), ByteError> {
+        Ok(value.get::<delta::ByteBuffer>().extend_from_list(&source)?)
+    }
+
+    fn write_at(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        source: Vec<u8>,
+    ) -> Result<(), ByteError> {
+        Ok(value.get::<delta::ByteBuffer>().write_at(offset, &source)?)
+    }
+
+    fn copy_within(
+        value: ByteBufferBorrow<'_>,
+        source: u32,
+        target: u32,
+        length: u32,
+    ) -> Result<(), ByteError> {
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .copy_within(source, target, length)?)
+    }
+
+    fn resize(value: ByteBufferBorrow<'_>, length: u32, fill: u8) -> Result<(), ByteError> {
+        Ok(value.get::<delta::ByteBuffer>().resize(length, fill)?)
+    }
+
+    fn truncate(value: ByteBufferBorrow<'_>, length: u32) {
+        value.get::<delta::ByteBuffer>().truncate(length);
+    }
+
+    fn read_u16(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+    ) -> Result<u16, ByteError> {
+        let decode: fn([u8; 2]) -> u16 =
+            in_byte_order(order, u16::from_le_bytes, u16::from_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .read_fixed(offset, decode)?)
+    }
+
+    fn write_u16(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+        field: u16,
+    ) -> Result<(), ByteError> {
+        let encode: fn(u16) -> [u8; 2] = in_byte_order(order, u16::to_le_bytes, u16::to_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .write_at(offset, &encode(field))?)
+    }
+
+    fn read_s16(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+    ) -> Result<i16, ByteError> {
+        let decode: fn([u8; 2]) -> i16 =
+            in_byte_order(order, i16::from_le_bytes, i16::from_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .read_fixed(offset, decode)?)
+    }
+
+    fn write_s16(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+        field: i16,
+    ) -> Result<(), ByteError> {
+        let encode: fn(i16) -> [u8; 2] = in_byte_order(order, i16::to_le_bytes, i16::to_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .write_at(offset, &encode(field))?)
+    }
+
+    fn read_u32(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+    ) -> Result<u32, ByteError> {
+        let decode: fn([u8; 4]) -> u32 =
+            in_byte_order(order, u32::from_le_bytes, u32::from_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .read_fixed(offset, decode)?)
+    }
+
+    fn write_u32(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+        field: u32,
+    ) -> Result<(), ByteError> {
+        let encode: fn(u32) -> [u8; 4] = in_byte_order(order, u32::to_le_bytes, u32::to_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .write_at(offset, &encode(field))?)
+    }
+
+    fn read_s32(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+    ) -> Result<i32, ByteError> {
+        let decode: fn([u8; 4]) -> i32 =
+            in_byte_order(order, i32::from_le_bytes, i32::from_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .read_fixed(offset, decode)?)
+    }
+
+    fn write_s32(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+        field: i32,
+    ) -> Result<(), ByteError> {
+        let encode: fn(i32) -> [u8; 4] = in_byte_order(order, i32::to_le_bytes, i32::to_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .write_at(offset, &encode(field))?)
+    }
+
+    fn read_u64(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+    ) -> Result<u64, ByteError> {
+        let decode: fn([u8; 8]) -> u64 =
+            in_byte_order(order, u64::from_le_bytes, u64::from_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .read_fixed(offset, decode)?)
+    }
+
+    fn write_u64(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+        field: u64,
+    ) -> Result<(), ByteError> {
+        let encode: fn(u64) -> [u8; 8] = in_byte_order(order, u64::to_le_bytes, u64::to_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .write_at(offset, &encode(field))?)
+    }
+
+    fn read_s64(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+    ) -> Result<i64, ByteError> {
+        let decode: fn([u8; 8]) -> i64 =
+            in_byte_order(order, i64::from_le_bytes, i64::from_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .read_fixed(offset, decode)?)
+    }
+
+    fn write_s64(
+        value: ByteBufferBorrow<'_>,
+        offset: u32,
+        order: ByteOrder,
+        field: i64,
+    ) -> Result<(), ByteError> {
+        let encode: fn(i64) -> [u8; 8] = in_byte_order(order, i64::to_le_bytes, i64::to_be_bytes);
+        Ok(value
+            .get::<delta::ByteBuffer>()
+            .write_at(offset, &encode(field))?)
     }
 }
 impl Base64Guest for Adapter {
