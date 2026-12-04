@@ -76,3 +76,6 @@ The release check will verify the packaged SDK files and a LibSearch hit for
 the browser delivery in the bound product index. Hold the candidate freeze
 until the final upstream merge commit can be read back and included alongside
 the receiving branch changes.
+
+WAsmC v0.0.35 is formally published and selected by default. See
+publication/publication.json for anonymous asset, installation and SDK readback.
