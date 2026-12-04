@@ -27,3 +27,14 @@ Next candidate work must freeze the new index with the release's bound Roots
 and run the Native and consumer qualification matrices. The generic authoring
 validator already rejects the shipped v0.0.34 source-free JSON/Text projections;
 the targeted consumer checks use their published artifact identities.
+
+Public qualification evidence on b18bd1c4. SDK guidance passed in
+run 47293149212. LibSearch run 47293253136 intentionally reopens the official
+product before the test matrix and rejected the pre-candidate file changes as
+product drift. No staged qualification is inferred from that failure.
+Native run 47293253141 used the earlier SDK edition conversion.
+Local pinned clippy identified an existing cache-hit nested branch that Rust
+2024 can express with a single let chain. The follow-up preserves the
+compile trap cause and adds the configured fuel budget to its diagnostic.
+The four Rust tests, clippy with warnings denied, and full CLI parity
+and bounded-failure check pass on the follow-up.

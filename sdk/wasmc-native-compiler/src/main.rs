@@ -308,10 +308,10 @@ fn native_cache_or_precompile(wasm: &[u8]) -> Result<(Vec<u8>, PathBuf, bool), S
     let cache = cache_root().join("native").join(key);
     let cwasm_path = cache.join("app.cwasm");
     let digest_path = cache.join("app.cwasm.sha256");
-    if let (Ok(cwasm), Ok(expected)) = (fs::read(&cwasm_path), fs::read_to_string(&digest_path)) {
-        if sha256_hex(&cwasm) == expected.trim() {
-            return Ok((cwasm, cache, true));
-        }
+    if let (Ok(cwasm), Ok(expected)) = (fs::read(&cwasm_path), fs::read_to_string(&digest_path))
+        && sha256_hex(&cwasm) == expected.trim()
+    {
+        return Ok((cwasm, cache, true));
     }
     let mut config = WasmtimeConfig::new();
     config.cranelift_opt_level(WasmtimeOptLevel::Speed);

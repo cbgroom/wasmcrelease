@@ -94,6 +94,7 @@ fn fuel_exhaustion_poisoned_instance() {
     let source = include_str!("../../../examples/agent-start/01_add.wasmc");
     let error = compiler.compile(source).unwrap_err();
     assert!(error.contains("all fuel consumed"), "{error}");
+    assert!(error.contains("compiler fuel limit 100 units"), "{error}");
     assert_eq!(
         compiler.compile(source).unwrap_err(),
         "compiler instance poisoned"

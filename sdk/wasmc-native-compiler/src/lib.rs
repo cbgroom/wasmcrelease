@@ -111,7 +111,14 @@ impl Compiler {
             .get_typed_func::<(), i32>(&mut self.store, name)
             .map_err(|e| format!("{e:#}"))?
             .call(&mut self.store, ())
-            .map_err(|e| e.to_string())
+            .map_err(|error| self.compiler_trap(error))
+    }
+
+    fn compiler_trap(&self, error: wasmtime::Error) -> String {
+        if matches!(error.downcast_ref(), Some(wasmtime::Trap::OutOfFuel)) {
+            return format!("{error:#} (compiler fuel limit {} units)", self.limits.fuel);
+        }
+        error.to_string()
     }
 
     fn copy(&mut self, prefix: &str) -> Result<Vec<u8>, String> {
@@ -165,7 +172,7 @@ impl Compiler {
             .get_typed_func::<(), ()>(&mut self.store, "wasmc_clear")
             .map_err(|e| format!("{e:#}"))?
             .call(&mut self.store, ())
-            .map_err(|e| format!("{e:#}"))?;
+            .map_err(|error| self.compiler_trap(error))?;
         if let Ok((status, bytes)) = result {
             self.poisoned = false;
             if status == 0 {
@@ -184,7 +191,7 @@ impl Compiler {
             .get_typed_func::<i32, i32>(&mut self.store, "wasmc_alloc")
             .map_err(|e| format!("{e:#}"))?
             .call(&mut self.store, source.len() as i32)
-            .map_err(|e| format!("{e:#}"))?;
+            .map_err(|error| self.compiler_trap(error))?;
         self.memory
             .write(&mut self.store, pointer as u32 as usize, source.as_bytes())
             .map_err(|e| format!("{e:#}"))?;
@@ -193,7 +200,7 @@ impl Compiler {
             .get_typed_func::<(i32, i32), i32>(&mut self.store, export)
             .map_err(|e| format!("{e:#}"))?
             .call(&mut self.store, (pointer, source.len() as i32))
-            .map_err(|e| format!("{e:#}"))?;
+            .map_err(|error| self.compiler_trap(error))?;
         Ok((
             status,
             self.copy(if status == 0 { "output" } else { "error" })?,
