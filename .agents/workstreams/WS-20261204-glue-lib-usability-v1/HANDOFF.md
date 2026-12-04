@@ -49,3 +49,10 @@ Native matrix 47294023998 builds the compiler SDK at 4d070c3b. The downloaded
 Apple ARM64 package passed strict verification and ran a 10,000-entry managed
 collection. The subsequent Canonical Host wrapper and capacity-test changes
 consume no Native build or download-test inputs.
+
+Native run 47294023998 completed successfully. All six builds and all six
+downloaded-consumer jobs passed. The six platform packages were independently
+read back and checked against their manifests and compiler digest. The
+discovery-hint regression passed on Node, Bun and Deno with the exact existing
+Search Wasm. Formal LibSearch qualification still requires a newly bound
+release index and successor candidate.
