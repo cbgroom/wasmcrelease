@@ -26,3 +26,8 @@ across all carriers and submit the raw and gzip assets under the same
 product manifest. Regenerate exact compiler and Runtime receipts, then
 run Native, consumer, LibSearch, and the final independently reviewed
 two-model rehearsal before publication and anonymous readback.
+
+The Dev artifact download and gzip SDK replay passed. The pinned development,
+product candidate, and public workflow identities are recorded in task.json
+and dev-verification.json. Read the actual public results before promoting
+the same immutable product set.
