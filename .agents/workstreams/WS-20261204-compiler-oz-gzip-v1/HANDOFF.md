@@ -20,3 +20,9 @@ draft asset assembly includes the prepared .wasm.gz with its own checksum.
 See qualification.json for the exact receipts. This workstream delivers
 the tested compiler input and tooling. Whole-product promotion requires
 normal carrier, Runtime, Native, consumer and final release gates.
+
+The requested formal successor is v0.0.34. Admit the optimized compiler
+across all carriers and submit the raw and gzip assets under the same
+product manifest. Regenerate exact compiler and Runtime receipts, then
+run Native, consumer, LibSearch, and the final independently reviewed
+two-model rehearsal before publication and anonymous readback.
