@@ -37,13 +37,22 @@ try{
   if(command==='search'){
     const words=[],pairs=[];
     for(let i=0;i<args.length;i++){if(args[i].startsWith('--')){pairs.push(args[i],args[++i]);}else words.push(args[i]);}
-    const v=flags(pairs,['--catalog-sha256','--offset','--limit','--package','--profile','--bound-only']);
+    const v=flags(pairs,['--catalog-sha256','--offset','--limit','--package','--profile','--bound-only','--browser-sdk-sha256']);
     if(!v['--catalog-sha256'])throw Error('independent catalog SHA256 required');
     for(const key of ['--offset','--limit'])if(v[key]&&!/^(0|[1-9][0-9]*)$/.test(v[key]))throw Error('invalid pagination');
     if(v['--bound-only']&&!['true','false'].includes(v['--bound-only']))throw Error('invalid bound-only');
-    output=(await policyFor(v['--catalog-sha256'])).search(bytes,v['--catalog-sha256'],read,
-      {text:words.join(' '),package_id:v['--package']??null,profile:v['--profile']??null,bound_only:v['--bound-only']==='true'},
-      Number(v['--offset']??0),Number(v['--limit']??64),currentProductPaths(root));
+    const catalogSha=v['--catalog-sha256'],policy=await policyFor(catalogSha);
+    const selection={text:words.join(' '),package_id:v['--package']??null,
+      profile:v['--profile']??null,bound_only:v['--bound-only']==='true'};
+    const offset=Number(v['--offset']??0),limit=Number(v['--limit']??64);
+    if(v['--browser-sdk-sha256']){
+      policy.verify(bytes,catalogSha,read,currentProductPaths(root));
+      const {searchMemoryBrowserSdk}=await import('./memory-browser-sdk.mjs');
+      output=searchMemoryBrowserSdk(read,checkedCurrentCatalog(bytes,catalogSha),catalogSha,
+        v['--browser-sdk-sha256'],selection,offset,limit);
+    }else{
+      output=policy.search(bytes,catalogSha,read,selection,offset,limit,currentProductPaths(root));
+    }
   }else if(command==='resolve'){
     const [id,version,...options]=args,v=flags(options,['--catalog-sha256','--manifest-sha256','--root-inventory-sha256']);
     if(Object.keys(v).length!==3)throw Error('exact catalog/manifest/root identities required');
