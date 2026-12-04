@@ -79,6 +79,16 @@ Keep the plain Wasm route for local and HTTP consumers. A host that negotiates g
 
 ## Publish and read back
 
+- Build the draft asset inventory from the declared install and embed routes.
+  Include the compiler Wasm and gzip, SDK or Runtime files, Native packages,
+  and separately delivered Libs required by those routes, along with their
+  licenses, notices, manifests, checksums and qualification receipts. Any
+  uploaded archive must be a named consumer package with a manifest-defined
+  payload. Reject generic repository archives such as
+  `wasmcrelease-v<VERSION>.tar.gz` or `wasmcrelease-v<VERSION>.zip` before
+  creating the draft. GitHub generates its own source zip and tarball links
+  from the tag. Keep those links outside the uploaded asset inventory and the
+  consumer package size report.
 - Verify the independent Agent receipt before creating the immutable tag.
   Check the remote tag's dereferenced commit and the current default pointer.
   Upload approved assets to a draft and compare the remote inventory, sizes
@@ -87,9 +97,15 @@ Keep the plain Wasm route for local and HTTP consumers. A host that negotiates g
   uncertain operations before retrying and upload only assets still missing.
 - Confirm GitHub Latest, the immutable tag and default package index from an
   anonymous consumer. Download the official asset set and check the published
-  digests. Reopen the archive without Git metadata, install a Root from each
-  qualified mirror, and execute it. Verify the required Native package
-  inventory and exercise a compatible downloaded CLI where available.
+  digests. Reopen each shipped installable archive without Git metadata and
+  verify its package inventory. Install and execute a Root from each qualified
+  mirror, and exercise a compatible downloaded Native CLI where available.
+- Check the advertised CDN routes independently of GitHub Release uploads.
+  jsDelivr's GitHub route reads the tagged tree or pinned commit. Omitting a
+  manually uploaded source archive does not change that tree. If a tag URL
+  returns a package-size error, preserve the response and verify the exact
+  commit URL or official Release download before advertising it. For gzip,
+  check the compressed or negotiated response, decoded checksum and SDK replay.
 - Save the release, asset and consumer receipts after the tag so their commit
   cannot change the attested tree. Record time spent building, queued,
   qualifying and publishing when diagnosing slow releases. Use those actual

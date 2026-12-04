@@ -60,6 +60,11 @@ the candidate. Reuse verified evidence for unchanged inputs, recover failed
 checks at the smallest supported scope, and confirm publication through
 anonymous downloads and installed execution.
 
+Upload only declared consumer deliverables and their integrity metadata.
+Never create or upload a whole-repository source or checkout archive as a
+Release asset. Use the immutable Git tag for repository access. Downloadable
+Native and Runtime packages keep their own package manifests and checksums.
+
 ## Validation judgment
 
 ### Current-source preflight for the next product
