@@ -46,4 +46,18 @@ try {
  assert.equal(hash(result.frame),expectedFrame);
 } finally {large.dispose();}
 await assert.rejects(createCanonicalHostCompiler(new Uint8Array(max+1)),WebAssembly.CompileError);
-console.log(JSON.stringify({accepted:true,compiler_sha256:hash(compilerBytes),source_bytes:sourceBytes.length,activation_bytes:paddedActivation.length,modules:8,compiler_carrier_bytes:paddedCompiler.length,compiler_over_16m_accepted:true,plus_one_rejected:true,same_instance_recovery:true,scope:'padded existing fixture, not production'}));
+await assert.rejects(createCanonicalHostCompiler(compilerBytes,{sourceBytes:0}),RangeError);
+await assert.rejects(createCanonicalHostCompiler(compilerBytes,{sourceBytes:max+1}),RangeError);
+const lower=await createCanonicalHostCompiler(compilerBytes,{sourceBytes:original.length});
+try {
+  const originalSource=new TextDecoder('utf-8',{fatal:true}).decode(original);
+  const originalActivation=new TextEncoder().encode(JSON.stringify({
+    ...activation,source_sha256:hash(original),
+  }));
+  const allowed={...input,source:originalSource,activation:originalActivation};
+  await assert.rejects(lower.compile({...allowed,source:originalSource+' '}),/bytes \(limit \d+ bytes\)/);
+  const accepted=await lower.compile(allowed);
+  assert.equal(accepted.modules.size,8);
+  assert.equal(accepted.descriptor.source_sha256,hash(original));
+} finally { lower.dispose(); }
+console.log(JSON.stringify({accepted:true,compiler_sha256:hash(compilerBytes),source_bytes:sourceBytes.length,activation_bytes:paddedActivation.length,modules:8,compiler_carrier_bytes:paddedCompiler.length,compiler_over_16m_accepted:true,plus_one_rejected:true,source_override_bytes:original.length,same_instance_recovery:true,scope:'padded existing fixture, not production'}));

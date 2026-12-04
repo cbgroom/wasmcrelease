@@ -2,6 +2,7 @@
 // The embedding application owns exact Host contracts, Lib selection and sealing.
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', {fatal: true});
+const canonicalSourceLimit = 16 * 1024 * 1024;
 const sha = async bytes => new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
 const hex = bytes => Array.from(bytes, x => x.toString(16).padStart(2, '0')).join('');
 const copy = (value, label) => {
@@ -62,7 +63,10 @@ export async function decodeCanonicalHostFrame(frameBytes) {
   if (end !== payload.length) throw new Error('Unexpected Canonical Host frame tail');
   return {frame, descriptor, modules};
 }
-export async function createCanonicalHostCompiler(compilerBytes) {
+export async function createCanonicalHostCompiler(compilerBytes, {sourceBytes = canonicalSourceLimit} = {}) {
+  if (!Number.isSafeInteger(sourceBytes) || sourceBytes < 1 || sourceBytes > canonicalSourceLimit) {
+    throw new RangeError(`Canonical Host compiler sourceBytes must be between 1 and ${canonicalSourceLimit} bytes`);
+  }
   const bytes = copy(compilerBytes, 'compiler');
   const module = await WebAssembly.compile(bytes);
   if (WebAssembly.Module.imports(module).length !== 0) throw new Error('Compiler must be import-free');
@@ -86,7 +90,10 @@ export async function createCanonicalHostCompiler(compilerBytes) {
       try {
         if (typeof source !== 'string') throw new TypeError('source must be a string');
         const input = encoder.encode(source);
-        if (!input.length || input.length > 16 * 1024 * 1024) throw new Error('Source exceeds the hosted byte budget');
+        if (!input.length) throw new Error('Canonical Host compiler source must be nonempty');
+        if (input.length > sourceBytes) {
+          throw new Error(`Source exceeds the hosted byte budget: ${input.length} bytes (limit ${sourceBytes} bytes)`);
+        }
         const e = tuple(entry, 'entry'), o = tuple(operations, 'operations');
         const extension = [copy(activation, 'activation'), copy(libCore, 'libCore'),
           copy(libWit, 'libWit'), copy(template, 'template'), ...o, await digestTuple(o)];

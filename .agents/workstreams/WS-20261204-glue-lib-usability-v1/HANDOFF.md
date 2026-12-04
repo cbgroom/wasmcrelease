@@ -38,3 +38,14 @@ Local pinned clippy identified an existing cache-hit nested branch that Rust
 compile trap cause and adds the configured fuel budget to its diagnostic.
 The four Rust tests, clippy with warnings denied, and full CLI parity
 and bounded-failure check pass on the follow-up.
+
+Canonical Host callers can also set a smaller UTF-8 source budget and receive
+size and budget diagnostics. The 16 MiB ceiling is enforced inside the selected
+published compiler ABI. Removing the SDK check alone does not lift it. Node and
+Deno qualified the exact ceiling, a configured smaller limit, rejection and
+same-instance recovery.
+
+Native matrix 47294023998 builds the compiler SDK at 4d070c3b. The downloaded
+Apple ARM64 package passed strict verification and ran a 10,000-entry managed
+collection. The subsequent Canonical Host wrapper and capacity-test changes
+consume no Native build or download-test inputs.

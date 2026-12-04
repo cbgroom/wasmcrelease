@@ -22,6 +22,10 @@ it on success or failure. A compiler instance accepts one compilation at a time.
 Dispose it when finished. Root selection, Host contracts, engine limits,
 installation, application decisions and persistence remain caller responsibilities.
 
+`createCanonicalHostCompiler(compilerBytes, {sourceBytes})` lets callers
+choose a smaller source budget in UTF-8 bytes. The current compiler ABI
+allows up to 16 MiB and checks its own WIT and asset buffers.
+
 `node scripts/test-canonical-host-sdk-v031.mjs` runs the current source/contract
 conformance fixture. The same test supports Bun and Deno. It checks all eight
 generated modules against the independently qualified Native frame, recovery
