@@ -1,0 +1,185 @@
+{
+  "schema": "wasmc.compiler-delivery-preparation/v1",
+  "source": {
+    "bytes": 2034567,
+    "sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9"
+  },
+  "compiler": {
+    "path": "wasmc_compiler.wasm",
+    "bytes": 1787854,
+    "sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+    "imports": 0,
+    "exports": 19
+  },
+  "gzip": {
+    "path": "wasmc_compiler.wasm.gz",
+    "bytes": 666025,
+    "sha256": "8cccc329ed81448fedd3b14bb30dded83b487d01d54957cf6dc41b4b53afa77e",
+    "decoded_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20"
+  },
+  "compatibility": "wasm2",
+  "toolchain": {
+    "binaryen": "wasm-opt version 126",
+    "flags": [
+      "-Oz",
+      "--mvp-features",
+      "--enable-mutable-globals",
+      "--enable-sign-ext",
+      "--enable-nontrapping-float-to-int",
+      "--enable-bulk-memory",
+      "--enable-reference-types",
+      "--enable-multivalue",
+      "--enable-simd"
+    ],
+    "validator": "wasm-tools 1.255.0",
+    "gzip_level": 9,
+    "zlib": "1.2.12"
+  },
+  "raw_savings_bytes": 246713,
+  "published_v033_http_observations": {
+    "cdn": {
+      "url": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@v0.0.33/current/wasmc_compiler.wasm",
+      "requested_accept_encoding": "gzip",
+      "observed_encoding": "gzip",
+      "received_bytes": 678805,
+      "decoded_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9"
+    },
+    "raw": {
+      "url": "https://raw.githubusercontent.com/cbgroom/wasmcrelease/v0.0.33/current/wasmc_compiler.wasm",
+      "requested_accept_encoding": "gzip",
+      "observed_encoding": "identity",
+      "received_bytes": 2034567,
+      "decoded_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9"
+    },
+    "release": {
+      "url": "https://github.com/cbgroom/wasmcrelease/releases/download/v0.0.33/wasmc_compiler.wasm",
+      "requested_accept_encoding": "gzip",
+      "observed_encoding": "identity",
+      "received_bytes": 2034567,
+      "decoded_sha256": "4612b1a76bfc27de88fc1dd107a357e092a030126f6feb44c285bb030c4e98c9"
+    }
+  },
+  "prepared_files_reproduced_byte_identically": true,
+  "negative_controls": [
+    "incorrect input digest rejects without creating output",
+    "occupied output directory rejects without clobber"
+  ],
+  "local_sdk_http": {
+    "node": {
+      "accepted": true,
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "deliveries": [
+        "gzip",
+        "identity"
+      ],
+      "byte_identical_programs": 5
+    },
+    "bun": {
+      "accepted": true,
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "deliveries": [
+        "gzip",
+        "identity"
+      ],
+      "byte_identical_programs": 5
+    },
+    "deno": {
+      "accepted": true,
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "deliveries": [
+        "gzip",
+        "identity"
+      ],
+      "byte_identical_programs": 5
+    }
+  },
+  "canonical_host": {
+    "node": {
+      "accepted": true,
+      "runtime": "node",
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "frame_sha256": "8ff27b7fb27e98185e95ec29e2edc7e472069d008c9395f3226d0979bc7b8c45",
+      "compiled_frames": 2,
+      "rejection_then_recovery": true,
+      "app_sha256": "08033f65a8828afabf17fa23f148f13f2d54586f69584cda94e2bff28bedcbf4",
+      "re_merged": false,
+      "http_imports": 13,
+      "rounds": 4,
+      "requests": 252,
+      "same_instance": true,
+      "pending_zero": true,
+      "rfc8291_body_byte_exact": true,
+      "rfc8292_example_verified": true,
+      "live_platform_effects": false
+    },
+    "bun": {
+      "accepted": true,
+      "qualification": "compiler-only",
+      "runtime": "bun",
+      "compiled_frames": 2,
+      "frame_sha256": "8ff27b7fb27e98185e95ec29e2edc7e472069d008c9395f3226d0979bc7b8c45",
+      "guest_execution": false
+    },
+    "deno": {
+      "accepted": true,
+      "runtime": "deno",
+      "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+      "frame_sha256": "8ff27b7fb27e98185e95ec29e2edc7e472069d008c9395f3226d0979bc7b8c45",
+      "compiled_frames": 2,
+      "rejection_then_recovery": true,
+      "app_sha256": "08033f65a8828afabf17fa23f148f13f2d54586f69584cda94e2bff28bedcbf4",
+      "re_merged": false,
+      "http_imports": 13,
+      "rounds": 4,
+      "requests": 252,
+      "same_instance": true,
+      "pending_zero": true,
+      "rfc8291_body_byte_exact": true,
+      "rfc8292_example_verified": true,
+      "live_platform_effects": false
+    }
+  },
+  "canonical_host_node_remerge": {
+    "accepted": true,
+    "runtime": "node",
+    "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+    "frame_sha256": "8ff27b7fb27e98185e95ec29e2edc7e472069d008c9395f3226d0979bc7b8c45",
+    "compiled_frames": 2,
+    "rejection_then_recovery": true,
+    "app_sha256": "08033f65a8828afabf17fa23f148f13f2d54586f69584cda94e2bff28bedcbf4",
+    "re_merged": true,
+    "http_imports": 13,
+    "rounds": 4,
+    "requests": 252,
+    "same_instance": true,
+    "pending_zero": true,
+    "rfc8291_body_byte_exact": true,
+    "rfc8292_example_verified": true,
+    "live_platform_effects": false
+  },
+  "ordinary_helpers": {
+    "accepted": true,
+    "source_cases": 20,
+    "guest_calls": 66,
+    "repeats_per_instance": 3,
+    "basic_scalar_types": 11,
+    "long_helper_terms": 2098,
+    "invalid_sources_rejected": 5,
+    "selected_guest_trap": true,
+    "healthy_after_rejections": true,
+    "imports": 0,
+    "real_MCP_acceptance": false
+  },
+  "branch_scope": {
+    "accepted": true,
+    "engine": "node",
+    "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
+    "source_cases": 5,
+    "scalar_calls": 1200,
+    "managed_calls": 192,
+    "scope_rejections": 24,
+    "carrier_forms": 3,
+    "physical_owner_slots_preserved": true
+  },
+  "whole_product_qualified": false
+}

@@ -42,6 +42,12 @@ readback.
    rejection and diagnose the variant mismatch. Keep every genuinely required
    consumer check in the qualification set.
 
+## Prepare optimized compiler delivery
+
+Run `node scripts/prepare-compiler-delivery.mjs INPUT_WASM INPUT_SHA256 NEW_OUTPUT_DIRECTORY` on maintainer-controlled compute. The pinned Binaryen size pass preserves the Wasm 2.0 feature boundary. Run `node scripts/test-compiler-delivery.mjs PREPARED_DIRECTORY` to exercise the exact prepared bytes over gzip and identity HTTP responses. Treat its output as a new compiler byte identity and qualify that exact digest before updating any compiler carrier. Pass the receipt's compiler SHA-256 to `scripts/update-current-compiler.mjs` and use the normal Runtime and Native admission paths.
+
+Keep the plain Wasm route for local and HTTP consumers. A host that negotiates gzip should serve the plain URL with `Content-Type: application/wasm`, `Content-Encoding: gzip` and `Vary: Accept-Encoding`. Fetch decodes that response before the SDK validates or instantiates it. For download hosts that return identity, include the prepared `wasmc_compiler.wasm.gz` in the draft asset inventory and published asset checksums. Verify the compressed digest and the decompressed compiler digest after an anonymous download.
+
 ## Run and recover only the affected qualification
 
 - Dispatch independent public runtime, LibSearch and Native lanes when their
