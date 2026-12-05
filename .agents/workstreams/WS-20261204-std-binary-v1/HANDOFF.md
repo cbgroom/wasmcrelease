@@ -183,3 +183,39 @@ and v0.0.35 tag `9130fce9caf7ea655cdaf6725be37b9b5c74d2a0`. Keep that
 release immutable. After SDK claim resolution and producer acceptance,
 qualify a fresh complete release candidate, including standard default
 installation, before publication and independent official download.
+
+## Installed Std entry and delivery staging
+
+`scripts/installed-std.mjs` opens the exact selected Root from the installer
+destination. It resolves the lock, checks the manifest, reads the manifest's
+typed resource plan and verifies the Core artifact. It loads the CoreLib
+companion by the digest in that plan. Ordinary code uses `bytes::` directly.
+Each application gets a fresh Store shared by the Guest and Std. If a
+successor changes the default CoreLib, retain each required previous
+companion under `current/corelib/<sha256>.wasm` in the successor inventory.
+
+The published Std 1.5.2 installation passed 512 ordinary calls per host on
+Node, Bun and Deno with each of the released and candidate compilers. Both
+produce the same legacy caller and Canonical Host frame. A corrupted plan
+and a mismatched CoreLib were rejected before caller execution. In the
+staged carrier with the successor CoreLib current, the old Root still
+selected and ran the previous companion. With a local catalog fixture over
+the verified three-consumer archive, the same loader exercised the
+1.6.0 plan with 16,777,219 bytes, bounds failures and a retry after real
+allocation failure under an 80 MiB runtime limit. The fixture has no
+official catalog identity.
+
+The release compressor reproduced the qualified 1,803,396-byte compiler
+and generated a 671,218-byte gzip. Five loopback compile fixtures emitted
+identical bytes via gzip and identity transport. The candidate CoreLib
+carrier stage retains all 50 predecessor export signatures and adds five
+byte-buffer functions. The checked staged artifacts have not entered the
+public release input inventory.
+
+A targeted Refresh V2 trial got past the published source-free JSON row
+and reached a second failure, `unknown dependency: memchr`, in the shared
+dependency policy. The trial runner changes were reverted. The original
+cohort inventory failure and the new diagnostic are both preserved. Resume
+with the exact generated Core SDK under the serial Source claim; then
+qualify a complete publishable Root and the supported public cohort path
+before freezing a successor.

@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compileLib } from '../current/index.mjs';
 import { createCanonicalHostCompiler } from '../current/canonical-host.mjs';
+import { pinnedCurrentCatalog } from './current-lib-release-v3.mjs';
+import { openInstalledStd } from './installed-std.mjs';
 
 const [baselineDirectory, installedStd, compilerPath, compilerPin, ...extra] = process.argv.slice(2);
 assert.ok(baselineDirectory && installedStd && compilerPath && !extra.length,
@@ -64,6 +66,43 @@ const instance = new WebAssembly.Instance(app, { [stdModule]: library.exports })
 instance.exports.__wasmc_managed_init?.();
 for (let byte = 0; byte < 256; byte++) assert.equal(instance.exports.run(byte), 4, 'byte ' + byte);
 
+const catalogBytes = readFileSync(join(baselineDirectory, 'catalog/libs-current-v2.json'));
+const { catalog, sha256: catalogSha256 } = pinnedCurrentCatalog(catalogBytes);
+const request = catalog.packages.find(row => row.id === 'wasmc-std');
+assert.equal(request.version, '1.5.2');
+const installRoot = join(installedStd, '..', '..', '..');
+const installation = {
+  catalogBytes, catalogSha256, request, destination: installRoot,
+};
+const compilerOptions = { compilerWasmBytes: compiler };
+const invalidProvider = Uint8Array.from(coreLib);
+invalidProvider[invalidProvider.length - 1] ^= 1;
+await assert.rejects(openInstalledStd({
+  ...installation, readProvider: digest => {
+    assert.equal(digest, coreLibPin);
+    return invalidProvider;
+  },
+}, compilerOptions), /installed Std CoreLib dependency mismatch/);
+await assert.rejects(openInstalledStd({
+  ...installation,
+  readInstalled: path => {
+    const bytes = readFileSync(join(installRoot, path));
+    if (path.endsWith('/typed-resource-plan.json')) bytes[0] ^= 1;
+    return bytes;
+  },
+}, compilerOptions), /Expected values to be strictly equal/);
+const installed = await openInstalledStd(installation, compilerOptions);
+try {
+  const first = installed.instantiate(source);
+  const second = installed.instantiate(source);
+  for (let byte = 0; byte < 256; byte++) {
+    assert.equal(first.exports.run(byte), 4, 'first installed Store byte ' + byte);
+    assert.equal(second.exports.run(byte), 4, 'second installed Store byte ' + byte);
+  }
+} finally {
+  installed.dispose();
+}
+
 const fixture = 'examples/current/canonical-checked-results-v2/';
 const profilePath = join(baselineDirectory, fixture, 'checked-profile.json');
 const profile = JSON.parse(readFileSync(profilePath));
@@ -103,6 +142,9 @@ console.log(JSON.stringify({
   installed_std: '1.5.2',
   installed_std_core_sha256: stdCorePin,
   installed_std_calls: 256,
+  verified_installed_std_calls: 512,
+  installed_std_rejected_wrong_provider: true,
+  installed_std_rejected_corrupt_plan: true,
   app_sha256: sha(bundle.appWasm),
   legacy_canonical_modules_byte_identical: frame.modules.size,
   legacy_frame_sha256: sha(frame.frame),
