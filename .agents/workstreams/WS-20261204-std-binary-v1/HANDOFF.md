@@ -554,3 +554,16 @@ pins and independently replays the browser SDK search on the replaced Std
 catalog, with the original browser package and manifest intact. The original
 development tag remains immutable. Qualify this replacement candidate before
 selecting a main stage.
+
+## v0.0.36 production publication and independent consumer readback
+
+The formal v0.0.36 GitHub release is Latest and the default package index
+selects it. The exact publication tag is `9741c857900ae314a2e42899615a7d51d3d8bfeb`.
+The controlled two-model gate passed 12 cases on its exact tree. The
+publication record binds 23 anonymous downloads, the six verified Native
+consumer archives, the separately downloaded macOS arm64 CLI execution,
+Wasm and gzip CDN responses, and complete fresh Std installations from
+GitHub and jsDelivr. Ordinary WAsmC, direct Core and Component, and the
+Rust 2024 Core SDK used the same Std 1.6.0 package at both mirrors. Both
+published consumers verified allocation failure and retry. The preceding
+v0.0.35 tag and resident memory SDK trees were read back independently.

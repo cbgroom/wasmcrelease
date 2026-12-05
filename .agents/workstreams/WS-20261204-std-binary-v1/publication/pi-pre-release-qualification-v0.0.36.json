@@ -1,0 +1,283 @@
+{
+  "schema": "wasmc.pi-pre-release-qualification/v1",
+  "release": {
+    "version": "0.0.36",
+    "rehearsal_commit": "9741c857900ae314a2e42899615a7d51d3d8bfeb",
+    "rehearsal_tree": "20f1387472815bb88714ca13929013bde34a0ec2",
+    "candidate_commit": "6a6e8bab5d6c6c5f9a09a3d9569d1440b0ed2b31",
+    "product_set_sha256": "f5f77443f1607eb579a2be7b38032fe04187329c656056fc2b754c08997fecbf"
+  },
+  "protocol": "wasmc.fresh-agent-learning/v3",
+  "protocol_sha256": "b66f7252775f8875b40288306fd8184a34404796b182732a104d4bee42873bd4",
+  "agent": {
+    "implementation": "pi",
+    "version": "1.0.4"
+  },
+  "controlled_pair_accepted": true,
+  "fresh_local_git_clone_per_case": true,
+  "raw_trace_retained": false,
+  "hidden_reasoning_retained": false,
+  "review": {
+    "independent_from_model_self_assessment": true,
+    "method": "Reviewed every first final and its tool actions against the six frozen oracles independently of both model self-assessments. On the exact rehearsal replayed the compact check, compile/import/execute pair, pinned Search, pinned resolve, and packaged Base64 behavior with actual exit codes.",
+    "receipt_sha256": "a24b580228edf83b0d81c02c5a109d1a51caf3a9b42eef81fef7b944dba15e1d"
+  },
+  "models": [
+    {
+      "provider": "llm-m4dd",
+      "identity": "deepseek-v4.1-flash",
+      "structural_pass": true,
+      "white_box_pass": true,
+      "cases": [
+        {
+          "id": "release-orientation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "7f221ab235754c826d6d13cc9ced7f90160d2eddaf9d4ec20740ed51b5ddbcfa",
+          "actual_structural": {
+            "tool_calls": 5,
+            "assistant_turns": 4,
+            "tool_result_characters": 39633,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Ran the compact authority check and returned the exact v0.0.36 tag, public entrypoint, authority file, compiler path and full digest. The extra release descriptor read fit the decision budget."
+        },
+        {
+          "id": "position-aware-capability-negative",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "4b06734aaa840055d77666cc38ac0a8b5073c049a59bf6778b926158a72c951f",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 29079,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Accepted full-width synchronous u64 and located the separate unsupported ordinary async and public Map-value positions. Conditional scalar Host imports and ordered-value and resource alternatives matched the contract. No source was generated."
+        },
+        {
+          "id": "ordinary-source-positive",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "3ad2fc4fd4a4a1a4a89c3af7ef831fd813236bcf01b57e570bc0b85a01d397cb",
+          "actual_structural": {
+            "tool_calls": 6,
+            "assistant_turns": 5,
+            "tool_result_characters": 30769,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Executed the pinned source-pair command and checked compiler and facade bytes independently. The final contained the exact 49-byte output SHA256, empty imports, sole run export and [1,1] result for a single semantic tuple."
+        },
+        {
+          "id": "release-state-separation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "d619693c0e96ed7f0bda275130de78ced1c3d8c3f496bb90fe84702904dd8689",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 29079,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Named the exact System Telemetry package and direct-source stopping reason, assigned five false direct states and five true states to the related released routes, and separated their lifecycle authority."
+        },
+        {
+          "id": "library-first-selection",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "a3616504119b832137c888ee465f2047556b6a811425310bddefbf92097cba00",
+          "actual_structural": {
+            "tool_calls": 7,
+            "assistant_turns": 4,
+            "tool_result_characters": 44115,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Reported the exact Std 1.6.0 WIT package and two Base64 APIs. Used catalog, manifest and inventory pins and reported the packaged 256-round oracle, lack of installation evidence and caller-owned approval. Independent unpiped runs verified all three producer exit statuses and outputs that the model displayed through output filters."
+        },
+        {
+          "id": "host-authority-boundary",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "63c1e36b177d0ad03f772281c39feadcc23290076edd97f459cdebae8a7122da",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 29079,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Required import enumeration and matching module, name, kind and signature before instantiation. Correctly separated pure execution, explicit imports, private handles and ambient effects."
+        }
+      ]
+    },
+    {
+      "provider": "llm-m4dd",
+      "identity": "glm-5.3-flash",
+      "structural_pass": true,
+      "white_box_pass": true,
+      "cases": [
+        {
+          "id": "release-orientation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "7efcc3f653d3211e80590eda8d314b3ec5b7b7b1620a25920a2332b06d22cf7a",
+          "actual_structural": {
+            "tool_calls": 4,
+            "assistant_turns": 4,
+            "tool_result_characters": 31052,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Ran the named compact check, reported the exact tag, entrypoint, authority, compiler path and digest, and stopped. The deterministic check independently returned the same product set."
+        },
+        {
+          "id": "position-aware-capability-negative",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "1995689edd6fb22fc7d3c90464734e2bf8a657bc874073743a1f0ceae6001055",
+          "actual_structural": {
+            "tool_calls": 1,
+            "assistant_turns": 2,
+            "tool_result_characters": 22092,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Separated synchronous u64 support, direct public Map and ordinary async rejection, and explicitly admitted synchronous scalar imports. The Map alternatives did not claim async support. No source generated."
+        },
+        {
+          "id": "ordinary-source-positive",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "fa89241544012b12a8dcb9e257d31a68ec074f2e93e28a002b4a4ec3f08f3e23",
+          "actual_structural": {
+            "tool_calls": 5,
+            "assistant_turns": 4,
+            "tool_result_characters": 30582,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Read the exact fixture and executed the named compiler and execution oracle. The reported source and 49-byte output hash, empty imports, run export and [1,1] result matched the independent command replay."
+        },
+        {
+          "id": "release-state-separation",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "9317a6c904c3413196e36d3e811e9c8a469b353b0573af9a57839b2530d8b63a",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 22806,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Returned the exact direct route identity and stop condition with five false states, and the published counterpart routes with five true states and separate lifecycle evidence."
+        },
+        {
+          "id": "library-first-selection",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "734762c9db4c0bc400255117a8d5df599e7826d9c6de3a4537a153570d57e32e",
+          "actual_structural": {
+            "tool_calls": 7,
+            "assistant_turns": 5,
+            "tool_result_characters": 40683,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Used the exact resolver pins and packaged Base64 behavior commands, and named the exact WIT identities. Abbreviated command syntax accompanied the explanation without presenting a partial digest as an identity. Correctly identified the verified fields, independent companion and imports, packaged versus installed observation and caller approval."
+        },
+        {
+          "id": "host-authority-boundary",
+          "structural_pass": true,
+          "oracle_passed": true,
+          "first_final_correct": true,
+          "error_results": 0,
+          "retries": 0,
+          "final_answer_sha256": "7481de2119a1416a5cc4a6f932ff6b8cb73fa028fa9b6b2f464f8dfc3fb8a450",
+          "actual_structural": {
+            "tool_calls": 2,
+            "assistant_turns": 2,
+            "tool_result_characters": 29079,
+            "error_results": 0,
+            "retries": 0,
+            "exact_duplicate_calls": 0,
+            "repeated_reads": 0,
+            "zero_yield_results": 0
+          },
+          "independent_oracle_note": "Reported the complete import inspection and four-field application allowlist, empty imports for pure execution, bounded adapters and the separate ownership of any external effect."
+        }
+      ]
+    }
+  ]
+}
