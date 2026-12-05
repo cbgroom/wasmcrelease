@@ -9,7 +9,7 @@ shape. WIT has no native Map. When a public contract needs a copied snapshot,
 return an explicit `list<Entry<K,V>>` or use a declared resource; direct public
 Map is rejected rather than silently serialized.
 
-The v0.0.35 facade embeds the same verified compiler as the Runtime
+The v0.0.36 facade embeds the same verified compiler as the Runtime
 package. Use the facade directly for supported ordinary managed source:
 
 ```js
@@ -28,8 +28,8 @@ compiled Search index for the current inventory. Read the selected Root's own
 `SKILL.md`, `lib.wit` and `lib.json`; use its declared SDK paths and verify its
 full manifest/inventory before installation. Core, Component and native-source
 profiles have separate contracts. Seventeen native-source identities remain
-source-only. The 73-API Std 1.5.2 contract is available at
-[its complete Root](current-libs/wasmc-std/1.5.2/).
+source-only. The 92-API Std 1.6.0 contract is available at
+[its complete Root](current-libs/wasmc-std/1.6.0/).
 
 System Telemetry offers a generated Component resource SDK. Its ordinary source
 resource-method route remains unsupported. A declared Host import requests an

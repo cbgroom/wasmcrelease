@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {validateCheckedChunkAdmission,currentProductInputsForVersion} from './release-candidate.mjs';
 import {checkedChunkAdmissionCheck} from './ci-suite.mjs';
+import {requiresCheckedChunkAdmission} from './current-release-version.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex'),bytes=v=>Buffer.from(JSON.stringify(v));
 const paths={compiler:'current/wasmc_compiler.wasm',provider:'current/lib_core.wasm',profile:'examples/current/canonical-host-v031/checked-chunk-profile.json',plan:'examples/current/canonical-host-v031/producer-assets/caller-plan.json',frame:'examples/current/canonical-host-v031/expected-frame.json'};
 const data=new Map([[paths.compiler,Buffer.from('test-compiler')],[paths.provider,Buffer.from('test-provider')],[paths.plan,Buffer.from('test-native-plan')]]);
@@ -24,7 +25,7 @@ bad(a=>{a.canonical_provider.bytes++;},/input bytes/);
 bad(a=>{a.native_sealed_modules=7;});
 const readProduct=path=>readFileSync(new URL('../'+path,import.meta.url));
 const product=JSON.parse(readProduct('current/compiler-release.json'));
-const selectedVersion=['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(product.version)?product.version:'0.0.31';
+const selectedVersion=requiresCheckedChunkAdmission(product.version)?product.version:'0.0.31';
 const actualAdmission=JSON.parse(readProduct('admission/checked-chunk-v0'+selectedVersion.split('.')[2]+'.json'));
 const successor=product.version===selectedVersion&&product.test_only!==true;
 if(successor){

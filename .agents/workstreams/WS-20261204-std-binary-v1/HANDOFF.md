@@ -530,3 +530,18 @@ The original v0.0.35 carrier independently passed the same checks.
 The wrong compiler digest was rejected before executing any Host.
 After the full package candidate exists, run the exact public carrier
 commit without the rehearsal compiler argument to bind final Host receipts.
+
+## Authorized Source and exact public successor candidate
+
+Canonical Source `c71f525478ba2c02bf3b743bb0088826d2f046be` integrates the
+ordinary WIT bindings and generated Rust Core SDK. The mainline policy
+accepted 744 commits. The original holders and workspace changes were
+retained. A fresh scoped package run recovered the same 17-file Root
+from the integrated producer, and its manifests were read independently
+from GitHub and jsDelivr. Both mirrors exercised ordinary WAsmC, Core,
+Component, and the generated Rust 2024 SDK. The exact compiler ran the
+30-command cohort, and the optimized bytes passed gzip and identity
+serving. `authorized-source-candidate.json` records the immutable Root,
+compiler, installation and product pins. The remaining release path is
+public consumer and native qualification, exact Runtime evidence, then
+the final production rehearsal and its independent live Pi review.

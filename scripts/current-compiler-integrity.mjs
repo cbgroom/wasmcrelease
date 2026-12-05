@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import {admissibleCompilerSourceDiff} from './compiler-source-diff-policy.mjs';
 import {verifyCompilerDelivery} from './compiler-delivery-integrity.mjs';
+import {compilerDeliveryReceiptPath} from './current-release-version.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,readdirSync,lstatSync,existsSync} from 'node:fs';
@@ -29,6 +30,7 @@ if(refresh){const args=process.argv.slice(3);assert.equal(args.length,14);
 const prior=refresh?null:json('current/compiler-release.json');
 const productVersion=refresh?options['--version']:prior.version;assert.match(productVersion,/^0\.0\.[0-9]+$/);
 const versionKey='v0'+productVersion.split('.')[2];
+const deliveryPath=compilerDeliveryReceiptPath(productVersion);
 const legacyMaxCompilerBytes=Number(productVersion.split('.')[2])<31 ? 2*1024*1024 : null;
 const pin=refresh?options['--compiler-sha256']:prior.compiler.sha256;
 const canonical=read('current/wasmc_compiler.wasm');
@@ -45,13 +47,13 @@ assert.equal(build.exit,0);
 assert.equal(build.compiler_sha256,proof.compiler_sha256);
 assert.equal(build.compiler_bytes,proof.compiler_bytes);
 if(custody.postprocessing){
-  assert.deepEqual(custody.postprocessing,row('current/compiler-delivery-v034.json'));
-  verifyCompilerDelivery(read,{bytes:build.compiler_bytes,sha256:build.compiler_sha256},{bytes:canonical.length,sha256:pin});
+  assert.deepEqual(custody.postprocessing,row(deliveryPath));
+  verifyCompilerDelivery(read,{bytes:build.compiler_bytes,sha256:build.compiler_sha256},{bytes:canonical.length,sha256:pin},deliveryPath);
 }else{
   assert.equal(build.compiler_sha256,pin);
   assert.equal(build.compiler_bytes,canonical.length);
 }
-if(['0.0.34','0.0.35'].includes(productVersion))assert.ok(custody.postprocessing,'optimized compiler custody is required');
+if(deliveryPath)assert.ok(custody.postprocessing,'optimized compiler custody is required');
 assert.equal(proof.actual_build_receipt_sha256,custody.actual_build_receipt.sha256);
 assert.equal(proof.actual_build_source,build.Source);assert.equal(proof.actual_build_tree,build.tree);
 assert.equal(proof.canonical_source,refresh?options['--source-commit']:prior.source_commit);

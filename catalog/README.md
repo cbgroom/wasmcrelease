@@ -1,14 +1,14 @@
 # Exact current Lib selection
 
-The v0.0.35 current catalog is `libs-current-v2.json`, schema
+The v0.0.36 current catalog is `libs-current-v2.json`, schema
 `wasmc.public-lib-catalog/v2`. Its independently reviewed SHA256 is
-`9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396`. It binds 44 complete current Roots and their 326 WIT API routes, forming 370 index entries.
+`cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874`. It binds 44 complete current Roots and their 345 WIT API routes, forming 389 index entries.
 The package artifact authority is immutable public commit
-`6ab985bfc232dd5a26e83c80824c1823f439d271`.
+`b5947e068f4457675deb3efd1c39aeb230a9048b`.
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396 --limit 8
-node scripts/wasmc-lib.mjs resolve wasmc-std 1.5.2 --catalog-sha256 9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396 --manifest-sha256 229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338 --root-inventory-sha256 86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874 --limit 8
+node scripts/wasmc-lib.mjs resolve wasmc-std 1.6.0 --catalog-sha256 cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874 --manifest-sha256 64960def881266b1506b1aebe8c8f7719994fe566cbb300f6ada26d47bc66af9 --root-inventory-sha256 8803c67cd9fc1816cd96e01f59b001b4d93555ebeb05e18a1998a5a457913146
 ```
 
 Search executes the compiled Core implementation. The JSON overlay response uses

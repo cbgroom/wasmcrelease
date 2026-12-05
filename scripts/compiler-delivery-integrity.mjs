@@ -4,10 +4,10 @@ import { gunzipSync } from 'node:zlib';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
-export function verifyCompilerDelivery(read, previousCompiler, optimizedCompiler) {
+export function verifyCompilerDelivery(read, previousCompiler, optimizedCompiler, receiptPath) {
   const wasm = read('current/wasmc_compiler.wasm');
   const gzip = read('current/wasmc_compiler.wasm.gz');
-  const receipt = JSON.parse(read('current/compiler-delivery-v034.json'));
+  const receipt = JSON.parse(read(receiptPath));
   assert.equal(receipt.schema, 'wasmc.compiler-delivery-preparation/v1');
   assert.equal(receipt.compatibility, 'wasm2');
   assert.equal(receipt.toolchain.binaryen, 'wasm-opt version 126');

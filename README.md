@@ -1,13 +1,11 @@
-# WAsmC 0.0.35
+# WAsmC 0.0.36
 
-WAsmC v0.0.35 retains the compiler built with Wasm 2.0-compatible Binaryen `-Oz`, with raw Wasm and gzip downloads. The import-free `wasmc-crypto` 0.0.2 Lib remains in the default
-catalog: SHA-2, HMAC, HKDF, AES-128-GCM and P-256 ECDH/ECDSA, usable from
-ordinary WAsmC through the Canonical Host SDK. The compiler, CoreLib and Host
-ABI are carried forward unchanged from 0.0.32. The release retains JSON 0.2.4 for constructing values, applying ordered edits
-and reading typed values from ordinary WAsmC and the Rust 2024 SDK. The
-compiler and Host tooling accept larger inputs. Selected fixed limits on
-ordinary collections and JSON operations have been removed. Execution memory
-and explicit Host input bounds still apply.
+WAsmC v0.0.36 adds bulk byte operations and fixed-width endian access through
+Std 1.6.0. The ordinary `bytes::` route and the generated Rust SDKs use
+the same Std Root and checked CoreLib transport. The compiler is delivered
+as Wasm and gzip after Wasm 2.0-compatible Binaryen `-Oz`.
+The catalog retains the published JSON 0.2.4 and crypto 0.0.2 Roots.
+Runtime memory budgets and explicit Host input bounds apply.
 
 Start with [AGENTS.md](AGENTS.md) or [agent-quickstart.json](agent-quickstart.json).
 Read [agent-release-orientation.json](agent-release-orientation.json) and run its
@@ -44,10 +42,10 @@ establish downloaded-consumer execution.
 
 Follow [Library-first discovery](skills/wasmc-lib-discovery/SKILL.md).
 The pinned catalog owns complete Roots, WIT, SDK views and dependency notices.
-Its 44 package routes and 326 API routes give 370 exact search entries.
+Its 44 package routes and 345 API routes give 389 exact search entries.
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396 --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874 --limit 8
 node examples/base64/run.mjs
 ```
 
@@ -57,8 +55,8 @@ destination. Read each Root's Skill, WIT and declared profile before using it.
 Seventeen native-source rows are source-only. They do not imply executable or
 physical-device qualification.
 
-[Std 1.5.2](current-libs/wasmc-std/1.5.2/) includes generated Core and
-Component Rust SDKs. Its Core import uses CoreLib 4.12.0-candidate.1 with ABI
+[Std 1.6.0](current-libs/wasmc-std/1.6.0/) includes generated Core and
+Component Rust SDKs. Its Core import uses CoreLib (ABI 4.9.0) with ABI
 namespace 4.9.0. [LibSearch 0.6.0](current-libs/wasmc-lib-search/0.6.0/) provides
 full-index lookup and paginated search. The matching CoreLib is
 `current/lib_core.wasm`.
@@ -83,4 +81,4 @@ capability. System Telemetry supports its declared Component resource view;
 ordinary-source direct resource methods remain unsupported. Client Foundation
 and Gateway remain incubating.
 
-See the [v0.0.35 delivery notes](docs/RELEASE_V035.md) and the [v0.0.33 crypto admission](docs/RELEASE_V033.md).
+See the [v0.0.36 delivery notes](docs/RELEASE_V036.md) and the [v0.0.33 crypto admission](docs/RELEASE_V033.md).

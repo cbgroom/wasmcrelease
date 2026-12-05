@@ -18,7 +18,7 @@ selected artifact's declared imports.
 
 Read [the consumer reference](../wasmc-developer/references/lib.md) and
 [LIB.md](../../LIB.md). The standard package is
-[Std 1.5.2](../../current-libs/wasmc-std/1.5.2/SKILL.md).
+[Std 1.6.0](../../current-libs/wasmc-std/1.6.0/SKILL.md).
 Run [its Base64 oracle](../../examples/base64/run.mjs) or
 [the ordinary-source paired example](../../examples/current/standard.mjs).
 Core and Component execution require separate profile evidence. The 17

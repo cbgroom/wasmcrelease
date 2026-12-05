@@ -3,8 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { requiresPrivateHelperQualification } from './current-release-version.mjs';
-import { pinnedCurrentCatalog } from './current-lib-release-v3.mjs';
+import { requiresPrivateHelperQualification, usesManifestCoreLibQualification } from './current-release-version.mjs';
+import { checkedCurrentCatalog, pinnedCurrentCatalog } from './current-lib-release-v3.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const predecessorPath = 'agent-evaluation/fresh-agent-learning-v2.json';
@@ -18,6 +18,11 @@ const v031Std = {
   artifactSha256: 'f9eb082ac6bfeb0434453aef185341d5d809d0465f32ee6a7cefe89ae8457f69',
   companionSha256: '8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e'
 };
+const stdIdentityKeys = ['version','manifest_sha256','root_inventory_sha256','wit_sha256','artifactSha256','companionSha256'];
+function boundStd(binding) {
+  if (usesManifestCoreLibQualification(binding.version)) return binding.std;
+  return ['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(binding.version) ? v031Std : null;
+}
 export const protocolRelativePath = version => requiresPrivateHelperQualification(version)
   ? 'agent-evaluation/fresh-agent-learning-v3.json' : predecessorPath;
 const currentVersion = JSON.parse(readFileSync(new URL('../current/compiler-release.json', import.meta.url))).version;
@@ -38,13 +43,14 @@ export function loadBoundProtocol(read) {
     assert.equal(binding.compiler_sha256, hash(read('current/wasmc_compiler.wasm')));
     assert.equal(binding.facade_sha256, hash(read('current/wasmc.mjs')));
     assert.equal(binding.catalog_sha256, hash(read('catalog/libs-current-v2.json')));
-    if (['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(binding.version)) {
-      const {catalog,sha256:catalogPin} = pinnedCurrentCatalog(read('catalog/libs-current-v2.json'));
-      assert.equal(binding.catalog_sha256, catalogPin);
+    const expectedStd = boundStd(binding);
+    if (expectedStd) {
+      const catalogBytes = read('catalog/libs-current-v2.json');
+      const catalog = binding.std ? checkedCurrentCatalog(catalogBytes, binding.catalog_sha256) : pinnedCurrentCatalog(catalogBytes).catalog;
       const std = catalog.packages.find(row => row.id === 'wasmc-std');
-      for (const key of ['version','manifest_sha256','root_inventory_sha256','wit_sha256']) assert.equal(std?.[key],v031Std[key]);
-      assert.equal(std.delivery.artifact.sha256,v031Std.artifactSha256);
-      assert.equal(hash(read('current/lib_core.wasm')),v031Std.companionSha256);
+      for (const key of stdIdentityKeys.slice(0,4)) assert.equal(std?.[key],expectedStd[key]);
+      assert.equal(std.delivery.artifact.sha256,expectedStd.artifactSha256);
+      assert.equal(hash(read('current/lib_core.wasm')),expectedStd.companionSha256);
     }
     assert.equal(hash(bytes), protocolDigest(protocol), 'canonical protocol bytes required');
   }
@@ -70,13 +76,13 @@ export function bindReleaseProtocol(binding) {
   for (const row of expected.cases) for (const key of ['required_literals','allowed_sha256']) {
     if (row.answer_contract?.[key]) row.answer_contract[key] = row.answer_contract[key].map(value => identities.get(value) ?? value);
   }
-  if (['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(binding.version)) {
+  const std = boundStd(binding);
+  if (std) {
     const {answer_contract: answer} = expected.cases.find(row => row.id === 'library-first-selection');
     for (const key of ['required_literals','allowed_identity_tokens']) {
-      answer[key] = answer[key].map(value => value.replace('wasmc:std@1.4.1', 'wasmc:std@'+v031Std.version));
+      answer[key] = answer[key].map(value => value.replace('wasmc:std@1.4.1', 'wasmc:std@'+std.version));
     }
-    answer.allowed_sha256 = [binding.catalog_sha256,v031Std.manifest_sha256,v031Std.root_inventory_sha256,
-      v031Std.wit_sha256,v031Std.artifactSha256,v031Std.companionSha256];
+    answer.allowed_sha256 = [binding.catalog_sha256,...stdIdentityKeys.slice(1).map(key=>std[key])];
   }
   return expected;
 }
@@ -85,7 +91,14 @@ export function validateProtocol(protocol) {
   assert.ok(['wasmc.fresh-agent-learning/v2','wasmc.fresh-agent-learning/v3'].includes(protocol.schema));
   if (protocol.schema === 'wasmc.fresh-agent-learning/v3') {
     const binding = protocol.release_binding;
-    assert.deepEqual(Object.keys(binding).sort(), ['catalog_sha256','compiler_sha256','facade_sha256','predecessor_protocol','predecessor_sha256','version']);
+    const bindingKeys = ['catalog_sha256','compiler_sha256','facade_sha256','predecessor_protocol','predecessor_sha256','version'];
+    if (usesManifestCoreLibQualification(binding.version)) {
+      bindingKeys.push('std');
+      assert.deepEqual(Object.keys(binding.std).sort(), [...stdIdentityKeys].sort());
+      assert.match(binding.std.version, /^[0-9]+\.[0-9]+\.[0-9]+$/);
+      for (const key of stdIdentityKeys.slice(1)) assert.match(binding.std[key], /^[0-9a-f]{64}$/);
+    }
+    assert.deepEqual(Object.keys(binding).sort(), bindingKeys.sort());
     assert.equal(protocolRelativePath(binding.version), 'agent-evaluation/fresh-agent-learning-v3.json');
     for (const key of ['catalog_sha256','compiler_sha256','facade_sha256']) assert.match(binding[key], /^[0-9a-f]{64}$/);
     assert.equal(binding.predecessor_protocol, predecessorPath); assert.equal(binding.predecessor_sha256, predecessorSha256);

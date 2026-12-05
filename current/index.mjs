@@ -441,7 +441,7 @@ function nextLibStoreNonce() {
 async function verifyLib(libWasm) {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", libWasm));
   const digestHex = Array.from(digest, (value) => value.toString(16).padStart(2, "0")).join("");
-  if (digestHex !== "8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e") {
+  if (digestHex !== "7b343d7cafa41c74fd446cc4194953b239665de73c085a7dea92a29f4bd7d00d") {
     throw new Error("wasmc lib artifact identity mismatch");
   }
   const module = new WebAssembly.Module(libWasm);

@@ -1,7 +1,7 @@
 {
   "schema": "wasmc.public-lib-catalog/v2",
-  "version": "0.0.35",
-  "package_authority_commit": "6ab985bfc232dd5a26e83c80824c1823f439d271",
+  "version": "0.0.36",
+  "package_authority_commit": "b5947e068f4457675deb3efd1c39aeb230a9048b",
   "registry": {
     "path": "libspec/registry.json",
     "bytes": 4534,
@@ -9,13 +9,13 @@
   },
   "index": {
     "path": "catalog/current-index-v2.json",
-    "bytes": 89965,
-    "sha256": "5fb2e74a466bd174b37be774dbc3c0e3446680ecc554dc7144f17d0af8860a63"
+    "bytes": 91961,
+    "sha256": "9acfd83eeb250428dd75e4b462de678f9348e84fb97bbf467dffe21125f28a50"
   },
   "cohort": {
-    "path": "admission/crypto-additive-cohort-v1.json",
-    "bytes": 626,
-    "sha256": "b74a5f3e06bc011773d7326cd82f6b2e6f98d04ec8abf32278aa410fd17167ea"
+    "path": "admission/std-replacement-cohort-v1.json",
+    "bytes": 722,
+    "sha256": "877652d6fbc03afb3c6c504f74f35b0e5bb92dafed0ce96a8f0995a78f9ab9c2"
   },
   "packages": [
     {
@@ -2993,24 +2993,24 @@
     },
     {
       "id": "wasmc-std",
-      "version": "1.5.2",
+      "version": "1.6.0",
       "profile": "resource",
       "target": "wasm32-unknown-unknown",
-      "root": "current-libs/wasmc-std/1.5.2",
-      "manifest_sha256": "229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338",
-      "root_inventory_sha256": "86ea6bc3c5f7f49b3656e79cd1db9c23440235b673f0595309d05375556fea1d",
-      "wit_sha256": "ffc3dfdce7da92df33118f0af5d4cb819228a0b4f4420743610f6031f64029e9",
+      "root": "current-libs/wasmc-std/1.6.0",
+      "manifest_sha256": "64960def881266b1506b1aebe8c8f7719994fe566cbb300f6ada26d47bc66af9",
+      "root_inventory_sha256": "8803c67cd9fc1816cd96e01f59b001b4d93555ebeb05e18a1998a5a457913146",
+      "wit_sha256": "6f579aff6cdfa0bfa1cba849a37eeb46c30c6f9774db1f9ebba527dfb85a4191",
       "wit_world": "standard-lib",
       "source": {
         "spec": {
           "path": "libspec/wasmc-std/lib.json",
-          "bytes": 29871,
-          "sha256": "f7b9f6115f62be2bcbeff3b98c16de4c0892cf6205c6f6cec5cb1739f3f6b795"
+          "bytes": 35287,
+          "sha256": "cbfff5ebd2901d4acd77d7ee5c9be9fe67dc6445d1500df55fc0c98f421b2f32"
         },
         "wit": {
           "path": "libspec/wasmc-std/lib.wit",
-          "bytes": 5704,
-          "sha256": "ffc3dfdce7da92df33118f0af5d4cb819228a0b4f4420743610f6031f64029e9"
+          "bytes": 7747,
+          "sha256": "6f579aff6cdfa0bfa1cba849a37eeb46c30c6f9774db1f9ebba527dfb85a4191"
         }
       },
       "views": [
@@ -3021,147 +3021,102 @@
         "kind": "wasm-core-component",
         "artifact": {
           "path": "artifact.wasm",
-          "bytes": 165784,
-          "sha256": "f9eb082ac6bfeb0434453aef185341d5d809d0465f32ee6a7cefe89ae8457f69"
+          "bytes": 183014,
+          "sha256": "8921cd02c50b8cd3c990c5ce92fd396ba355684ed94ef774631de1b8a66280f3"
         },
         "component": {
           "path": "component.wasm",
-          "bytes": 137455,
-          "sha256": "68981327afe1ded590c151f0ea3294bde809d85df89dd10f2253cfb4b010001d"
+          "bytes": 144221,
+          "sha256": "96e96098cf9c2f674e911aeea1bb9cf98dcfb31ab47189cfe1ec8103923a37ac"
         },
         "native_status": null,
         "device_qualified": false
       },
       "files": [
         {
-          "path": "current-libs/wasmc-std/1.5.2/LICENSE",
+          "path": "current-libs/wasmc-std/1.6.0/LICENSE",
           "bytes": 3823,
           "sha256": "7bca2d5818178e0bc14546700d39bf113d15139b1c3b6d1e62f621d4a276d6e3"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/SKILL.md",
+          "path": "current-libs/wasmc-std/1.6.0/SKILL.md",
           "bytes": 954,
-          "sha256": "02e89e55b00bf30f80501c88a08b6d919dbee09a6fa85cbee894f20e2a53cf7e"
+          "sha256": "c3a3abcb64f5dc32fd6f42a862a6e2e7c02b65fca118a4b632464e72ebad5089"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/artifact.wasm",
-          "bytes": 165784,
-          "sha256": "f9eb082ac6bfeb0434453aef185341d5d809d0465f32ee6a7cefe89ae8457f69"
+          "path": "current-libs/wasmc-std/1.6.0/artifact.wasm",
+          "bytes": 183014,
+          "sha256": "8921cd02c50b8cd3c990c5ce92fd396ba355684ed94ef774631de1b8a66280f3"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/bindings/rust-component/Cargo.toml",
+          "path": "current-libs/wasmc-std/1.6.0/bindings/rust-component/Cargo.toml",
           "bytes": 296,
-          "sha256": "85066345cac2b0efc5dc4f6ec0740eadc6655d77122b568f436f47ed60e222b1"
+          "sha256": "48d525ae58bdc09067d1862c19d1dc54013b6736a296b9811633b9ec83563d7f"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/bindings/rust-component/src/lib.rs",
+          "path": "current-libs/wasmc-std/1.6.0/bindings/rust-component/src/lib.rs",
           "bytes": 652,
-          "sha256": "6342ce428cc05c74f4658c3539b976a468cda1da474ce3788010bd91fdb9d3a7"
+          "sha256": "96ec375dcaf8d49228eb390ff244f0cfa499849048931520966737e7c1d180f9"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/bindings/rust-core/Cargo.toml",
+          "path": "current-libs/wasmc-std/1.6.0/bindings/rust-core/Cargo.toml",
           "bytes": 158,
-          "sha256": "ebbb532c6bd2efdd9945c362e2f33d2827f2d3cfee6961b3c7ed93cbd0e72c76"
+          "sha256": "e9349566c13b2252c932437a6145da5a59a42129a6daa38cc7e6696aaab39c11"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/bindings/rust-core/src/lib.rs",
-          "bytes": 28360,
-          "sha256": "04b1047fa3a79343760b0c746254bc1b7a01979eac34119651fa8b5de2e2a6fe"
+          "path": "current-libs/wasmc-std/1.6.0/bindings/rust-core/src/lib.rs",
+          "bytes": 45953,
+          "sha256": "e3033c5987509e90fbea20286088a43d9ef8bcebfecf08c6767038a9208b6871"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/component.wasm",
-          "bytes": 137455,
-          "sha256": "68981327afe1ded590c151f0ea3294bde809d85df89dd10f2253cfb4b010001d"
+          "path": "current-libs/wasmc-std/1.6.0/component.wasm",
+          "bytes": 144221,
+          "sha256": "96e96098cf9c2f674e911aeea1bb9cf98dcfb31ab47189cfe1ec8103923a37ac"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/core-abi.json",
-          "bytes": 26407,
-          "sha256": "9195687714ea9c769dcbb62dc3b297ca880f3668bf9b532728a83c65b0afd5dd"
+          "path": "current-libs/wasmc-std/1.6.0/core-abi.json",
+          "bytes": 32837,
+          "sha256": "575928a6ea69d3d1ea2cf4da2cd1d81bfbb9f9b26c00dbe88719a7dc603595cd"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/lib.json",
-          "bytes": 8133,
-          "sha256": "229df2e763411febc2f3fd275666265833a53f6f9f3c03e44b9d6b0cd9411338"
+          "path": "current-libs/wasmc-std/1.6.0/lib.json",
+          "bytes": 6497,
+          "sha256": "64960def881266b1506b1aebe8c8f7719994fe566cbb300f6ada26d47bc66af9"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/lib.wit",
-          "bytes": 5704,
-          "sha256": "ffc3dfdce7da92df33118f0af5d4cb819228a0b4f4420743610f6031f64029e9"
+          "path": "current-libs/wasmc-std/1.6.0/lib.wit",
+          "bytes": 7747,
+          "sha256": "6f579aff6cdfa0bfa1cba849a37eeb46c30c6f9774db1f9ebba527dfb85a4191"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-001.txt",
+          "path": "current-libs/wasmc-std/1.6.0/licenses/DEPENDENCY-NOTICES-001.txt",
           "bytes": 245760,
-          "sha256": "66302f6dd71da97391ab2270d29b10e67bdbac6d7eb782bed043c2ff596ec5cc"
+          "sha256": "bdccaa554b0a2d06e74ab08772db41a03011c467439532c70b2f27982ded43f0"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-002.txt",
+          "path": "current-libs/wasmc-std/1.6.0/licenses/DEPENDENCY-NOTICES-002.txt",
           "bytes": 245760,
-          "sha256": "0065cf38006c9a66a6c3ee9cbaf8db10422b1e5301d3c1d5132b7855e71f18ea"
+          "sha256": "6f9bdda0493c2d75be479d647686115154302f722235ea2296cdc5e91a158cd2"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-003.txt",
+          "path": "current-libs/wasmc-std/1.6.0/licenses/DEPENDENCY-NOTICES-003.txt",
           "bytes": 245760,
-          "sha256": "201dbac93dff17177b6379ee630b9658b4cec9cb9d46ce3982b3da87c4b740c8"
+          "sha256": "0bb4afbb65c0454246d595f0feb9f21aa12cfb4e716e67e78e5fb518ad191b25"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-004.txt",
-          "bytes": 245760,
-          "sha256": "c439e1a409b6f23d5797cec339403a0ffce97e9fcf2ae91d6a923c36d619bb76"
+          "path": "current-libs/wasmc-std/1.6.0/licenses/DEPENDENCY-NOTICES-004.txt",
+          "bytes": 208168,
+          "sha256": "a1662deed787c75b228e9d613bcd8feb8fb6c056b7ba6e112fbed31dfbbab3a7"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-005.txt",
-          "bytes": 245760,
-          "sha256": "04118f32afc6b2ce0fbfd559c56a78614016ab00167be2425c8c778fc7b064fe"
+          "path": "current-libs/wasmc-std/1.6.0/references/agent-delta.json",
+          "bytes": 24340,
+          "sha256": "cafd95dcdc293a8cc896e46569178c248942495483f8e6ad1449ae77c2661578"
         },
         {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-006.txt",
-          "bytes": 8357,
-          "sha256": "aa6000805f56d3c6009ffa09dbe224083cf2e63e2498e1939deefe6ca7c43d9a"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-007.txt",
-          "bytes": 245760,
-          "sha256": "a4025ef9e2abe37244837a4bdc06be037644d89ce608b293d8d17ceccffe7621"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-008.txt",
-          "bytes": 245760,
-          "sha256": "09845e889f8c9f1f6073baf61c1cb8fccae4c4e4d46dda4febab05a0a794342a"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-009.txt",
-          "bytes": 245760,
-          "sha256": "8153d28b0eb9ed0898144d14813a30ca9312de3814f9e2179e8296990bda1fd0"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-010.txt",
-          "bytes": 245760,
-          "sha256": "415ad8cf534e8fef2b9d6b786c05f2851c7755c24bf9e7663861dd1c6b0ede01"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-011.txt",
-          "bytes": 245760,
-          "sha256": "8e55ee49336bf879639f0780f6c0ebcebd76e26ecbff1d66ce257614fb593c62"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-012.txt",
-          "bytes": 245760,
-          "sha256": "449296953d5eb8073910997be1771d06264dbd658d82f44df6f7ab8e61ce66e6"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/licenses/DEPENDENCY-NOTICES-013.txt",
-          "bytes": 122305,
-          "sha256": "817894ec44c80b33180ad178d0b5c69a45df2cf9ef2f899df79123851f4ba26f"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/references/agent-delta.json",
-          "bytes": 21014,
-          "sha256": "a2b49fbb251122d13a31b1c0415d246c6a7f6bb3faf411aff2547f795ebaff9f"
-        },
-        {
-          "path": "current-libs/wasmc-std/1.5.2/typed-resource-plan.json",
-          "bytes": 36177,
-          "sha256": "bc8b6e77cb7da320bd761d97a6a7ed624067bcbc3801031c43b650ea2b63a1bc"
+          "path": "current-libs/wasmc-std/1.6.0/typed-resource-plan.json",
+          "bytes": 49978,
+          "sha256": "b132961bf60c07fa69da930821c3c8d3a87645330f9297e1e322bffe28a1e344"
         }
       ]
     },

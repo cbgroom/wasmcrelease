@@ -60,7 +60,6 @@ if (compiler.version === '0.0.35') {
   const next = structuredClone(q);
   const newerManifest = structuredClone(compiler);
   next.version = newerManifest.version = '0.0.36';
-  next.rejection_controls.result.actual_rejections = 6;
   const provider = newerManifest.artifacts.find(row => row.path === 'current/lib_core.wasm');
   provider.sha256 = hash('successor-provider-control');
   const manifestBytes = Buffer.from(JSON.stringify(newerManifest));

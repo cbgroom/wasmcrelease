@@ -1,18 +1,20 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildClosure} from './lib-route-closure.mjs';
-import {hash,verifyCurrentRelease,pinnedCurrentCatalog,currentProductPaths} from './current-lib-release-v3.mjs';
+import {hash,verifyCurrentRelease,currentProductPaths} from './current-lib-release-v3.mjs';
 import {verifyCurrentOverlayPinned} from './crypto-additive-overlay-v1.mjs';
+import {pinnedStdInstallCatalog,verifyStdReplacementOverlay} from './std-replacement-overlay.mjs';
 const root=new URL('../',import.meta.url).pathname;
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const catalogBytes=read('catalog/libs-current-v2.json');
-const {catalog,sha256:pin}=pinnedCurrentCatalog(catalogBytes);
-const overlay=['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(catalog.version),additive=['0.0.33','0.0.34','0.0.35'].includes(catalog.version),packages=additive?44:43;
+const {catalog,sha256:pin,replacingStd}=pinnedStdInstallCatalog(catalogBytes,read);
+const overlay=['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(catalog.version),additive=['0.0.33','0.0.34','0.0.35'].includes(catalog.version),packages=additive||replacingStd?44:43;
 const model=buildClosure();
 assert.equal(model.schema,'wasmc.lib-route-closure/v3');assert.equal(model.release_bindings.length,packages);
-assert.equal(model.search_index.api_routes,additive?326:overlay?289:277);assert.equal(model.search_index.entries,additive?370:overlay?332:320);
+assert.equal(model.search_index.api_routes,replacingStd?345:additive?326:overlay?289:277);
+assert.equal(model.search_index.entries,packages+model.search_index.api_routes);
 assert.deepEqual(model.candidate_extras,[]);assert.equal(model.claims.public_release_admission,false);
-const verifier=overlay?verifyCurrentOverlayPinned:verifyCurrentRelease;
+const verifier=replacingStd?verifyStdReplacementOverlay:overlay?verifyCurrentOverlayPinned:verifyCurrentRelease;
 const verify=(bytes=catalogBytes,p=pin,overrides=new Map(),paths=currentProductPaths(root))=>{
  const readFixture=name=>name==='catalog/libs-current-v2.json'?bytes:overrides.has(name)?overrides.get(name):read(name);
  return verifier(bytes,p,readFixture,paths);

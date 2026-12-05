@@ -42,6 +42,7 @@ try {
  mkdirSync(join(temp,'scripts'));mkdirSync(join(temp,'current'));
  copyFileSync(join(root,'scripts/compiler-source-diff-policy.mjs'),join(temp,'scripts/compiler-source-diff-policy.mjs'));
  copyFileSync(join(root,'scripts/compiler-delivery-integrity.mjs'),join(temp,'scripts/compiler-delivery-integrity.mjs'));
+ copyFileSync(join(root,'scripts/current-release-version.mjs'),join(temp,'scripts/current-release-version.mjs'));
  const source=readFileSync(join(root,'scripts/current-compiler-integrity.mjs'),'utf8');
  const marker='// Canonical admission and the earlier measured build retain separate identities.';
  assert.equal(source.split(marker).length,2,'integrity prelude boundary');

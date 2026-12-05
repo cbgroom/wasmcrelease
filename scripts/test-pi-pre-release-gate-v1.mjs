@@ -13,7 +13,8 @@ if(protocol.release_binding){
   const sha=value=>createHash('sha256').update(value).digest('hex');
   // The synthetic single-model control exercises the existing v0.0.30 policy.
   const fixtureVersion=Number(compiler.version.split('.')[2])>=31?'0.0.30':compiler.version;
-  protocol=bindReleaseProtocol({...protocol.release_binding,version:fixtureVersion,compiler_sha256:compiler.compiler.sha256,
+  const {std, ...historicalBinding} = protocol.release_binding;
+  protocol=bindReleaseProtocol({...historicalBinding,version:fixtureVersion,compiler_sha256:compiler.compiler.sha256,
     facade_sha256:sha(readFileSync(new URL('../current/wasmc.mjs',import.meta.url))),
     catalog_sha256:sha(readFileSync(new URL('../catalog/libs-current-v2.json',import.meta.url)))});
 }

@@ -7,10 +7,10 @@ metadata:
 
 # Library-first discovery
 
-Use the v0.0.35 product’s `catalog/libs-current-v2.json`, independently pinned
+Use the v0.0.36 product’s `catalog/libs-current-v2.json`, independently pinned
 below. It binds 44 complete current package Roots, including 17 native-source
 packages. LibSearch 0.6.0 executes lookup and paginated search over 44 package and
-326 API routes. A search result establishes discovery; channel authorities
+345 API routes. A search result establishes discovery; channel authorities
 establish release. Native-source delivery does not establish executable or
 physical-device support.
 
@@ -19,13 +19,13 @@ physical-device support.
 Run from the verified immutable product or tooling root:
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396 --limit 8
-node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 9ffc71c8e3e148fad4b5e7aaf72e2ed6d840c6692c4c5ad0227d1f9a4de02396 --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874 --limit 8
+node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874 --limit 8
 ```
 
 The first query returns identity
-`wasmc-std@1.5.2/base64#try-decode-standard` and WIT route
-`wasmc:std@1.5.2/base64#try-decode-standard`. The response has schema
+`wasmc-std@1.6.0/base64#try-decode-standard` and WIT route
+`wasmc:std@1.6.0/base64#try-decode-standard`. The response has schema
 `wasmc.public-current-lib-search/json-overlay-v1` and `result.tag=ok`; results are in
 `result.value`. Each hit contains identity, package_id, version, profile,
 source_path, wit_route and exact delivery pins. Read the corresponding catalog
@@ -54,11 +54,11 @@ bounded glue. Search does not choose versions or grant semver fallback.
    Use the documented current commands; immutable older catalogs are historical
    authorities for their own artifacts.
 3. Check the Root's delivery kind, runtime profile and every actual import.
-   Std 1.5.2 Core uses the pinned CoreLib provider (ABI namespace 4.9.0). Installation supplies no
+   Std 1.6.0 Core uses the pinned CoreLib provider (ABI namespace 4.9.0). Installation supplies no
    Host permission. Core, Component, native-source and device evidence differ.
 4. For Base64 run [the actual behavior oracle](../../examples/base64/run.mjs).
    It checks encode/decode, invalid input and explicit resource cleanup on the
-   pinned Std 1.5.2 and CoreLib bytes. Its default invocation uses the packaged Root
+   pinned Std 1.6.0 and CoreLib bytes. Its default invocation uses the packaged Root
    and reports `installed_root_verified=false`; it proves no installation.
    The documented `--installed` form verifies the actual installed directory
    separately. Report the exact package and WIT APIs, resolver verification and

@@ -1,0 +1,48 @@
+{
+  "schema": "wasmc.compiler-source-build/v1",
+  "Source": "c71f525478ba2c02bf3b743bb0088826d2f046be",
+  "tree": "fb112a4f0c50693d4516f8bcda2845016edc6955",
+  "method": "Maintainer build from the exact clean and read-back canonical Source merge using the existing warm cache.",
+  "target": "wasm32-unknown-unknown",
+  "command_projection": {
+    "argv": [
+      "cargo",
+      "+stable",
+      "build",
+      "--locked",
+      "--offline",
+      "--release",
+      "--target",
+      "wasm32-unknown-unknown",
+      "--manifest-path",
+      "crates/wasmc_wasm_cdylib/Cargo.toml"
+    ],
+    "environment": {
+      "WASMC_SDK_PROFILE": "checked-chunk-transfer-v1",
+      "CARGO_TARGET_DIR": "<isolated warm cache>",
+      "RUSTC_WRAPPER": "",
+      "RUSTFLAGS": "--remap-path-prefix=<checkout>=/wasmc-src --remap-path-prefix=<cargo>=/cargo --remap-path-prefix=<rustup>=/rustup"
+    }
+  },
+  "rustc_vV": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "cargo_vV": "cargo 1.99.1 (5f94df478 2026-08-27)\nrelease: 1.99.1\ncommit-hash: 5f94df4789f005f9a352888e8355ffc645b7ed0e\ncommit-date: 2026-08-27\nhost: aarch64-apple-darwin\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.7.1 (sys:0.4.90+curl-8.21.0 system ssl:(SecureTransport) LibreSSL/3.3.6)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Mac OS 26.6.2 [64-bit]",
+  "source_clean_at_build": true,
+  "tracked_build_inputs_clean": true,
+  "tracked_source_and_git_before_after_equal": true,
+  "tracked_source_input_count": 123,
+  "input_manifest_sha256": "c69fecb75c675f5bc2fb3faaab365a39e7e50f22000e0ca1df356fddba207929",
+  "compiled_local_crates": [
+    "wasmc",
+    "wasmc_wasm",
+    "wasmc_wasm_cdylib"
+  ],
+  "warm_build_log_sha256": "ba432e1e6d510d4b87e391413f79599a4aa08f179ce519a5f32a2a990074ba7e",
+  "lock_sha256": "8308ac2c488f1b843a8d991cd69b3922c78c1a74454bd5081961e7d6e7045ba8",
+  "operative_Cargo_lock_path": "crates/wasmc_wasm_cdylib/Cargo.lock",
+  "compiler_sha256": "edb7589a5100b56a43e32e96150ce322872da5fec9a9aab4b1beb67455b2c12f",
+  "compiler_bytes": 2051979,
+  "exit": 0,
+  "private_implementation_source_included": false,
+  "canonical_source_integrated": true,
+  "formal_release": false
+}

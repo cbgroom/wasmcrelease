@@ -18,6 +18,7 @@ export const currentImportDemandQualificationScript = version => patch(version) 
 export const requiresIfBranchScopeQualification = version => patch(version) >= 25;
 export const requiresUnusedHostImportsQualification = version => patch(version) >= 26;
 export const requiresCheckedChunkQualification = version => patch(version) >= 27;
+export const requiresCheckedChunkAdmission = version => patch(version) >= 31;
 export const requiresUnitResultMatchQualification = version => patch(version) >= 28;
 export const requiresCanonicalCheckedResultsQualification = version => patch(version) >= 29;
 export const currentCheckedQualificationScript = version => patch(version) >= 31 ? 'scripts/test-canonical-checked-results-v031.mjs' : 'scripts/test-canonical-checked-results.mjs';
@@ -25,6 +26,12 @@ export const requiresStringStorageQualification = version => patch(version) >= 3
 export const currentStringQualificationScript = version => patch(version) >= 31 ? 'scripts/test-current-string-support-v031.mjs' : 'scripts/test-current-string-support.mjs';
 export const usesManifestCoreLibQualification = version => patch(version) >= 36;
 export const managedCoreLibAbi = 'wasmc:lib/wasmc.lib_managed_object_heap@4.9.0';
+
+export function compilerDeliveryReceiptPath(version) {
+  const releasePatch = patch(version);
+  if (releasePatch < 34) return null;
+  return `current/compiler-delivery-v0${releasePatch === 35 ? 34 : releasePatch}.json`;
+}
 
 export function compilerQualificationCoreLib(manifest) {
   const artifacts = manifest.artifacts.filter(row => row.path === 'current/lib_core.wasm');
@@ -73,7 +80,7 @@ export function assertCompilerQualification(q, version, compilerSha256, manifest
   assert.deepEqual([...new Set(q.runs.map(r => r.engine))].sort(), ['bun', 'deno', 'node']);
   assert.equal(q.rejection_controls.exit_code, 0);
   assert.equal(q.rejection_controls.result.accepted, true);
-  assert.equal(q.rejection_controls.result.actual_rejections, ['0.0.34','0.0.35'].includes(version) ? 7 : 6);
+  assert.equal(q.rejection_controls.result.actual_rejections, compilerDeliveryReceiptPath(version) ? 7 : 6);
   assert.equal(q.rejection_controls.result.restored, true);
   for (const engine of ['node', 'bun', 'deno']) {
     const runs = q.runs.filter(r => r.engine === engine);

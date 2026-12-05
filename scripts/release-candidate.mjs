@@ -1,6 +1,6 @@
 // Offline product-identity gate. This does not publish, sign or grant authority.
 import assert from 'node:assert/strict';
-import {currentCompatibilityPath,requiresPrivateHelperQualification,requiresIfBranchScopeQualification,requiresCheckedChunkQualification} from './current-release-version.mjs';
+import {compilerDeliveryReceiptPath,currentCompatibilityPath,requiresPrivateHelperQualification,requiresIfBranchScopeQualification,requiresCheckedChunkQualification,requiresCheckedChunkAdmission} from './current-release-version.mjs';
 import {loadBoundProtocol} from './fresh-agent-learning-v1.mjs';
 import {readFileSync,writeFileSync,readdirSync,lstatSync,mkdtempSync,rmSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -477,12 +477,12 @@ export const currentV3ProductInputs=Object.freeze([
 ]);
 export function currentV3ProductInputsForVersion(version){
   return [...currentV3ProductInputs,currentCompatibilityPath(version),
-    ...(['0.0.34','0.0.35'].includes(version)?['scripts/prepare-compiler-delivery.mjs','scripts/compiler-delivery-integrity.mjs','scripts/test-compiler-delivery.mjs','docs/RELEASE_V034.md']:[]),
+    ...(compilerDeliveryReceiptPath(version)?['scripts/prepare-compiler-delivery.mjs','scripts/compiler-delivery-integrity.mjs','scripts/test-compiler-delivery.mjs','docs/RELEASE_V034.md']:[]),
     ...(version==='0.0.35'?['libspec/discovery-hints.json','scripts/test-glue-lib-discovery.mjs','scripts/test-memory-browser-sdk.mjs']:[]),
     ...(Number(version.split('.')[2])>=30?['scripts/ci-rust-search-recovery.mjs','admission/string-storage-v030.json','admission/string-text-v030/options-v2.json','admission/string-text-v030/previous-cohort-v1.json']:[]),
     ...(usesSuccessorCompilerCarrier(version)?['scripts/test-current-compiler-byte-boundary-v031.mjs','scripts/materialize-canonical-host-v031.mjs','scripts/test-canonical-host-capacity-v031.mjs']:[]),
     ...(Number(version.split('.')[2])>=31?['scripts/current-normal-core-sdk-quota-check.mjs','scripts/test-current-normal-core-sdk-quota-check.mjs','scripts/update-current-corelib.mjs','scripts/corelib-abi.mjs','scripts/test-current-string-support-v031.mjs','scripts/test-canonical-checked-results-v031.mjs','scripts/test-canonical-host-sdk-v031.mjs','scripts/test-canonical-host-import-demand-v031.mjs','scripts/mixed-current-product-v1.mjs','scripts/project-frozen-search-index-v1.mjs']:[]),
-    ...(['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(version)?['scripts/test-checked-chunk-admission-v031.mjs']:[]),
+    ...(requiresCheckedChunkAdmission(version)?['scripts/test-checked-chunk-admission-v031.mjs']:[]),
     ...(requiresCheckedChunkQualification(version)?['admission/checked-chunk-v0'+version.split('.')[2]+'.json']:[]),
     ...(Number(version.split('.')[2])>=28?['scripts/test-unit-result-match.mjs']:[]),
     ...(Number(version.split('.')[2])>=29?['scripts/test-canonical-checked-results.mjs']:[]),
@@ -599,7 +599,7 @@ export function currentCandidateClosure(candidate,read){
   if(compiler.schema!=='wasmc.current-compiler/v2'||compiler.version!==candidate.version||
      compiler.source_commit!==candidate.compiler_source_authority||compiler.source_branch!=='master')
     throw Error('canonical compiler source/version authority drift');
-  if(['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(candidate.version))
+  if(requiresCheckedChunkAdmission(candidate.version))
     validateCheckedChunkAdmission(JSON.parse(exact('admission/checked-chunk-v0'+candidate.version.split('.')[2]+'.json')),compiler,exact);
   const compatibility=JSON.parse(exact(currentCompatibilityPath(candidate.version)));
   assert.equal(compatibility.schema,'wasmc.core-compatibility/v1');assert.equal(compatibility.candidate_version,candidate.version);
@@ -610,13 +610,16 @@ export function currentCandidateClosure(candidate,read){
   }
   const raw=exact('current/wasmc_compiler.wasm');
   validateCurrentCompilerBytes(raw,compiler.compiler,candidate.version);
-  if(['0.0.34','0.0.35'].includes(candidate.version)){
-    const custody=JSON.parse(exact('current/source-build-custody-v034.json'));
-    assert.equal(hash(exact('current/source-build-custody-v034.json')),compiler.source_build_receipt_sha256);
+  const deliveryPath=compilerDeliveryReceiptPath(candidate.version);
+  if(deliveryPath){
+    const custodyPath='current/source-build-custody-v0'+candidate.version.split('.')[2]+'.json';
+    const custodyBytes=exact(custodyPath),custody=JSON.parse(custodyBytes);
+    assert.equal(hash(custodyBytes),compiler.source_build_receipt_sha256);
     const previous=JSON.parse(exact(custody.actual_build_receipt.path));
     assert.equal(hash(exact(custody.actual_build_receipt.path)),custody.actual_build_receipt.sha256);
+    assert.equal(custody.postprocessing.path,deliveryPath);
     assert.equal(hash(exact(custody.postprocessing.path)),custody.postprocessing.sha256);
-    verifyCompilerDelivery(exact,{bytes:previous.compiler_bytes,sha256:previous.compiler_sha256},compiler.compiler);
+    verifyCompilerDelivery(exact,{bytes:previous.compiler_bytes,sha256:previous.compiler_sha256},compiler.compiler,deliveryPath);
   }
   const binaries=[],embeddings=[];
   for(const [path]of rows){

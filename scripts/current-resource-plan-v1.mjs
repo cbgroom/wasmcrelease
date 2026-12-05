@@ -27,7 +27,8 @@ export function verifyCurrentResourcePlan({manifest,planBytes,witBytes,coreBytes
   assert.deepEqual(sorted(mapped),sorted(routes.routes.keys()),'selected WIT and resource plan routes');
   const core=new WebAssembly.Module(coreBytes),exports=WebAssembly.Module.exports(core),imports=WebAssembly.Module.imports(core);
   assert.deepEqual(exports.map(({name,kind})=>({name,kind})),abi.exports.map(({name,kind})=>({name,kind})));
-  assert.deepEqual(imports,abi.imports.map(({module,name,kind})=>({module,name,kind})));
+  const importIdentity=({module,name,kind})=>({module,name,kind});
+  assert.deepEqual(imports.map(importIdentity),abi.imports.map(importIdentity));
   assert.equal(abi.artifact_sha256,sha(coreBytes));
   for(const b of [...plan.bindings,...plan.lifecycles]){
     const e=abi.exports.find(x=>x.name===b.core_binding);assert.ok(e&&e.kind==='function','resource Core binding exists');

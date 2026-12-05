@@ -15,6 +15,7 @@ async function fixture(schema,actual=false){
   const root=join(temporary,String(count++));
   for(const dir of ['scripts','catalog','admission','channels/candidates','current'])mkdirSync(join(root,dir),{recursive:true});
   copyFileSync(join(sourceRoot,'scripts/ci-suite.mjs'),join(root,'scripts/ci-suite.mjs'));
+  copyFileSync(join(sourceRoot,'scripts/current-release-version.mjs'),join(root,'scripts/current-release-version.mjs'));
   let cohort,catalog;
   if(actual){
     catalog=readFileSync(join(sourceRoot,'catalog/libs-current-v2.json'));
@@ -50,6 +51,10 @@ try{
       assert.equal(cases.some(c=>c.id==='json-derived-ci-routing'),schema==='wasmc.json-derived-overlay-cohort/v1');
       assert.equal(cases.some(c=>c.id==='std-replacement-ci-routing'),replacingStd);
       assert.equal(cases.some(c=>c.id==='compiler-optimized-gzip-delivery'),replacingStd);
+      if(replacingStd) {
+        assert.deepEqual(cases.find(c=>c.id==='compiler-optimized-gzip-delivery').args.slice(1),['current','compiler-delivery-v036.json']);
+        assert(cases.some(c=>c.id==='checked-chunk-admission-contract'));
+      }
     }
     x.candidate.current_catalog.sha256='0'.repeat(64);writeFileSync(x.candidatePath,json(x.candidate));
     assert.throws(()=>x.mod.suiteCases('candidate','node'),/candidate catalog identity drift/);

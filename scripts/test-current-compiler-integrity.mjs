@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { compilerDeliveryReceiptPath } from './current-release-version.mjs';
 // Run only in a disposable, source-free archive (no Git metadata).
 const root=fileURLToPath(new URL('../',import.meta.url));
 assert.equal(existsSync(root+'.git'),false,'negative controls require disposable archive');
@@ -20,7 +21,7 @@ function mutate(path,change) {
   assert.equal(check().status,0,`restore: ${path}`);
 }
 mutate('current/wasmc_compiler.wasm',b=>Buffer.concat([b,Buffer.from([0])]));
-if(['0.0.34','0.0.35'].includes(version))mutate('current/wasmc_compiler.wasm.gz',b=>b.subarray(0,b.length-1));
+if(compilerDeliveryReceiptPath(version))mutate('current/wasmc_compiler.wasm.gz',b=>b.subarray(0,b.length-1));
 mutate('current/compiler-release.json',b=>{
   const m=JSON.parse(b);m.compiler.sha256='0'.repeat(64);return JSON.stringify(m);
 });
