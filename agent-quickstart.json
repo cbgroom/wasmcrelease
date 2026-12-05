@@ -39,7 +39,7 @@
       ],
       "required_additional_reads": [],
       "final_answer_policy": "After agent-release-orientation.json passes its named check, report four fields and stop: the immutable tag, AGENTS.md as entrypoint, agent-release-orientation.json as authority, and the compiler path with its complete compiler.sha256. This check is sufficient even when the question asks what to verify before compiling. Run no second check and read no compiler inventory when it passes. A build source commit is provenance; its value is not needed to pin the public tag.",
-      "lifecycle_status": "dev-candidate"
+      "lifecycle_status": "main-candidate"
     },
     "release-lib-route-readiness": {
       "authority_file": "release-lib-route-readiness.json",
@@ -59,19 +59,19 @@
         "identity": "wasmc:lib-search@0.6.0",
         "states": {
           "qualified": true,
-          "admitted": false,
+          "admitted": true,
           "included_in_product": true,
           "qualified_before_freeze": true,
           "admitted_before_freeze": false
         },
         "api_routes": 3,
-        "lifecycle_status": "dev-candidate"
+        "lifecycle_status": "main-candidate"
       },
       "lifecycle_authority": {
         "current_release": "release.json",
         "stages": "channels/dev.json, channels/main.json, channels/prod.json",
         "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-        "status": "dev-candidate"
+        "status": "main-candidate"
       },
       "valid_resolution_count": 1,
       "only_valid_closure": "Verify all 44 Roots, 326 API routes and 370 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -162,7 +162,7 @@
         "ordinary_source_u64": "supported",
         "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
         "compiler_source_authority": "c71f525478ba2c02bf3b743bb0088826d2f046be",
-        "lifecycle_status": "dev-candidate",
+        "lifecycle_status": "main-candidate",
         "released": false
       },
       "u32": "included in the v0.0.36 product compiler; no repair was required",
@@ -267,7 +267,7 @@
       "catalog_snapshot_carried_forward": false,
       "states": {
         "qualified": true,
-        "admitted": false,
+        "admitted": true,
         "released": false,
         "discoverable": false,
         "installable": false
@@ -335,7 +335,7 @@
         "lifecycle_authority": "release.json and channels/prod.json",
         "released": false
       },
-      "lifecycle_status": "dev-candidate"
+      "lifecycle_status": "main-candidate"
     },
     "host-authority-boundary": {
       "decision": "Inspect every generated import before instantiation and compare module, name, kind and signature with an application-owned exact allowlist.",
@@ -417,9 +417,9 @@
       "rule": "The pinned producer refreshed Std and the catalog retained 43 qualified predecessor Roots."
     },
     "lifecycle": {
-      "status": "dev-candidate",
+      "status": "main-candidate",
       "authority": "release.json and channels/prod.json",
-      "rule": "This candidate uses the development channel. The prod channel identifies the current release."
+      "rule": "This candidate uses the main channel. The prod channel identifies the current release."
     }
   }
 }
