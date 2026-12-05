@@ -19,6 +19,10 @@ try{
     if(cohortBytes.length!==catalog.cohort.bytes||hash(cohortBytes)!==catalog.cohort.sha256)throw Error('cohort identity mismatch');
     const schema=JSON.parse(cohortBytes).schema;
     if(schema==='wasmc.public-current-refresh-cohort/v2')return {verify:verifyCurrentReleaseV4,search:searchCurrentReleaseV4};
+    if(schema==='wasmc.std-replacement-overlay-cohort/v1'){
+      const {verifyStdReplacementOverlay,searchStdReplacementOverlay}=await import('./std-replacement-overlay.mjs');
+      return {verify:verifyStdReplacementOverlay,search:searchStdReplacementOverlay};
+    }
     if(schema==='wasmc.crypto-additive-overlay-cohort/v1'){
       const {verifyCryptoAdditiveOverlayPinned,searchCryptoAdditiveOverlay}=await import('./crypto-additive-overlay-v1.mjs');
       return {verify:verifyCryptoAdditiveOverlayPinned,search:searchCryptoAdditiveOverlay};

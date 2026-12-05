@@ -6,14 +6,15 @@ import { fileURLToPath } from 'node:url';
 import {
   checkedCurrentCatalog, currentProductPaths, currentProductReader, hash, pinnedCurrentCatalog, resolveCurrentPackage,
 } from './current-lib-release-v3.mjs';
-import { verifyCurrentResourcePlan } from './current-resource-plan-v1.mjs';
 import { generatedLib } from './generated-lib-v2.mjs';
 import { digest, verifyRoot } from './lib-refresh-cache-v2.mjs';
 import { prepareStdReleaseIndex } from './prepare-std-release-index.mjs';
+import {
+  priorStdProviderSha, stdReplacementPaths, stdReplacementSchema, verifyStdReplacementOverlay, verifyStdRootBinding,
+} from './std-replacement-overlay.mjs';
 
 const std = 'wasmc-std';
 const catalogPath = 'catalog/libs-current-v2.json';
-const cohortPath = 'admission/std-replacement-cohort-v1.json';
 const pin = (path, bytes) => ({ path, bytes: bytes.length, sha256: hash(bytes) });
 const jsonBytes = value => Buffer.from(JSON.stringify(value, null, 2) + '\n');
 
@@ -21,25 +22,7 @@ export async function inspectStdInstallRoot({ root, project, version, providerBy
   const { manifest, files, manifest_sha256: manifestSha } = await verifyRoot(root, std, version, 'resource', true);
   const read = currentProductReader(root);
   const source = currentProductReader(project);
-  const providerProof = verifyCurrentResourcePlan({
-    manifest,
-    coreBytes: read(manifest.artifact.path),
-    planBytes: read(manifest.typed_resource_plan.path),
-    witBytes: read(manifest.wit.path),
-    abi: JSON.parse(read(manifest.core_abi.path)),
-    providerBytes,
-  });
-  assert.equal(manifest.bindings.rust_core.functions, providerProof.routes);
-  assert.equal(manifest.bindings.rust_component.functions, providerProof.routes);
-  assert.equal(manifest.bindings.rust_core.artifact_sha256, manifest.artifact.sha256);
-  assert.equal(manifest.bindings.rust_component.artifact_sha256, manifest.artifact.sha256);
-  assert.equal(manifest.bindings.rust_component.component_sha256, manifest.component.sha256);
-  for (const binding of Object.values(manifest.bindings)) {
-    assert.equal(binding.wit_sha256, manifest.wit.sha256);
-    assert.match(read(binding.cargo_toml.path).toString('utf8'), /^edition\s*=\s*"2024"\s*$/m,
-      'generated Std SDK must use Rust 2024');
-  }
-  assert.equal(manifest.license?.files?.[0]?.sha256, hash(source('LICENSE')), 'Std release license must match the project');
+  verifyStdRootBinding({ manifest, read, providerBytes, licenseBytes: source('LICENSE') });
 
   const path = 'current-libs/' + std + '/' + version;
   const spec = 'libspec/' + std + '/lib.json', wit = 'libspec/' + std + '/lib.wit';
@@ -84,10 +67,10 @@ export async function prepareStdInstallCatalog({
   resolveCurrentPackage(oldBytes, priorSha, priorStd, readPrior);
   const priorPlan = JSON.parse(readPrior(priorStd.root + '/typed-resource-plan.json'));
   const priorProvider = readPrior('current/lib_core.wasm');
-  const priorProviderSha = priorPlan.input.package.dependencies[0].artifact_sha256;
-  assert.equal(hash(priorProvider), priorProviderSha, 'retained Std CoreLib dependency');
+  assert.equal(priorPlan.input.package.dependencies[0].artifact_sha256, priorStdProviderSha);
+  assert.equal(hash(priorProvider), priorStdProviderSha, 'retained Std CoreLib dependency');
   const cohortBytes = jsonBytes({
-    schema: 'wasmc.std-replacement-overlay-cohort/v1',
+    schema: stdReplacementSchema,
     predecessor_catalog_sha256: priorSha,
     replaced: {
       id: std, version: row.version, manifest_sha256: row.manifest_sha256,
@@ -98,7 +81,7 @@ export async function prepareStdInstallCatalog({
   });
   const catalogBytes = jsonBytes({
     ...prior, version, package_authority_commit: artifactCommit,
-    index: pin(prior.index.path, index.bytes), cohort: pin(cohortPath, cohortBytes),
+    index: pin(prior.index.path, index.bytes), cohort: pin(stdReplacementPaths.cohort, cohortBytes),
     packages: prior.packages.map(old => old.id === std ? row : old),
   });
   const catalogSha = hash(catalogBytes);
@@ -106,11 +89,11 @@ export async function prepareStdInstallCatalog({
   const registry = readPrior(prior.registry.path);
   assert.deepEqual(pin(prior.registry.path, registry), prior.registry);
   const files = new Map([
-    [catalogPath, catalogBytes], [catalog.index.path, index.bytes], [cohortPath, cohortBytes],
-    [prior.registry.path, registry], ['admission/std-predecessor-catalog-v035.json', oldBytes],
-    ['admission/std-predecessor-index-v035.json', readPrior(prior.index.path)],
+    [catalogPath, catalogBytes], [catalog.index.path, index.bytes], [stdReplacementPaths.cohort, cohortBytes],
+    [prior.registry.path, registry], [stdReplacementPaths.priorCatalog, oldBytes],
+    [stdReplacementPaths.priorIndex, readPrior(prior.index.path)], ['LICENSE', readProject('LICENSE')],
     ['current/lib_core.wasm', providerBytes],
-    ['current/corelib/' + priorProviderSha + '.wasm', priorProvider],
+    [stdReplacementPaths.priorProvider, priorProvider],
   ]);
   for (const entry of catalog.packages) {
     const readRoot = entry.id === std ? path => readStd(path.slice(entry.root.length + 1)) : readPrior;
@@ -124,6 +107,8 @@ export async function prepareStdInstallCatalog({
     resolveCurrentPackage(catalogBytes, catalogSha, entry, path => files.get(path));
   }
 
+  verifyStdReplacementOverlay(catalogBytes, catalogSha, path => files.get(path),
+    catalog.packages.flatMap(entry => entry.files.map(file => file.path)));
   await mkdir(out);
   for (const [path, bytes] of files) {
     const destination = join(out, path);
@@ -131,14 +116,13 @@ export async function prepareStdInstallCatalog({
     await writeFile(destination, bytes, { flag: 'wx' });
   }
   const reread = currentProductReader(out);
-  assert.deepEqual(currentProductPaths(out), catalog.packages.flatMap(entry => entry.files.map(file => file.path)).sort());
-  for (const entry of catalog.packages) resolveCurrentPackage(reread(catalogPath), catalogSha, entry, reread);
+  const closure = verifyStdReplacementOverlay(reread(catalogPath), catalogSha, reread, currentProductPaths(out));
   const lock = resolveCurrentPackage(reread(catalogPath), catalogSha, row, reread);
   const lockBytes = jsonBytes(lock);
   await writeFile(join(out, 'std-install-lock.json'), lockBytes, { flag: 'wx' });
   return { catalog_sha256: catalogSha, index_sha256: index.receipt.index_sha256,
     lock_sha256: hash(lockBytes), retained_packages: catalog.packages.length - 1, artifact_commit: artifactCommit,
-    artifact_commit_remote_readback_required: true, formal_release: false };
+    closure, artifact_commit_remote_readback_required: true, formal_release: false };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

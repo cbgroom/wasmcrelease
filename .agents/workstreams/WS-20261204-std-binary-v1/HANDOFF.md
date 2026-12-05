@@ -285,3 +285,21 @@ from all 26 files and its exact CoreLib. The actual 1.6.0 archive's
 Component-only Root, a wrong provider, and an unrelated successful
 refresh are rejected. The complete successor assembly is pending the
 generated Core SDK and a successful scoped refresh receipt.
+
+## Public catalog verification
+
+The Std replacement cohort now dispatches through the normal
+`wasmc-lib.mjs search`, `wasmc-lib.mjs resolve` and pinned
+`validate-libs.mjs --product` entrypoints. The verifier reopens the prior
+catalog and index at their v0.0.35 pins, checks every retained Root and
+authoring pin, verifies both generated Std SDKs against the selected
+WIT, typed plan and CoreLib, and reruns the published LibSearch Core.
+The assembly invokes the same verifier before emitting the staged lock.
+
+The frozen v0.0.35 product passed verification, bound Std search and
+resolution of all 26 Std files under the updated tools. In the new
+cohort, all three public routes rejected the actual Component-only
+Std 1.6.0 package staged as a negative fixture. Independently repinning
+an altered retained row, changing a retained JSON artifact, or adding
+an unlisted Root path also failed. No successful complete successor
+closure is recorded.
