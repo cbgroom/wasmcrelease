@@ -249,3 +249,22 @@ Resume with the generated Core SDK under the serial Source claim, then use
 the resolved scoped inputs to generate a complete Root and bind it to a
 successor catalog. Run the normal qualification and public readback on
 the complete candidate.
+
+## Std successor discovery index
+
+`scripts/prepare-std-release-index.mjs BASELINE PROJECT OUTPUT` projects the
+Std row from the scoped project's WIT through the normal index generator.
+It preserves the other 43 v0.0.35 package records and binds the projected
+Std provenance to its scoped Rust policy and Cargo lock. The 73 prior
+public API signatures match. The projected row adds 19 byte API routes.
+
+The published LibSearch Core opened the 389-entry preview and passed
+snapshot, exact lookup and full pagination. Node, Bun and Deno produced
+identical index bytes. Std is unbound in this preview and is excluded by a
+bound-only query. A receipt for an unrelated successful refresh and a
+changed `bytes#byte-at` return signature were rejected without output.
+
+After the scoped producer succeeds, append `RUN_ROOT RECEIPT_SHA256
+PRODUCER_SHA256` to bind the new index to that exact verified resource
+Root through the existing Refresh V2 receipt verifier. Use that result
+with the complete installed Std Root and verified release candidate.
