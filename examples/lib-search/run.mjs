@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
-import {currentProductReader,pinnedCurrentCatalog} from '../../scripts/current-lib-release-v3.mjs';
+import {checkedCurrentCatalog,currentProductReader} from '../../scripts/current-lib-release-v3.mjs';
 import {CurrentSearchCaller} from '../../scripts/current-lib-search-v3.mjs';
 import {buildClosure} from '../../scripts/lib-route-closure.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)),read=currentProductReader(root);
 const closure=buildClosure();
-const {catalog}=pinnedCurrentCatalog(read(closure.catalog.path));
+const catalog=checkedCurrentCatalog(read(closure.catalog.path),closure.catalog.sha256);
 const selected=catalog.packages.find(r=>r.id==='wasmc-lib-search');
 const caller=new CurrentSearchCaller(read(catalog.index.path),read(selected.root+'/artifact.wasm'),read(selected.root+'/core-abi.json'));
 const query={text:'base64',package_id:'wasmc-std',profile:null,bound_only:true};

@@ -14,8 +14,8 @@ if(args.length){
 const read=currentProductReader(root),catalogBytes=read('catalog/libs-current-v2.json'),catalog=JSON.parse(catalogBytes),cohort=JSON.parse(read(catalog.cohort.path));
 let closure;
 if(cohort.schema==='wasmc.std-replacement-overlay-cohort/v1'){
-  const {verifyStdReplacementOverlay}=await import('./std-replacement-overlay.mjs');
-  closure=verifyStdReplacementOverlay(catalogBytes,expected??pinnedCurrentCatalog(catalogBytes).sha256,read,currentProductPaths(root));
+  const {pinnedStdCandidateCatalog,verifyStdReplacementOverlay}=await import('./std-replacement-overlay.mjs');
+  closure=verifyStdReplacementOverlay(catalogBytes,expected??pinnedStdCandidateCatalog(catalogBytes,read).sha256,read,currentProductPaths(root));
 }else if(expected){
   assert.equal(cohort.schema,'wasmc.public-current-composition-cohort/v1','candidate composition required');
   const assembly=JSON.parse(read('admission/current-composition-assembly-v1.json'));

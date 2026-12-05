@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseCatalog } from './lib-catalog.mjs';
 import {verifyCurrentRelease,currentProductReader,currentProductPaths,pinnedCurrentCatalog} from './current-lib-release-v3.mjs';
 import {verifyCurrentOverlayPinned} from './crypto-additive-overlay-v1.mjs';
+import {pinnedStdCandidateCatalog,stdReplacementSchema,verifyStdReplacementOverlay} from './std-replacement-overlay.mjs';
 import {witModel,selectedWitRoutes} from './current-wit-routes-v3.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -167,12 +168,15 @@ export function buildClosure() {
   const catalogPath='catalog/libs-current-v2.json';
   const catalogBytes=read(catalogPath),catalog=JSON.parse(catalogBytes);
   const readProduct=currentProductReader(root),paths=currentProductPaths(root);
+  const replacingStd=json(catalog.cohort.path).schema===stdReplacementSchema;
   const overlay=['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(catalog.version);
-  const admissionPath=overlay?catalog.cohort.path:'admission/current-product-v3.json';
-  const pin=overlay?pinnedCurrentCatalog(catalogBytes).sha256:json(admissionPath).catalog_sha256;
+  const candidate=replacingStd?pinnedStdCandidateCatalog(catalogBytes,readProduct):null;
+  const admissionPath=candidate?.path??(overlay?catalog.cohort.path:'admission/current-product-v3.json');
+  const pin=candidate?.sha256??(overlay?pinnedCurrentCatalog(catalogBytes).sha256:json(admissionPath).catalog_sha256);
   let closure;
-  if(overlay){
-    const verified=verifyCurrentOverlayPinned(catalogBytes,pin,readProduct,paths);
+  if(overlay||replacingStd){
+    const verifier=replacingStd?verifyStdReplacementOverlay:verifyCurrentOverlayPinned;
+    const verified=verifier(catalogBytes,pin,readProduct,paths);
     closure={package_routes:verified.packages,entries:verified.index_entries,
       api_routes:verified.index_entries-verified.packages};
   }else{

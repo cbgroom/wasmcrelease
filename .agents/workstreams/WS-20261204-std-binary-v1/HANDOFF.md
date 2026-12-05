@@ -323,6 +323,23 @@ rejected. The offline candidate Source receipt check rejected missing
 custody and a changed producer SHA256. A complete Std successor candidate
 still requires the successful dual-SDK refresh.
 
+## Public CI routing
+
+The candidate and integrity suites select a Std replacement's product
+and declared-notice checks from the exact candidate catalog pin. They
+also retain the optimized compiler gzip delivery check. Catalog
+validation, licence policy and the route-closure/LibSearch example can
+read the same candidate pin for the Std replacement cohort. Existing
+published catalogs retain their fixed pins and checks.
+
+The updated tools passed the frozen v0.0.35 product reopen, notice
+reopen, full licence scan, route closure and actual LibSearch example.
+The Std product and notice lanes rejected the real Component-only
+package. Four routing fixtures exercised the legacy, JSON overlay,
+derived JSON and Std replacement cases. Both Std CI families reject
+candidate catalog drift. This verifies routing and failure handling;
+a successful new full CI matrix remains pending.
+
 ## Compiler qualification and CoreLib identities
 
 The successor managed-App qualification reads the default CoreLib pin

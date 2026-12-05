@@ -11,12 +11,15 @@ function currentProductControls() {
   const cohort=readFileSync(join(root,catalog.cohort.path));
   if(cohort.length!==catalog.cohort.bytes||createHash('sha256').update(cohort).digest('hex')!==catalog.cohort.sha256)throw Error('CI current cohort identity drift');
   const schema=JSON.parse(cohort).schema;
-  if(['wasmc.json-overlay-cohort/v1','wasmc.json-derived-overlay-cohort/v1','wasmc.crypto-additive-overlay-cohort/v1'].includes(schema)){
-    if(!/^\d+\.\d+\.\d+$/.test(catalog.version??''))throw Error('CI JSON overlay version rejected');
+  const stdReplacement=schema==='wasmc.std-replacement-overlay-cohort/v1';
+  if(stdReplacement||['wasmc.json-overlay-cohort/v1','wasmc.json-derived-overlay-cohort/v1','wasmc.crypto-additive-overlay-cohort/v1'].includes(schema)){
+    if(!/^\d+\.\d+\.\d+$/.test(catalog.version??''))throw Error('CI overlay version rejected');
     const candidate=JSON.parse(readFileSync(join(root,`channels/candidates/${catalog.version}.json`)));
     const digest=createHash('sha256').update(catalogBytes).digest('hex');
-    if(candidate.schema!=='wasmc.release-product-candidate/v3'||candidate.version!==catalog.version||candidate.current_catalog?.path!=='catalog/libs-current-v2.json'||candidate.current_catalog.sha256!==digest)throw Error('CI JSON overlay candidate catalog identity drift');
-    return {product:'scripts/test-json-overlay-product-ci-v1.mjs',license:'scripts/test-json-overlay-product-ci-v1.mjs',catalog:digest,jsonOverlay:true,jsonDerived:schema==='wasmc.json-derived-overlay-cohort/v1',cryptoAdditive:schema==='wasmc.crypto-additive-overlay-cohort/v1'};
+    if(candidate.schema!=='wasmc.release-product-candidate/v3'||candidate.version!==catalog.version||candidate.current_catalog?.path!=='catalog/libs-current-v2.json'||candidate.current_catalog.sha256!==digest)throw Error('CI overlay candidate catalog identity drift');
+    return {product:'scripts/test-json-overlay-product-ci-v1.mjs',license:'scripts/test-json-overlay-product-ci-v1.mjs',
+      catalog:digest,overlayNotices:stdReplacement?'std-replacement-declared-notice-bytes':'json-overlay-declared-notice-bytes',
+      stdReplacement,jsonDerived:schema==='wasmc.json-derived-overlay-cohort/v1',cryptoAdditive:schema==='wasmc.crypto-additive-overlay-cohort/v1'};
   }
   if(schema==='wasmc.mixed-current-cohort/v1'){
     const policy=JSON.parse(readFileSync(join(root,'catalog/current-mixed-license-policy-v1.json')));
@@ -52,19 +55,25 @@ export function suiteCases(family,runtime='node',mirror='github') {
   const current=['integrity','candidate'].includes(family)?currentProductControls():null;
   const mixedModuleChecks=current?.product==='scripts/test-current-product-mixed-v1.mjs'
     ?[item('product-module-import-closure','scripts/test-product-module-imports-v1.mjs')]:[];
+  const overlayRouting=current?.stdReplacement||current?.jsonDerived?
+    [item(current.stdReplacement?'std-replacement-ci-routing':'json-derived-ci-routing','scripts/test-ci-json-derived-routing-v1.mjs',[],fixturePermissions)]:[];
+  const noticeCheck=current?
+    item(current.overlayNotices??'current-original-license-reopen-negatives',current.license,
+      current.overlayNotices?['--product','.', '--catalog-sha256',current.catalog,'--mode','notices']:[]):null;
   if(family==='compatibility')return [
     item('core-feature-probes-and-negatives','scripts/test-core-compatibility.mjs'),
     item('catalog-exact-resolution','scripts/test-lib-catalog.mjs',[],fixturePermissions),
     item('install-no-clobber-and-faults','scripts/test-lib-install.mjs',[],fixturePermissions),
     item('compiler-expression-only','scripts/validate-current.mjs',['--compile-only'],['--allow-read','--allow-write','--allow-run','--allow-env'])
   ];
-  const delivery=current && ['0.0.34','0.0.35'].includes(JSON.parse(readFileSync(join(root,'current/compiler-release.json'))).version)
+  const delivery=current && (current.stdReplacement||
+    ['0.0.34','0.0.35'].includes(JSON.parse(readFileSync(join(root,'current/compiler-release.json'))).version))
     ?[item('compiler-optimized-gzip-delivery','scripts/test-compiler-delivery.mjs',['current','compiler-delivery-v034.json'],['--allow-read','--allow-net=127.0.0.1'])]:[];
   if(family==='integrity')return [
     ...delivery,
     ...mixedModuleChecks,
     ...[checkedChunkAdmissionCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),
-    ...(current.jsonDerived?[item('json-derived-ci-routing','scripts/test-ci-json-derived-routing-v1.mjs',[],fixturePermissions)]:[]),
+    ...overlayRouting,
     ...(current.cryptoAdditive?[item('crypto-additive-catalog-negatives','scripts/test-crypto-additive-overlay-v1.mjs'),
       item('canonical-host-crypto-ordinary-source','scripts/test-canonical-host-crypto-v033.mjs',runtime==='bun'?['--compiler-only']:[])]:[]),
     item('library-first-teaching-and-routes','scripts/test-library-first.mjs'),
@@ -80,7 +89,7 @@ export function suiteCases(family,runtime='node',mirror='github') {
     item('release-channel-promotion-negatives','scripts/test-release-channel.mjs'),
     item('current-release-version-and-qualification-contract','scripts/test-current-release-version.mjs'),
     item('current-complete-product-reopen-negatives',current.product,['--product','.', '--catalog-sha256',current.catalog,'--out','target/ci/current-product-controls'],fixturePermissions),
-    item(current.jsonOverlay?'json-overlay-declared-notice-bytes':'current-original-license-reopen-negatives',current.license,current.jsonOverlay?['--product','.', '--catalog-sha256',current.catalog,'--mode','notices']:[]),
+    noticeCheck,
     item('release-product-identity','scripts/current-release-identity.mjs'),
     item('release-surface-model','scripts/validate-release-surfaces.mjs'),
     item('same-platform-performance-baseline','scripts/test-performance-baseline.mjs'),
@@ -95,12 +104,12 @@ export function suiteCases(family,runtime='node',mirror='github') {
     ...[canonicalHostCapacityCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),
     ...[checkedChunkAdmissionCheck(JSON.parse(readFileSync(join(root,'catalog/libs-current-v2.json'))).version,runtime)].filter(Boolean),
     ...mixedModuleChecks,
-    ...(current.jsonDerived?[item('json-derived-ci-routing','scripts/test-ci-json-derived-routing-v1.mjs',[],fixturePermissions)]:[]),
+    ...overlayRouting,
     ...(current.cryptoAdditive?[item('crypto-additive-catalog-negatives','scripts/test-crypto-additive-overlay-v1.mjs'),
       item('canonical-host-crypto-ordinary-source','scripts/test-canonical-host-crypto-v033.mjs',runtime==='bun'?['--compiler-only']:[])]:[]),
     item('current-v3-product-identity','scripts/current-release-identity.mjs'),
     item('current-complete-product-reopen-negatives',current.product,['--product','.', '--catalog-sha256',current.catalog,'--out','target/ci/current-product-controls'],fixturePermissions),
-    item(current.jsonOverlay?'json-overlay-declared-notice-bytes':'current-original-license-reopen-negatives',current.license,current.jsonOverlay?['--product','.', '--catalog-sha256',current.catalog,'--mode','notices']:[]),
+    noticeCheck,
     item('library-first-teaching-and-routes','scripts/test-library-first.mjs'),
     item('live-agent-trace-evaluator','scripts/test-live-agent-trace-evaluation-v1.mjs'),
     item('fresh-pi-two-model-cohort-contract','scripts/test-fresh-agent-learning-v1.mjs'),

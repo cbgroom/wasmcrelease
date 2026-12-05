@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {currentProductReader,currentProductPaths} from './current-lib-release-v3.mjs';
 import {verifyCurrentOverlayPinned} from './crypto-additive-overlay-v1.mjs';
+import {stdReplacementPaths,stdReplacementSchema,verifyStdReplacementOverlay} from './std-replacement-overlay.mjs';
 
 const opts={};const args=process.argv.slice(2);
 for(let i=0;i<args.length;i+=2){assert.ok(['--product','--catalog-sha256','--out','--mode'].includes(args[i])&&!opts[args[i]]&&args[i+1]);opts[args[i]]=args[i+1];}
@@ -11,12 +12,17 @@ assert.ok(opts['--product']);assert.match(opts['--catalog-sha256']??'',/^[a-f0-9
 const mode=opts['--mode']??'product';assert.ok(['product','notices'].includes(mode));
 const root=resolve(opts['--product']),read=currentProductReader(root),bytes=read('catalog/libs-current-v2.json');
 const catalog=JSON.parse(bytes),paths=currentProductPaths(root),pin=opts['--catalog-sha256'];
-const verify=(get=read,hash=pin,inventory=paths)=>verifyCurrentOverlayPinned(bytes,hash,get,inventory);
-const result=verify();assert.equal(result.accepted,true);assert.equal(result.private_provenance_verified,false);assert.equal(result.release,false);
+const replacingStd=JSON.parse(read(catalog.cohort.path)).schema===stdReplacementSchema;
+const verifier=replacingStd?verifyStdReplacementOverlay:verifyCurrentOverlayPinned;
+const verify=(get=read,hash=pin,inventory=paths)=>verifier(bytes,hash,get,inventory);
+const result=verify();assert.equal(result.private_provenance_verified,false);
+if(replacingStd)assert.equal(result.public_release_admission,false);
+else{assert.equal(result.accepted,true);assert.equal(result.release,false);}
 assert.throws(()=>verify(read,'0'.repeat(64)));
 if(mode==='product'){
  assert.throws(()=>verify(read,pin,[...paths,'current-libs/unselected/0.0.0/lib.json']));
- for(const target of [catalog.index.path,catalog.packages[0].files[0].path,'admission/json-overlay-prior-catalog-v1.json']){
+ const previous=replacingStd?stdReplacementPaths.priorCatalog:'admission/json-overlay-prior-catalog-v1.json';
+ for(const target of [catalog.index.path,catalog.packages[0].files[0].path,previous]){
   const corrupt=p=>p===target?Buffer.concat([read(p),Buffer.from('x')]):read(p);assert.throws(()=>verify(corrupt));
  }
 }else{
@@ -35,4 +41,4 @@ if(mode==='product'){
  const corrupt=p=>p===firstNotice?Buffer.concat([read(p),Buffer.from('x')]):read(p);assert.throws(()=>verify(corrupt));
  result.declared_notice_files=count;
 }
-console.log(JSON.stringify({...result,mode,scope:'public projection and declared bytes only; private Q0 and original notice provenance require separate candidate admission'}));
+console.log(JSON.stringify({accepted:true,...result,mode,scope:'public projection and declared bytes only; private Q0 and original notice provenance require separate candidate admission'}));

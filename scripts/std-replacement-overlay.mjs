@@ -24,6 +24,18 @@ const payload = (pin, read) => {
 };
 const descriptor = ({ path, bytes, sha256 }) => ({ path, bytes, sha256 });
 
+export function pinnedStdCandidateCatalog(bytes, read) {
+  const { version } = JSON.parse(bytes);
+  assert.match(version, /^0\.0\.(?:3[6-9]|[4-9][0-9]|[1-9][0-9]{2,})$/);
+  const path = 'channels/candidates/' + version + '.json';
+  const candidate = JSON.parse(read(path));
+  assert.equal(candidate.schema, 'wasmc.release-product-candidate/v3');
+  assert.equal(candidate.version, version);
+  assert.equal(candidate.current_catalog?.path, 'catalog/libs-current-v2.json');
+  const sha256 = candidate.current_catalog.sha256;
+  return { catalog: checkedCurrentCatalog(bytes, sha256), sha256, path };
+}
+
 export function verifyStdRootBinding({ manifest, read, providerBytes, licenseBytes }) {
   assert.equal(manifest.schema, 'wasmc.lib/v2');
   assert.deepEqual(Object.keys(manifest.bindings).sort(), ['rust_component', 'rust_core']);
