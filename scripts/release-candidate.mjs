@@ -511,7 +511,7 @@ export function currentProductInputsForVersion(version,variant){
     return [...currentProductInputsForVersion(version,'crypto-additive'),...Object.values(stdReplacementPaths),
       'scripts/std-replacement-overlay.mjs','scripts/std-candidate-preflight.mjs','scripts/installed-std.mjs',
       'scripts/test-ci-json-derived-routing-v1.mjs','scripts/verify-installed-std-ordinary.mjs',
-      'scripts/verify-installed-std-profiles.mjs'];
+      'scripts/verify-installed-std-profiles.mjs','scripts/verify-installed-std-rust-core.mjs'];
   }
   if(variant==='crypto-additive'){assert.ok(/^0\.0\.(?:3[3-9]|[4-9][0-9]|[1-9][0-9]{2,})$/.test(version),'additive overlay requires successor version');
     return [...currentProductInputsForVersion(version,'json-derived').filter(path=>path!=='scripts/test-ci-json-derived-routing-v1.mjs'),

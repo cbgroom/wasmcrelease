@@ -43,10 +43,11 @@ export async function inspectInstalledStd({
   const manifest = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(manifestBytes));
   assert.equal(manifest.id, lock.id);
   assert.equal(manifest.version, lock.version);
-  function payload(descriptor) {
+  function payload(descriptor, requireSize = true) {
     assert.ok(descriptor, 'installed Std payload descriptor is required');
     const bytes = rootFile(descriptor.path);
-    assert.ok(bytes && bytes.length === descriptor.bytes && hash(bytes) === descriptor.sha256,
+    assert.ok(bytes && (bytes.length === descriptor.bytes || (!requireSize && descriptor.bytes === undefined)) &&
+      hash(bytes) === descriptor.sha256,
       'installed Std payload mismatch: ' + descriptor.path);
     return bytes;
   }
@@ -76,6 +77,17 @@ export async function inspectInstalledStd({
     coreSha256: manifest.artifact.sha256,
     providerModule: dependency.module,
     componentBytes: payload(manifest.component),
+    readRustCoreSdk() {
+      const sdk = manifest.bindings?.rust_core;
+      assert.equal(sdk?.schema, 'wasmc.lib-rust-core-sdk/v0', 'generated Std Rust Core SDK required');
+      assert.equal(sdk.artifact_sha256, manifest.artifact.sha256);
+      assert.equal(sdk.wit_sha256, manifest.wit.sha256);
+      assert.equal(sdk.plan_sha256, manifest.typed_resource_plan.sha256);
+      assert.equal(sdk.import_module, packagePlan.module);
+      assert.equal(sdk.functions, plan.bindings.length);
+      return { crate: sdk.crate, module: sdk.import_module, source: payload(sdk.source, false),
+        cargo: payload(sdk.cargo_toml, false) };
+    },
     instantiateCore() {
       const core = new WebAssembly.Instance(provider.module);
       assert.ok(nextStoreNonce <= 0x00ff_ffff, 'Std CoreLib Store nonce space exhausted');

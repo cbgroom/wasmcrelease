@@ -392,10 +392,12 @@ and appended bytes. The Component oracle used JCO 1.43.0 to transpile the
 exact installed Component.
 
 For formal successor readback, run
-`node scripts/validate-lib-install.mjs github --component-jco JCO_CLI JCO_CLI_SHA256`,
+`node scripts/validate-lib-install.mjs github --component-jco JCO_CLI JCO_CLI_SHA256 --rustc RUSTC`,
 then repeat against `jsdelivr`. Use a reviewed JCO installation and supply
-its CLI entrypoint file and SHA256. One installer invocation supplies the
-ordinary, direct Core and Component checks, including their memory controls.
+its CLI entrypoint file and SHA256. Use the actual `rustc` binary from
+`rustup which rustc` with the `wasm32-unknown-unknown` target. One installer
+invocation supplies the ordinary, direct Core, Component and generated
+Rust Core SDK checks, including the direct profile memory controls.
 The six-file local fixture contains the executable Component and linked Core
 with the typed plan. The formal installer still requires both generated SDK
 views. The frozen v0.0.35 path continues to install all 26 Std files from
@@ -421,3 +423,28 @@ v0.0.35 product. On the mixed working branch, full quickstart resolution
 still rejects the old catalog's pin for the edited Std authoring spec
 (29,871 pinned bytes, 35,287 staged bytes). A complete successor product
 must carry the new catalog, generated SDKs and refreshed public guidance.
+
+## Installed generated Rust Core SDK validation
+
+The install validation now compiles the installed, digest-checked Rust Core
+SDK with Rust 2024. The caller must resolve every public operation listed
+in the exact typed plan. It also executes Base64 against the installed Std
+Core and its pinned CoreLib for 256 rounds, including invalid input.
+An independent live install from each official mirror ran this check on
+Std 1.5.2. All 73 API symbols resolved on both mirrors, and the two Rust
+callers were byte-identical. An altered SDK file and the actual
+Component-only 1.6.0 fixture were rejected before invoking Rust.
+
+The 1.6.0 plan has 92 public routes. Six endian reads use two Core result
+lanes. Four bulk routes require list input or a checked byte-list output,
+and the endian writes include wide scalar inputs. The Source generator's
+resource-set argument and result checks must cover those forms in addition
+to connecting the existing return adapter. Its published output is needed
+to execute the added operations through generated Rust. The Base64 caller
+checks the prior valid behavior and does not qualify those added operations.
+
+Additional ordinary-source probes rejected handling a fallible byte call
+as a local Result or a direct match. Exported owned buffer arguments are
+consumed by the call, so the existing ordinary fixture verifies retry on
+the same App instance with a fresh local buffer. The direct Core and
+Component controls verify the original buffer byte-for-byte before retry.

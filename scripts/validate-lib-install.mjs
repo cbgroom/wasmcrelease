@@ -23,13 +23,22 @@ const lockPins=new Map([
   ['0.0.35','c723363c3a911d7ab3b879f95e8c7ea4dc246b4941afb0dd672ec9d94eefeb59']
 ]);
 if(!replacingStd&&hash(lockBytes)!==lockPins.get(catalog.version))throw Error('independent approved Std lock drift');
-const [mirror='github',componentFlag,jcoPath,jcoSha,...extra]=process.argv.slice(2);
-assert.ok(!extra.length&&
- (componentFlag===undefined||(componentFlag==='--component-jco'&&jcoPath&&/^[0-9a-f]{64}$/.test(jcoSha??''))),
- 'usage: validate-lib-install.mjs MIRROR [--component-jco JCO_CLI JCO_CLI_SHA256]');
+const [mirror='github',...options]=process.argv.slice(2);
+const usage='usage: validate-lib-install.mjs MIRROR [--component-jco JCO_CLI JCO_CLI_SHA256] [--rustc RUSTC]';
+let componentArgs,rustcPath;
+while(options.length){
+ const [option,tool]=options.splice(0,2);
+ assert.ok(tool&&!tool.startsWith('--'),usage);
+ if(option==='--component-jco'&&!componentArgs){
+  const sha=options.shift();
+  assert.match(sha??'',/^[0-9a-f]{64}$/,usage);
+  componentArgs=[resolve(tool),sha];
+ }else if(option==='--rustc'&&!rustcPath)rustcPath=resolve(tool);
+ else assert.fail(usage);
+}
 const host=globalThis.Bun?'bun':globalThis.Deno?'deno':'node';
-if(componentFlag)assert.ok(replacingStd&&host==='node','the Std replacement Component check uses Node');
-const componentArgs=componentFlag?[resolve(jcoPath),jcoSha]:null;
+if(componentArgs)assert.ok(replacingStd&&host==='node','the Std replacement Component check uses Node');
+if(rustcPath)assert.equal(host,'node','the installed Rust Core SDK check uses Node');
 const fixture=mkdtempSync(join(tmpdir(),'wasmc-current-live-install-'));
 const run=(script,args,permissions,engineFlags=[])=>{
  let result;
@@ -45,10 +54,10 @@ try{
  const receipt=run('scripts/wasmc-lib.mjs',['install',lockPath,destination,'--catalog-sha256',catalogSha256,'--lock-sha256',hash(lockBytes),'--mirror',mirror],['--allow-read','--allow-write','--allow-net=raw.githubusercontent.com,cdn.jsdelivr.net']);
  const installed=resolveCurrentPackage(catalogBytes,catalogSha256,lock,path=>readFileSync(join(destination,path)));
  if(JSON.stringify(installed)!==JSON.stringify(lock))throw Error('installed complete-Root lock differs');
+ const args=[join(repositoryRoot,catalogPath),catalogSha256,destination];
  let execution,memoryControl,core,coreMemory,component,componentMemory;
  if(replacingStd){
   const script='scripts/verify-installed-std-ordinary.mjs';
-  const args=[join(repositoryRoot,catalogPath),catalogSha256,destination];
   execution=run(script,args,['--allow-read']);
   if(host==='node'){
    const profiles='scripts/verify-installed-std-profiles.mjs';
@@ -61,8 +70,10 @@ try{
    }
   }
  }else execution=run('examples/base64/run.mjs',['--installed',destination],['--allow-read']);
+ const rustCore=rustcPath?run('scripts/verify-installed-std-rust-core.mjs',[...args,rustcPath],[]):null;
  console.log(JSON.stringify({accepted:true,host,mirror,lock_sha256:hash(lockBytes),receipt,execution,
    ...(memoryControl?{memory_control:memoryControl,core,core_memory:coreMemory}:{}),
-   ...(component?{component,component_memory:componentMemory}:{}),source:'fresh exact-public-commit HTTPS downloads',
+   ...(component?{component,component_memory:componentMemory}:{}),...(rustCore?{rust_core:rustCore}:{}),
+   source:'fresh exact-public-commit HTTPS downloads',
    provider_companion:'separately pinned current tooling',artifact_changes:false}));
 }finally{rmSync(fixture,{recursive:true});}
