@@ -382,8 +382,21 @@ the current compiler before execution. The ordinary retry proves
 same-instance recovery; direct Core and Component oracles inspect the
 contents of the live buffer after a failed mutation.
 
-The frozen v0.0.35 still installs all 26 Std files anonymously from the
-official GitHub mirror and passes its historic Base64 execution. The
-1.6.0 local transport fixture is Component-only and carries no official
-catalog identity. The real successor route still requires both SDK views
-before it can fetch or qualify the formal install.
+The same six-file installation also passed the direct Core and Component
+oracles. Each exercised 16,777,219 input bytes, a 33,554,438-byte buffer
+after append, 36 numeric cases, overlapping copy, and a checked bounds error.
+At runtime memory budgets of 80 MiB (Core) and 14 MiB (Component), the
+oracles checked every byte of the retained buffer after allocation failed.
+They then grew that same buffer by three bytes and checked the old boundary
+and appended bytes. The Component oracle used JCO 1.43.0 to transpile the
+exact installed Component.
+
+For formal successor readback, run
+`node scripts/validate-lib-install.mjs github --component-jco JCO_CLI JCO_CLI_SHA256`,
+then repeat against `jsdelivr`. Use a reviewed JCO installation and supply
+its CLI entrypoint file and SHA256. One installer invocation supplies the
+ordinary, direct Core and Component checks, including their memory controls.
+The six-file local fixture contains the executable Component and linked Core
+with the typed plan. The formal installer still requires both generated SDK
+views. The frozen v0.0.35 path continues to install all 26 Std files from
+the public GitHub mirror and run the historic Base64 example.

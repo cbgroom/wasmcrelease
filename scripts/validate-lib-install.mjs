@@ -1,6 +1,7 @@
+import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
-import {join} from 'node:path';
+import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {hash,pinnedCurrentCatalog,resolveCurrentPackage,currentProductPaths,currentProductReader} from './current-lib-release-v3.mjs';
@@ -24,8 +25,14 @@ const lockPins=new Map([
   ['0.0.35','c723363c3a911d7ab3b879f95e8c7ea4dc246b4941afb0dd672ec9d94eefeb59']
 ]);
 if(!replacingStd&&hash(lockBytes)!==lockPins.get(catalog.version))throw Error('independent approved Std lock drift');
-const mirror=process.argv[2]??'github',fixture=mkdtempSync(join(tmpdir(),'wasmc-current-live-install-'));
+const [mirror='github',componentFlag,jcoPath,jcoSha,...extra]=process.argv.slice(2);
+assert.ok(!extra.length&&
+ (componentFlag===undefined||(componentFlag==='--component-jco'&&jcoPath&&/^[0-9a-f]{64}$/.test(jcoSha??''))),
+ 'usage: validate-lib-install.mjs MIRROR [--component-jco JCO_CLI JCO_CLI_SHA256]');
 const host=globalThis.Bun?'bun':globalThis.Deno?'deno':'node';
+if(componentFlag)assert.ok(replacingStd&&host==='node','the Std replacement Component check uses Node');
+const componentArgs=componentFlag?[resolve(jcoPath),jcoSha]:null;
+const fixture=mkdtempSync(join(tmpdir(),'wasmc-current-live-install-'));
 const run=(script,args,permissions,engineFlags=[])=>{
  let result;
  if(host==='deno'){
@@ -40,14 +47,24 @@ try{
  const receipt=run('scripts/wasmc-lib.mjs',['install',lockPath,destination,'--catalog-sha256',catalogSha256,'--lock-sha256',hash(lockBytes),'--mirror',mirror],['--allow-read','--allow-write','--allow-net=raw.githubusercontent.com,cdn.jsdelivr.net']);
  const installed=resolveCurrentPackage(catalogBytes,catalogSha256,lock,path=>readFileSync(join(destination,path)));
  if(JSON.stringify(installed)!==JSON.stringify(lock))throw Error('installed complete-Root lock differs');
- let execution,memoryControl;
+ let execution,memoryControl,core,coreMemory,component,componentMemory;
  if(replacingStd){
   const script='scripts/verify-installed-std-ordinary.mjs';
   const args=[join(repositoryRoot,catalogPath),catalogSha256,destination];
   execution=run(script,args,['--allow-read']);
-  if(host==='node')memoryControl=run(script,[...args,'--memory-control'],[],['--wasm-max-mem-pages=1280']);
+  if(host==='node'){
+   const profiles='scripts/verify-installed-std-profiles.mjs';
+   memoryControl=run(script,[...args,'--memory-control'],[],['--wasm-max-mem-pages=1280']);
+   core=run(profiles,[...args,'core'],[]);
+   coreMemory=run(profiles,[...args,'core-memory'],[],['--wasm-max-mem-pages=1280']);
+   if(componentArgs){
+    component=run(profiles,[...args,'component',...componentArgs],[]);
+    componentMemory=run(profiles,[...args,'component-memory',...componentArgs],[],['--wasm-max-mem-pages=224']);
+   }
+  }
  }else execution=run('examples/base64/run.mjs',['--installed',destination],['--allow-read']);
  console.log(JSON.stringify({accepted:true,host,mirror,lock_sha256:hash(lockBytes),receipt,execution,
-   ...(memoryControl?{memory_control:memoryControl}:{}),source:'fresh exact-public-commit HTTPS downloads',
+   ...(memoryControl?{memory_control:memoryControl,core,core_memory:coreMemory}:{}),
+   ...(component?{component,component_memory:componentMemory}:{}),source:'fresh exact-public-commit HTTPS downloads',
    provider_companion:'separately pinned current tooling',artifact_changes:false}));
 }finally{rmSync(fixture,{recursive:true});}

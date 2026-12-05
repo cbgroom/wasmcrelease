@@ -24,13 +24,9 @@ function functionImports(module, bindings) {
   return imports;
 }
 
-/**
- * Load ordinary WAsmC against an explicitly selected, verified Std install.
- * The install selects its CoreLib companion by digest.
- */
-export async function openInstalledStd({
+export async function inspectInstalledStd({
   catalogBytes, catalogSha256, request, destination, readInstalled, readProvider = bundledCoreLib,
-}, compilerOptions) {
+}) {
   assert.equal(request.id, 'wasmc-std');
   const read = readInstalled ?? currentProductReader(await realpath(destination));
   const files = new Map();
@@ -75,10 +71,11 @@ export async function openInstalledStd({
     'installed Std Core imports differ from its dependency plan',
   );
 
-  const compiler = await createCompiler(compilerOptions);
   return Object.freeze({
-    instantiate(source) {
-      const application = new WebAssembly.Module(compiler.compileLibApp(source, planBytes));
+    planBytes,
+    coreSha256: manifest.artifact.sha256,
+    componentBytes: payload(manifest.component),
+    instantiateCore() {
       const core = new WebAssembly.Instance(provider.module);
       assert.ok(nextStoreNonce <= 0x00ff_ffff, 'Std CoreLib Store nonce space exhausted');
       assert.equal(core.exports.provider_domain_init(127, nextStoreNonce++), 0);
@@ -86,6 +83,22 @@ export async function openInstalledStd({
       const std = new WebAssembly.Instance(library.module, functionImports(library.module, bindings));
       assert.equal(std.exports.std_init(), 0);
       bindings.set(packagePlan.module, std.exports);
+      return { core: core.exports, std: std.exports, bindings };
+    },
+  });
+}
+
+/**
+ * Load ordinary WAsmC against an explicitly selected, verified Std install.
+ * The install selects its CoreLib companion by digest.
+ */
+export async function openInstalledStd(options, compilerOptions) {
+  const installed = await inspectInstalledStd(options);
+  const compiler = await createCompiler(compilerOptions);
+  return Object.freeze({
+    instantiate(source) {
+      const application = new WebAssembly.Module(compiler.compileLibApp(source, installed.planBytes));
+      const { bindings } = installed.instantiateCore();
       const app = new WebAssembly.Instance(application, functionImports(application, bindings));
       const init = app.exports.__wasmc_managed_init;
       if (init !== undefined) assert.equal(init(), 0);

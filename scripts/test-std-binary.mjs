@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export function qualifyStdBinary({ bytes, base64 }) {
+export function qualifyStdBinary({ bytes, base64 }, payloadBytes = 1024 * 1024) {
   const bounds = error => error.payload === 'bounds';
 
-  const payload = Uint8Array.from({ length: 1024 * 1024 }, (_, index) => index % 251);
+  const payload = Uint8Array.from({ length: payloadBytes }, (_, index) => index % 251);
   const buffer = bytes.fromList(payload);
   const encoded = bytes.new();
   const decoded = bytes.new();
@@ -43,6 +43,9 @@ export function qualifyStdBinary({ bytes, base64 }) {
     const beforeFailure = bytes.readRange(buffer, 0, 9);
     assert.throws(() => bytes.resize(buffer, 0xffff_ffff, 0), error => error.payload === 'allocation');
     assert.deepEqual(bytes.readRange(buffer, 0, 9), beforeFailure);
+    bytes.resize(buffer, 10, 0x5a);
+    assert.deepEqual(bytes.readRange(buffer, 0, 10), Uint8Array.of(...beforeFailure, 0x5a));
+    bytes.truncate(buffer, 9);
 
     const fields = [
       ['U16', 'Uint16', 2, [0, 0x8001, 0xffff]],
