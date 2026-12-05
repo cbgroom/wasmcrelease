@@ -212,6 +212,13 @@ carrier stage retains all 50 predecessor export signatures and adds five
 byte-buffer functions. The checked staged artifacts have not entered the
 public release input inventory.
 
+The standard compiler updater replaced the staged sidecar and both
+embedded carriers. The distribution classic copy matched the current
+classic script. Node, Bun and Deno passed 45 frozen corpus compile outputs
+and 576 existing managed calls across the three carriers. The Std 1.6.0
+archive fixture also passed on the staged sidecar without a caller-supplied
+compiler or provider.
+
 A targeted Refresh V2 trial got past the published source-free JSON row
 and reached a second failure, `unknown dependency: memchr`, in the shared
 dependency policy. The trial runner changes were reverted. The original
