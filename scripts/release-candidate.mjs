@@ -509,6 +509,7 @@ export function currentProductInputsForVersion(version,variant){
   if(variant==='std-replacement'){
     assert.match(version,/^0\.0\.(?:3[6-9]|[4-9][0-9]|[1-9][0-9]{2,})$/);
     return [...currentProductInputsForVersion(version,'crypto-additive'),...Object.values(stdReplacementPaths),
+      'libspec/discovery-hints.json','scripts/test-glue-lib-discovery.mjs','scripts/test-memory-browser-sdk.mjs',
       'scripts/std-replacement-overlay.mjs','scripts/std-candidate-preflight.mjs','scripts/installed-std.mjs',
       'scripts/test-ci-json-derived-routing-v1.mjs','scripts/verify-installed-std-ordinary.mjs',
       'scripts/verify-installed-std-profiles.mjs','scripts/verify-installed-std-rust-core.mjs',
@@ -645,11 +646,11 @@ export function currentCandidateClosure(candidate,read){
     ['json-overlay','json-derived','crypto-additive'].includes(variant)?
       verifyCurrentOverlayPinned(catalogBytes,candidate.current_catalog.sha256,exact,rootPaths):
       verifier(catalogBytes,candidate.current_catalog.sha256,exact,[...rows.keys()]);
-  if(candidate.version==='0.0.35'){
+  if(candidate.version==='0.0.35'||variant==='std-replacement'){
     const path='sdk/mcpgit-resident-memory-browser/0.1.0/sdk.json';
     const manifestSha=hash(exact(path));
     const {sdk}=verifyMemoryBrowserSdk(path=>path==='release-surfaces.json'?read(path):exact(path),manifestSha);
-    assert.equal(sdk.candidate_release,candidate.version);
+    assert.equal(sdk.candidate_release,'0.0.35');
     closure.browser_sdk={path,sha256:manifestSha};
   }
   historicalNoticeProductInputs(JSON.parse(exact(catalog.cohort.path)),exact);

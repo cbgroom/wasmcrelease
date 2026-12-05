@@ -21,7 +21,7 @@ const NATIVE_FOOTER_LEN: usize = 60;
 const WASMTIME_VERSION: &str = "49.0.2";
 const AOT_PROFILE: &str = "core-speed-v1";
 const CORELIB_WASM: &[u8] = include_bytes!("../../../current/lib_core.wasm");
-const CORELIB_SHA256: &str = "8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e";
+const CORELIB_SHA256: &str = "7b343d7cafa41c74fd446cc4194953b239665de73c085a7dea92a29f4bd7d00d";
 const CORELIB_MODULE: &str = "wasmc:lib/wasmc.lib_managed_object_heap@4.9.0";
 
 fn main() {

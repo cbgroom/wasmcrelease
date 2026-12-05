@@ -3,7 +3,7 @@ use std::{env, fs, path::PathBuf};
 use sha2::{Digest, Sha256};
 use wasmtime::{Config, Engine, OptLevel};
 
-const COMPILER_SHA256: &str = "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20";
+const COMPILER_SHA256: &str = "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3";
 
 fn main() {
     // Windows build-script processes have a much smaller default stack than

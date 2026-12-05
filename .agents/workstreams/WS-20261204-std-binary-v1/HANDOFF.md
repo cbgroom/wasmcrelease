@@ -545,3 +545,12 @@ serving. `authorized-source-candidate.json` records the immutable Root,
 compiler, installation and product pins. The remaining release path is
 public consumer and native qualification, exact Runtime evidence, then
 the final production rehearsal and its independent live Pi review.
+
+Public verification of the first development carrier found the predecessor
+compiler and CoreLib pins in the Native SDK and the predecessor-only selector
+in the LibSearch glue oracle. The original hosted runs and failure logs remain
+identified in the evidence record. The successor candidate corrects those
+pins and independently replays the browser SDK search on the replaced Std
+catalog, with the original browser package and manifest intact. The original
+development tag remains immutable. Qualify this replacement candidate before
+selecting a main stage.
