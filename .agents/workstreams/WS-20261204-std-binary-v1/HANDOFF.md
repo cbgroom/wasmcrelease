@@ -400,3 +400,12 @@ The six-file local fixture contains the executable Component and linked Core
 with the typed plan. The formal installer still requires both generated SDK
 views. The frozen v0.0.35 path continues to install all 26 Std files from
 the public GitHub mirror and run the historic Base64 example.
+
+The catalog and installer CI tests now select the same candidate catalog
+authority as the live install. The Std 1.6.0 preview passed all 44 package
+resolutions, 10 catalog negatives and 17 installer failures plus the existing
+concurrency checks using its real 18-file Root. A changed cohort file and
+a wrong candidate catalog digest were rejected. Formal installation still
+rejected that preview before fetching because it lacks the generated Core SDK.
+Std 1.5.2 passed the same offline tests on Node and Deno and its public Node
+install on both GitHub and jsDelivr (26 verified files per mirror).

@@ -36,6 +36,16 @@ export function pinnedStdCandidateCatalog(bytes, read) {
   return { catalog: checkedCurrentCatalog(bytes, sha256), sha256, path };
 }
 
+export function pinnedStdInstallCatalog(bytes, read) {
+  const { cohort } = JSON.parse(bytes);
+  if (cohort.path !== stdReplacementPaths.cohort) {
+    return { ...pinnedCurrentCatalog(bytes), replacingStd: false };
+  }
+  const selected = pinnedStdCandidateCatalog(bytes, read);
+  assert.equal(JSON.parse(payload(selected.catalog.cohort, read)).schema, stdReplacementSchema);
+  return { ...selected, replacingStd: true };
+}
+
 export function verifyStdRootBinding({ manifest, read, providerBytes, licenseBytes }) {
   assert.equal(manifest.schema, 'wasmc.lib/v2');
   assert.deepEqual(Object.keys(manifest.bindings).sort(), ['rust_component', 'rust_core']);

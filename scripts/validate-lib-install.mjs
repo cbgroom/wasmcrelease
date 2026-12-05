@@ -4,14 +4,12 @@ import {spawnSync} from 'node:child_process';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {hash,pinnedCurrentCatalog,resolveCurrentPackage,currentProductPaths,currentProductReader} from './current-lib-release-v3.mjs';
-import {pinnedStdCandidateCatalog,stdReplacementSchema,verifyStdReplacementOverlay} from './std-replacement-overlay.mjs';
+import {hash,resolveCurrentPackage,currentProductPaths,currentProductReader} from './current-lib-release-v3.mjs';
+import {pinnedStdInstallCatalog,verifyStdReplacementOverlay} from './std-replacement-overlay.mjs';
 const repositoryRoot=fileURLToPath(new URL('../',import.meta.url));
 const read=currentProductReader(repositoryRoot),catalogPath='catalog/libs-current-v2.json';
 const catalogBytes=read(catalogPath);
-const replacingStd=JSON.parse(read(JSON.parse(catalogBytes).cohort.path)).schema===stdReplacementSchema;
-const {catalog,sha256:catalogSha256}=replacingStd?
- pinnedStdCandidateCatalog(catalogBytes,read):pinnedCurrentCatalog(catalogBytes);
+const {catalog,sha256:catalogSha256,replacingStd}=pinnedStdInstallCatalog(catalogBytes,read);
 if(replacingStd)verifyStdReplacementOverlay(catalogBytes,catalogSha256,read,currentProductPaths(repositoryRoot));
 const row=catalog.packages.find(r=>r.id==='wasmc-std');
 const lock=resolveCurrentPackage(catalogBytes,catalogSha256,row,read);
