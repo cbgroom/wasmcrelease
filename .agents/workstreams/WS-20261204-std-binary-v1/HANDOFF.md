@@ -515,6 +515,14 @@ same local Git transport installation. Missing and changed preparer pins
 were rejected. The frozen v0.0.35 path continues to use the original
 Base64 gate without a preparer.
 
+The local candidate passed the independent product catalog check and
+the public search and resolve commands. Search found all 92 bound Std
+API routes, and resolve returned the same 17-file Root. Release preflight
+rejected the actual unintegrated assembly Source revision. Substituting
+canonical master also failed because it disagreed with the measured
+producer input. See `release-preflight-rehearsal.json`. Use the admitted
+Source revision and a real refresh to produce the formal candidate.
+
 The 1,803,396-byte successor compiler passed all 15 steps on each of two
 byte-identical archive builds. The Runtime archive SHA256 is
 `e32b83e2dafe6ab03bf87383039be29bfeb1dbc406900c04e07bf244a99fb5e4`.
