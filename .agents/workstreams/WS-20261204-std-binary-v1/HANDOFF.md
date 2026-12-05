@@ -222,7 +222,30 @@ compiler or provider.
 A targeted Refresh V2 trial got past the published source-free JSON row
 and reached a second failure, `unknown dependency: memchr`, in the shared
 dependency policy. The trial runner changes were reverted. The original
-cohort inventory failure and the new diagnostic are both preserved. Resume
-with the exact generated Core SDK under the serial Source claim; then
-qualify a complete publishable Root and the supported public cohort path
-before freezing a successor.
+cohort inventory failure and the new diagnostic are both preserved.
+
+## Scoped Refresh V2 producer run
+
+`scripts/prepare-std-refresh-project.mjs REPO BASELINE LOCK LOCK_SHA256 OUT`
+uses the immutable v0.0.35 product as the retention baseline and checks
+1,031 unchanged files in the release tree. It emits a private Std-only
+Refresh V2 project from the current public authoring inputs and usual
+generator. The project uses Rust 2024, the selected Std dependency policy
+and the exact scoped lock stored here as `std-160.Cargo.lock`.
+
+The lock retains all 35 selected registry packages, with the original
+versions and checksums from the previous artifact's build lock. Cargo
+accepted the scoped lock with `metadata --offline --locked`. The first
+isolated trial used `--update-lock` and selected five different registry
+package versions. Use the pinned lock directly. The existing notice
+generator verified all 35 cached crate archives against their checksums
+and produced four verbatim notice snapshots. Both retained JSON byte drift
+and a bad lock pin are rejected before creating the project.
+
+The unmodified runner, using the pinned lock and exact Core assembly, now
+reaches the real producer's SDK generation. It still rejects operation 51's
+two return lanes, with the original build stderr bound in the receipt.
+Resume with the generated Core SDK under the serial Source claim, then use
+the resolved scoped inputs to generate a complete Root and bind it to a
+successor catalog. Run the normal qualification and public readback on
+the complete candidate.
