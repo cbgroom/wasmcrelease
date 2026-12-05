@@ -458,9 +458,13 @@ branch API returned the exact merge, and the canonical policy audit accepted
 same source graph and passed all 21 cases, including the 73-operation
 installed predecessor control. This closes custody for the graph producer.
 
-The owned Rust/CoreLib transfer branch has synchronized that master at
-`1fdfe21fae91ada0d22ab22b6e5a016b29d37440`. Its existing stage artifacts
-passed all 19 operations on Node and Deno again and reproduced real allocation
-failure with atomic failure and successful retry. The combined Source gate
-precedes transfer integration. Production SDK generation still depends on
-the retained exclusive Source claim.
+The Rust/CoreLib transfer is integrated at canonical private Source
+`c3892116fea070ca055c3c8f837b383c27b3e937`. Its Stage artifacts passed
+all 19 operations on Node and Deno and reproduced an atomic allocation
+failure with successful retry. Git and the GitHub branch API agreed.
+The canonical policy audit accepted 743/743 commits with no unresolved
+rows. WIT binding Source `f6694c34e839bd463e43836de78291496132d128` now
+inherits both merges with the previously qualified compiler source intact.
+The installed ordinary candidate still passed 16,777,219 bytes and 36
+endian cases. Production SDK generation still depends on the retained
+exclusive Source claim.
