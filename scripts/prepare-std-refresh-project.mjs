@@ -22,12 +22,8 @@ function isRetained(path) {
   return !selected && /^(?:current-libs\/|libspec\/|licenses\/|standard\/|sdk\/wasmc-core-runtime\/|admission\/(?:crypto-|json-overlay-))/.test(path);
 }
 
-export async function prepareStdRefreshProject({ repo, baseline, lock, lockSha256, out }) {
-  assert.match(lockSha256 ?? '', /^[0-9a-f]{64}$/);
+export function verifyRetainedStdInputs(repo, baseline) {
   const read = currentProductReader(repo), readPrior = currentProductReader(baseline);
-  const lockBytes = await readFile(lock);
-  assert.equal(hash(lockBytes), lockSha256, 'independent Std Cargo.lock digest');
-
   const priorBytes = readPrior(priorCandidatePath);
   assert.equal(hash(priorBytes), priorCandidateSha, 'independent v0.0.35 candidate digest');
   const prior = JSON.parse(priorBytes);
@@ -40,6 +36,15 @@ export async function prepareStdRefreshProject({ repo, baseline, lock, lockSha25
     assert.equal(bytes.length, file.bytes, 'retained input size: ' + file.path);
     assert.equal(hash(bytes), file.sha256, 'retained input digest: ' + file.path);
   }
+  return { prior, predecessor, paths: retained.map(file => file.path) };
+}
+
+export async function prepareStdRefreshProject({ repo, baseline, lock, lockSha256, out }) {
+  assert.match(lockSha256 ?? '', /^[0-9a-f]{64}$/);
+  const read = currentProductReader(repo);
+  const lockBytes = await readFile(lock);
+  assert.equal(hash(lockBytes), lockSha256, 'independent Std Cargo.lock digest');
+  const { predecessor, paths } = verifyRetainedStdInputs(repo, baseline);
 
   const spec = JSON.parse(read(stdSource + '/lib.json'));
   assert.equal(spec.id, 'wasmc-std');
@@ -76,7 +81,7 @@ export async function prepareStdRefreshProject({ repo, baseline, lock, lockSha25
   return {
     schema: 'wasmc.std-refresh-project/v1',
     predecessor_catalog_sha256: predecessor.catalog_sha256,
-    retained_files: retained.length,
+    retained_files: paths.length,
     project_inputs: Object.fromEntries([...files].map(([path, bytes]) => [path, hash(bytes)])),
     refresh_accepted: false,
   };

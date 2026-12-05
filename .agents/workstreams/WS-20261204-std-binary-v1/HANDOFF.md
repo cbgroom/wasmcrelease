@@ -303,3 +303,22 @@ Std 1.6.0 package staged as a negative fixture. Independently repinning
 an altered retained row, changing a retained JSON artifact, or adding
 an unlisted Root path also failed. No successful complete successor
 closure is recorded.
+
+## Formal candidate preflight
+
+The normal `release-candidate.mjs create-current` now recognizes the Std
+replacement cohort when supplied the frozen baseline, scoped project,
+successful refresh run, canonical Source repository, and independent
+catalog, refresh receipt and producer digests. It reopens the replacement
+catalog, checks the retained v0.0.35 payload and previous JSON custody,
+rebuilds the bound discovery index from the scoped receipt, and verifies
+that the Std Core assembly used the stated Source revision integrated on
+master. The candidate binds the exact receipt, producer, Root inventory
+and artifact commit. Existing compiler and downstream release gates apply.
+
+The validator reopened all 1,726 files of the original v0.0.35 candidate.
+The new create path rejected the real Component-only Std 1.6.0 package
+before candidate freeze. Incomplete flags and a wrong catalog pin were
+rejected. The offline candidate Source receipt check rejected missing
+custody and a changed producer SHA256. A complete Std successor candidate
+still requires the successful dual-SDK refresh.
