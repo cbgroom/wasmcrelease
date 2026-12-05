@@ -468,3 +468,20 @@ inherits both merges with the previously qualified compiler source intact.
 The installed ordinary candidate still passed 16,777,219 bytes and 36
 endian cases. Production SDK generation still depends on the retained
 exclusive Source claim.
+
+## Runtime carrier rehearsal
+
+The staged Runtime still used the v0.0.35 compiler. The qualification
+runner now takes an exact carrier commit and independently pinned
+compiler SHA256. A rehearsal option replaces the compiler in a disposable
+Runtime subset using the existing package metadata. It executes 15 steps
+on Node, Bun and Deno from one source-free archive, including the integer
+and if-branch examples. No release metadata is written.
+
+The 1,803,396-byte successor compiler passed all 15 steps on each of two
+byte-identical archive builds. The Runtime archive SHA256 is
+`e32b83e2dafe6ab03bf87383039be29bfeb1dbc406900c04e07bf244a99fb5e4`.
+The original v0.0.35 carrier independently passed the same checks.
+The wrong compiler digest was rejected before executing any Host.
+After the full package candidate exists, run the exact public carrier
+commit without the rehearsal compiler argument to bind final Host receipts.

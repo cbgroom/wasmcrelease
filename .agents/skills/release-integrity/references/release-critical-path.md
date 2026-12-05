@@ -27,6 +27,11 @@ readback.
    one actually exercised source-free archive. On a compiler change, regenerate
    the Node, Bun and Deno receipts early. Old Host receipts cannot qualify
    replacement compiler bytes even when the candidate verifier opens them.
+   Run `node scripts/qualify-runtime-carrier.mjs CARRIER_COMMIT COMPILER_SHA256 OUT`
+   to capture all three Host receipts and the source-free Runtime test archive.
+   Use the approved public carrier commit from the candidate. A last positional
+   compiler file permits rehearsal before that commit exists. Rehearsal results
+   carry a null candidate commit. Run the exact carrier again for admission.
 4. Prepare the lifecycle projection in an isolated checkout while public
    qualification runs. Exercise the same release, channels, routing, SDK
    states, license and checksums the final archive will expose. Useful checks
