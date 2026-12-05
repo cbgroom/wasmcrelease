@@ -155,3 +155,31 @@ to their recorded ranges. This workstream requires an actor-bound
 scope reduction or exact Source Integrator reassignment for the new
 generic WIT binding changes. The test can be consumed independently of
 that handoff.
+
+## Paired candidate validation and producer readback
+
+The private Source branches now carry the exact binary and binding changes:
+`WS-20261205-std-core-transfer-v1` at `0e5dac18ec86123527972edba5925277c7d6925a`,
+`WS-20261205-std-core-graph-v1` at `f68d6b7b3d3a9cd3d79c3368346717c68e570ba6`,
+and `WS-20261205-std-wit-binding-v1` at `f9d5b605a71b477af835571821c2d1ae8a61d475`.
+The compiler candidate replayed the released Std and Canonical Host tests
+against original bytes. The local 333,073-byte three-consumer candidate,
+SHA256 `4e90fb43d14b58e9febea1f46346d8671bd86c7e528c536b1b6d3452bd1de98c`,
+ran from one verified unpack. The normal native and Web composition
+builders emitted the same ordinary caller from its typed resource plan.
+Direct Core and Component passed both endian modes, large payloads and
+allocation-failure rollback and retry. The ordinary composition used an
+explicit plan. Default catalog installation remains open.
+
+The local production `wasmc lib build` reached Rust Core SDK generation
+through the source-derived plan, then rejected operation 51 because its
+two Core lanes require the existing caller-local ABI adapter to be wired
+into the generated resource SDK. Preserve the exact error in the private
+Source receipt. The source-free JSON inventory failure still applies to
+the separate cohort refresh. Neither gate has been waived.
+
+The public remote still reports main `2b52ca77cb3e10ca470cd952b5e077d37a037b0b`
+and v0.0.35 tag `9130fce9caf7ea655cdaf6725be37b9b5c74d2a0`. Keep that
+release immutable. After SDK claim resolution and producer acceptance,
+qualify a fresh complete release candidate, including standard default
+installation, before publication and independent official download.
