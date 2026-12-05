@@ -409,3 +409,15 @@ a wrong candidate catalog digest were rejected. Formal installation still
 rejected that preview before fetching because it lacks the generated Core SDK.
 Std 1.5.2 passed the same offline tests on Node and Deno and its public Node
 install on both GitHub and jsDelivr (26 verified files per mirror).
+
+The public Base64 example now opens the successor's exact Core and CoreLib
+from the typed plan through the same Std loader. The staged successor ran
+256 rounds from the repository view on Node and from the actual local
+installation on Node, Bun and Deno. Each run checked 1,024 explicit drops,
+stable provider memory and invalid input rejection. Quickstart, Library-first
+and release-surface checks now select the successor catalog and index
+contract. The updated checks passed in a copy of the complete frozen
+v0.0.35 product. On the mixed working branch, full quickstart resolution
+still rejects the old catalog's pin for the edited Std authoring spec
+(29,871 pinned bytes, 35,287 staged bytes). A complete successor product
+must carry the new catalog, generated SDKs and refreshed public guidance.

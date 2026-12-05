@@ -7,6 +7,7 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {buildClosure} from './lib-route-closure.mjs';
+import {stdReplacementPaths} from './std-replacement-overlay.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const sha=p=>createHash('sha256').update(readFileSync(resolve(root,p))).digest('hex');
@@ -50,9 +51,13 @@ assert.equal(json(model.agent_learning_protocol.path).schema,model.agent_learnin
 assert.equal(model.lib_ecosystem_control_plane.path,'lib-ecosystem-control-plane.json');
 assert.equal(model.lib_ecosystem_control_plane.schema,'wasmc.lib-ecosystem-control-plane/v3');
 assert.equal(ecosystem.schema,model.lib_ecosystem_control_plane.schema);
-const expectedPackages=['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?44:43;
-assert.equal(ecosystem.inventory.packages,expectedPackages);assert.equal(ecosystem.inventory.native_source_packages,['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(catalog.version)?17:14);
-const expectedRoutes=['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?326:['0.0.31','0.0.32'].includes(catalog.version)?289:277;
+const replacingStd=catalog.cohort.path===stdReplacementPaths.cohort;
+const expectedPackages=replacingStd||['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?44:43;
+const expectedNativePackages=replacingStd||['0.0.31','0.0.32','0.0.33','0.0.34','0.0.35'].includes(catalog.version)?17:14;
+assert.equal(ecosystem.inventory.packages,expectedPackages);
+assert.equal(ecosystem.inventory.native_source_packages,expectedNativePackages);
+const expectedRoutes=replacingStd?345:['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?326:
+  ['0.0.31','0.0.32'].includes(catalog.version)?289:277;
 assert.equal(closure.release_bindings.length,expectedPackages);
 assert.equal(closure.search_index.api_routes,expectedRoutes);assert.equal(closure.search_index.entries,expectedPackages+expectedRoutes);
 assert.equal(ecosystem.route_closure.api_routes,expectedRoutes);assert.equal(ecosystem.route_closure.entries,expectedPackages+expectedRoutes);

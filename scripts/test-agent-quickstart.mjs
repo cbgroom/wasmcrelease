@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { pinnedCurrentCatalog } from './current-lib-release-v3.mjs';
+import { currentProductReader } from './current-lib-release-v3.mjs';
+import { pinnedStdInstallCatalog } from './std-replacement-overlay.mjs';
 import { currentStringQualificationScript } from './current-release-version.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -25,7 +26,8 @@ assert.equal(quickstart.routes['license-policy'].authority_file,'license-policy.
 assert.equal(quickstart.routes['license-policy'].check_command,'node scripts/validate-license-policy.mjs');
 assert.match(quickstart.routes['license-policy'].decision,/non-commercial research only/);
 const hash = path => createHash('sha256').update(readFileSync(new URL(`../${path}`, import.meta.url))).digest('hex');
-const {catalog}=pinnedCurrentCatalog(readFileSync(new URL('../catalog/libs-current-v2.json',import.meta.url)));
+const readProduct = currentProductReader(root);
+const {catalog,replacingStd}=pinnedStdInstallCatalog(readProduct('catalog/libs-current-v2.json'),readProduct);
 const std=catalog.packages.find(row=>row.id==='wasmc-std');
 assert.equal(hash('current/wasmc_compiler.wasm'), quickstart.routes['release-orientation'].compiler.sha256);
 assert.equal(hash(std.root+'/artifact.wasm'), quickstart.routes['library-first-selection'].artifact_sha256);
@@ -109,8 +111,15 @@ assert.deepEqual(routeReadiness.active_search,routeReadinessAuthority.active_sea
 assert.equal(routeReadiness.valid_resolution_count,routeReadinessAuthority.valid_resolution_count);
 assert.equal(routeReadiness.only_valid_closure,routeReadinessAuthority.only_valid_closure);
 assert.equal(typeof routeReadiness.product.formal_release_ready,'boolean');
-assert.equal(routeReadiness.product.package_routes,['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?44:43);
-assert.equal(routeReadiness.product.api_routes,['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?326:['0.0.31','0.0.32'].includes(catalog.version)?289:277);
+if (replacingStd) {
+  const index = JSON.parse(readProduct(catalog.index.path));
+  assert.equal(hash(catalog.index.path), catalog.index.sha256);
+  assert.equal(routeReadiness.product.package_routes, catalog.packages.length);
+  assert.equal(routeReadiness.product.api_routes, index.packages.reduce((count, row) => count + row.apis.length, 0));
+} else {
+  assert.equal(routeReadiness.product.package_routes,['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?44:43);
+  assert.equal(routeReadiness.product.api_routes,['0.0.33','0.0.34','0.0.35'].includes(catalog.version)?326:['0.0.31','0.0.32'].includes(catalog.version)?289:277);
+}
 assert.equal(routeReadiness.product.formal_release_ready,routeReadiness.product.blocking_conditions.length===0);
 assert.equal(routeReadiness.product.candidate_extras,0);
 assert.ok(Array.isArray(routeReadiness.product.blocking_conditions));

@@ -74,6 +74,7 @@ export async function inspectInstalledStd({
   return Object.freeze({
     planBytes,
     coreSha256: manifest.artifact.sha256,
+    providerModule: dependency.module,
     componentBytes: payload(manifest.component),
     instantiateCore() {
       const core = new WebAssembly.Instance(provider.module);
