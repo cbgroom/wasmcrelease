@@ -1,0 +1,194 @@
+{
+  "agent": {
+    "default_view": "runtime",
+    "delta": {
+      "path": "references/agent-delta.json",
+      "sha256": "cafd95dcdc293a8cc896e46569178c248942495483f8e6ad1449ae77c2661578"
+    },
+    "skill": {
+      "path": "SKILL.md",
+      "sha256": "c3a3abcb64f5dc32fd6f42a862a6e2e7c02b65fca118a4b632464e72ebad5089"
+    },
+    "views": {
+      "developer": {
+        "includes_runtime": true,
+        "mode": "developer",
+        "skill": "SKILL.md"
+      },
+      "runtime": {
+        "mode": "runtime",
+        "skill": "SKILL.md"
+      }
+    }
+  },
+  "artifact": {
+    "bytes": 183014,
+    "format": "core-wasm",
+    "path": "artifact.wasm",
+    "sha256": "8921cd02c50b8cd3c990c5ce92fd396ba355684ed94ef774631de1b8a66280f3"
+  },
+  "bindings": {
+    "rust_component": {
+      "artifact_sha256": "8921cd02c50b8cd3c990c5ce92fd396ba355684ed94ef774631de1b8a66280f3",
+      "cargo_toml": {
+        "path": "bindings/rust-component/Cargo.toml",
+        "sha256": "48d525ae58bdc09067d1862c19d1dc54013b6736a296b9811633b9ec83563d7f"
+      },
+      "component_sha256": "96e96098cf9c2f674e911aeea1bb9cf98dcfb31ab47189cfe1ec8103923a37ac",
+      "crate": "wasmc-std-component",
+      "functions": 92,
+      "path": "bindings/rust-component",
+      "runtime": "wasmtime-component",
+      "schema": "wasmc.lib-rust-component-sdk/v0",
+      "source": {
+        "path": "bindings/rust-component/src/lib.rs",
+        "sha256": "96ec375dcaf8d49228eb390ff244f0cfa499849048931520966737e7c1d180f9"
+      },
+      "wit_sha256": "6f579aff6cdfa0bfa1cba849a37eeb46c30c6f9774db1f9ebba527dfb85a4191",
+      "world": "standard-lib"
+    },
+    "rust_core": {
+      "artifact_sha256": "8921cd02c50b8cd3c990c5ce92fd396ba355684ed94ef774631de1b8a66280f3",
+      "cargo_toml": {
+        "path": "bindings/rust-core/Cargo.toml",
+        "sha256": "e9349566c13b2252c932437a6145da5a59a42129a6daa38cc7e6696aaab39c11"
+      },
+      "crate": "wasmc-std-core",
+      "functions": 92,
+      "import_module": "wasmc:lib/wasmc.std@1.6.0",
+      "path": "bindings/rust-core",
+      "plan_sha256": "b132961bf60c07fa69da930821c3c8d3a87645330f9297e1e322bffe28a1e344",
+      "schema": "wasmc.lib-rust-core-sdk/v0",
+      "source": {
+        "path": "bindings/rust-core/src/lib.rs",
+        "sha256": "e3033c5987509e90fbea20286088a43d9ef8bcebfecf08c6767038a9208b6871"
+      },
+      "wit_sha256": "6f579aff6cdfa0bfa1cba849a37eeb46c30c6f9774db1f9ebba527dfb85a4191"
+    }
+  },
+  "build": {
+    "inputs": [
+      {
+        "kind": "cargo-lock",
+        "path": "crates/wasmc-std/Cargo.lock",
+        "sha256": "a40a954158adcb8a860077e32ef20c1f943e4da738b6bd8f7414ecf210ebee69"
+      },
+      {
+        "kind": "typed-resource-core",
+        "path": "private/typed-resource-core.wasm",
+        "sha256": "8921cd02c50b8cd3c990c5ce92fd396ba355684ed94ef774631de1b8a66280f3"
+      },
+      {
+        "kind": "typed-resource-plan",
+        "path": "typed-resource-plan.json",
+        "sha256": "b132961bf60c07fa69da930821c3c8d3a87645330f9297e1e322bffe28a1e344"
+      }
+    ],
+    "language": "rust+core-wasm",
+    "locked": true,
+    "offline": true,
+    "profile": "release",
+    "target": "wasm32-unknown-unknown",
+    "toolchain": {
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "cargo_version_verbose_sha256": "7325fa79f79f89eaceae5ee57920caf61b813ade023b1e50457ee0902b2d7222",
+      "encoded_rustflags": "-Cstrip=symbols",
+      "host": "aarch64-apple-darwin",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "rustc_version_verbose_sha256": "c8884d5d5936b36facd062e0e669e6fefe9944611dfafa0f2b1ee56d96157cbe",
+      "schema": "wasmc.rust-toolchain-fingerprint/v2",
+      "sha256": "2c183caac36979b889b8ba6296d5d800eb9c6c4089931fda1572af85061a246c",
+      "source_path_remapping": {
+        "mappings_in_order": [
+          {
+            "from": "selected-rustc-sysroot",
+            "to": "/wasmc/rust"
+          },
+          {
+            "from": "selected-cargo-home",
+            "to": "/wasmc/cargo"
+          },
+          {
+            "from": "workspace-root",
+            "to": "/wasmc/workspace"
+          },
+          {
+            "from": "relative-src",
+            "to": "/wasmc/source/src"
+          }
+        ],
+        "resolution": "canonical-workspace-shared-flags",
+        "schema": "wasmc.rust-source-path-remapping/v2",
+        "scope": "rustc-all-default"
+      },
+      "target": "wasm32-unknown-unknown"
+    }
+  },
+  "closure": {
+    "build_dependencies": "linked-into-artifact",
+    "public_exports": "root-wit-only",
+    "public_lib_dependencies": [],
+    "schema": "wasmc.lib-closure/v0"
+  },
+  "compatibility": {
+    "abi_epoch": 1,
+    "wasmc_min": "0.0.1"
+  },
+  "component": {
+    "bytes": 144221,
+    "format": "component-wasm",
+    "path": "component.wasm",
+    "sha256": "96e96098cf9c2f674e911aeea1bb9cf98dcfb31ab47189cfe1ec8103923a37ac"
+  },
+  "core_abi": {
+    "bytes": 32837,
+    "path": "core-abi.json",
+    "schema": "wasmc.lib-core-abi/v0",
+    "sha256": "575928a6ea69d3d1ea2cf4da2cd1d81bfbb9f9b26c00dbe88719a7dc603595cd"
+  },
+  "id": "wasmc-std",
+  "schema": "wasmc.lib/v2",
+  "typed_resource_plan": {
+    "bytes": 49978,
+    "path": "typed-resource-plan.json",
+    "sha256": "b132961bf60c07fa69da930821c3c8d3a87645330f9297e1e322bffe28a1e344"
+  },
+  "version": "1.6.0",
+  "wit": {
+    "package": "wasmc:std@1.6.0",
+    "path": "lib.wit",
+    "sha256": "6f579aff6cdfa0bfa1cba849a37eeb46c30c6f9774db1f9ebba527dfb85a4191",
+    "world": "standard-lib"
+  },
+  "license": {
+    "schema": "wasmc.lib-license/v1",
+    "identifier": "WAsmC Research-Only Non-Commercial License 1.0",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 3823,
+        "sha256": "7bca2d5818178e0bc14546700d39bf113d15139b1c3b6d1e62f621d4a276d6e3"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-001.txt",
+        "bytes": 245760,
+        "sha256": "bdccaa554b0a2d06e74ab08772db41a03011c467439532c70b2f27982ded43f0"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-002.txt",
+        "bytes": 245760,
+        "sha256": "6f9bdda0493c2d75be479d647686115154302f722235ea2296cdc5e91a158cd2"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-003.txt",
+        "bytes": 245760,
+        "sha256": "0bb4afbb65c0454246d595f0feb9f21aa12cfb4e716e67e78e5fb518ad191b25"
+      },
+      {
+        "path": "licenses/DEPENDENCY-NOTICES-004.txt",
+        "bytes": 208168,
+        "sha256": "a1662deed787c75b228e9d613bcd8feb8fb6c056b7ba6e112fbed31dfbbab3a7"
+      }
+    ]
+  }
+}
