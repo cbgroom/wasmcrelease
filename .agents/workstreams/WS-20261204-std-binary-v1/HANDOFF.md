@@ -448,3 +448,19 @@ as a local Result or a direct match. Exported owned buffer arguments are
 consumed by the call, so the existing ordinary fixture verifies retry on
 the same App instance with a fresh local buffer. The direct Core and
 Component controls verify the original buffer byte-for-byte before retry.
+
+## Private Source graph integration
+
+Canonical private Source master `39bcd4119d66523f6aefe07dcdf9ad0820c93b3c`
+now carries the 92-operation resource graph producer. Git and the GitHub
+branch API returned the exact merge, and the canonical policy audit accepted
+742/742 commits with no unresolved rows. The merged tree regenerated the
+same source graph and passed all 21 cases, including the 73-operation
+installed predecessor control. This closes custody for the graph producer.
+
+The owned Rust/CoreLib transfer branch has synchronized that master at
+`1fdfe21fae91ada0d22ab22b6e5a016b29d37440`. Its existing stage artifacts
+passed all 19 operations on Node and Deno again and reproduced real allocation
+failure with atomic failure and successful retry. The combined Source gate
+precedes transfer integration. Production SDK generation still depends on
+the retained exclusive Source claim.
