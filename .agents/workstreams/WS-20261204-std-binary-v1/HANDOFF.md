@@ -268,3 +268,20 @@ After the scoped producer succeeds, append `RUN_ROOT RECEIPT_SHA256
 PRODUCER_SHA256` to bind the new index to that exact verified resource
 Root through the existing Refresh V2 receipt verifier. Use that result
 with the complete installed Std Root and verified release candidate.
+
+## Installed Std catalog assembly
+
+`scripts/prepare-std-install-catalog.mjs` takes the accepted scoped
+refresh, independent producer and receipt pins, matching CoreLib, and
+intended artifact commit. It links the validated discovery index to the
+generated Std Root, verifies the two Rust 2024 SDK views and the typed
+plan, and rereads the retained Roots and selected Std Root through the
+normal package resolver before writing the v2 install lock. The staged
+catalog carries a digest-addressed copy of the previous Std CoreLib.
+Final admission and artifact-commit readback remain separate.
+
+The physical-Root verifier reproduces the published 1.5.2 catalog row
+from all 26 files and its exact CoreLib. The actual 1.6.0 archive's
+Component-only Root, a wrong provider, and an unrelated successful
+refresh are rejected. The complete successor assembly is pending the
+generated Core SDK and a successful scoped refresh receipt.
