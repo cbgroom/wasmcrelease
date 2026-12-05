@@ -19,7 +19,11 @@ function checked(status) {
 }
 
 function openLinkedStd({ core, std }) {
-  const element = std.std_bytes_list_element_type();
+  // The packed byte list uses a single u8 field in the shared CoreLib domain.
+  const registration = core.type_record_begin(1, 1, 1);
+  assert.ok(registration < 0n);
+  assert.equal(core.type_record_field(registration, 0, 2, 0, 1), 0);
+  const element = core.type_record_finish(registration);
   assert.ok(element < 0n);
   const live = new Set();
   const resource = handle => {

@@ -478,6 +478,30 @@ Runtime subset using the existing package metadata. It executes 15 steps
 on Node, Bun and Deno from one source-free archive, including the integer
 and if-branch examples. No release metadata is written.
 
+## Complete dual-SDK Std installation rehearsal
+
+The private, scoped Lib refresh generated a complete Std 1.6.0 Root with
+both Rust SDK views and the original 92 WIT operations. The Root manifest
+SHA256 is `64960def881266b1506b1aebe8c8f7719994fe566cbb300f6ada26d47bc66af9`.
+The refreshed Root's Core and Component differ from the earlier provisional
+six-file fixture. The real installer verified all 17 files from a local
+immutable Git fixture, with public admission false.
+
+Ordinary WAsmC and generated Rust on Node, Deno, and Bun, plus direct Core
+and Component, passed the 16,777,219-byte and endian checks from this same
+installation. Direct Core and Component verified byte-for-byte preservation
+and same-buffer retry after real allocation failure at 80 MiB and 14 MiB
+runtime budgets. The Rust probe also injected staging allocation failure
+and checked temporary ownership cleanup and retry. The no-allocator
+Rust Base64 test resolved all 92 public symbols and passed 256 rounds.
+
+The raw Core verifier registers the existing packed byte element through
+the exact CoreLib. The final producer removes the earlier preview-only
+Std element-type export. The checked-in work-branch surface validator
+still binds v0.0.35 catalog source pins to successor Std source files
+until the catalog and release projection are staged together. The
+private Source claims and formal publication remain open.
+
 The 1,803,396-byte successor compiler passed all 15 steps on each of two
 byte-identical archive builds. The Runtime archive SHA256 is
 `e32b83e2dafe6ab03bf87383039be29bfeb1dbc406900c04e07bf244a99fb5e4`.
