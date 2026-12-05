@@ -360,3 +360,30 @@ Node and Deno. The manifest-binding controls reject a stale default
 CoreLib digest, a missing manifest, and a mismatched manifest identity.
 The rehearsal ran with temporary stage metadata and leaves the formal
 compiler qualification receipt pending.
+
+## Installed ordinary Std verification
+
+The authenticated-catalog path in `scripts/validate-lib-install.mjs`
+now runs an ordinary `bytes::` program against the exact Root reopened
+from the installation destination. The runner resolves its plan and
+provider from the installed manifest and the default tool carriers. It
+contains no manual operation imports. The Node matrix also runs an
+80 MiB runtime memory control on the same installed Root.
+
+The real installer was exercised with a local transport fixture carrying
+six pinned files from the verified 1.6.0 qualification archive. The
+ordinary runner exercised 16,777,219 bytes, overlapping copy with
+distinct bytes, all six signed and unsigned widths in both byte orders,
+checked bounds errors and same-instance retry on Node, Bun and Deno.
+The Node runtime control returned allocation failure and then succeeded
+on a smaller retry. Ordinary control uses the `?` error path. A separate
+probe of storing the fallible aggregate call directly was rejected by
+the current compiler before execution. The ordinary retry proves
+same-instance recovery; direct Core and Component oracles inspect the
+contents of the live buffer after a failed mutation.
+
+The frozen v0.0.35 still installs all 26 Std files anonymously from the
+official GitHub mirror and passes its historic Base64 execution. The
+1.6.0 local transport fixture is Component-only and carries no official
+catalog identity. The real successor route still requires both SDK views
+before it can fetch or qualify the formal install.
