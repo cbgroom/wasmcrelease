@@ -1,50 +1,40 @@
 {
+  "schema": "wasmc.runtime-js-self-test/v0",
   "accepted": true,
-  "candidate_commit": "28fe78ff19a02bcafbaf5759db73c929d0ac0a7f",
-  "compiler_bytes": 1787854,
-  "compiler_sha256": "644185647d0a1c5c1ce823e9534f10dcf6fe2733498292f004fbdf4b7c448d20",
-  "evidence": {
-    "actual_steps": [
-      {
-        "exit": 0,
-        "host": "deno",
-        "step": 1,
-        "stdout_sha256": "605a6510dbcf229ff8e11551d3aad9f90b096d406099927fd623e46d6a0ee41d",
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      {
-        "exit": 0,
-        "host": "deno",
-        "step": 2,
-        "stdout_sha256": "ff3b422a9d7b6f02dda7d2d83553a8b5a1268651ff6b896678fc618da1c3d937",
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      {
-        "exit": 0,
-        "host": "deno",
-        "step": 3,
-        "stdout_sha256": "b8a9e1923777acafe4164083c1eeb13195ca866e596de8a4244abe79be66022e",
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      {
-        "exit": 0,
-        "host": "deno",
-        "step": 4,
-        "stdout_sha256": "a6ea629d663d2cdc15daae4c72e1fefc2bb4604c0f0b147d7fc7a374a4b556af",
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      {
-        "exit": 0,
-        "host": "deno",
-        "step": 5,
-        "stdout_sha256": "e9982538320d0ef5ffd6c4ee5a5812d750a7992341453d3c7b1c47fd1fbc05f1",
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    ],
-    "branch_source_sha256": "53db8187050b16297ed3bee167028afad638917783f64ce2f621f8d28900a686"
+  "runtime": "deno",
+  "compiler_bytes": 1803355,
+  "output_bytes": 41,
+  "candidate_commit": "853ddef87456a49e364d5acdbfdb9620d0fe61dc",
+  "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
+  "runtime_version": "deno 2.9.4 (stable, release, aarch64-apple-darwin)",
+  "host": {
+    "hostname": "youdeMac-mini.local",
+    "uname": "Darwin 25.6.0 arm64"
   },
-  "executed_at_utc": "2026-12-04T07:02:18Z",
+  "tool_source": {
+    "provider": "local-executable",
+    "command": "deno",
+    "executable_sha256": "433088c827fa0e39ff162ab0e475f1fd4c7690eaedec500cf678edc3865e9287"
+  },
+  "executed_at_utc": "2026-12-05T10:46:50.066Z",
+  "source_free_package": {
+    "archive_sha256": "55d6de7d5c280b72adf84f95e8cb7566b8df8221ebaa2348824fbdbc2ca574c4",
+    "git_metadata_present": false,
+    "private_source_checked_out": false,
+    "origin": "Exact Runtime subset from the selected carrier commit"
+  },
   "execution": {
+    "self_test": true,
+    "compile": true,
+    "compile_output_bytes": 44,
+    "wasm_validate": true,
+    "instantiate": true,
+    "oracle_export": "run",
+    "oracle_args": [
+      6,
+      18
+    ],
+    "oracle_result": 42,
     "branch_inputs": [
       0,
       1
@@ -52,36 +42,46 @@
     "branch_results": [
       14,
       26
+    ]
+  },
+  "evidence": {
+    "actual_steps": [
+      {
+        "host": "deno",
+        "step": 1,
+        "exit": 0,
+        "stdout_sha256": "64611e5082f7bc4f064fe3be22e09cfec68039ab1032a0ccea969a6eaa917652",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "host": "deno",
+        "step": 2,
+        "exit": 0,
+        "stdout_sha256": "e09dcfd36da8408cdd56174d59707a8f2e702291817df0bdfdf3b07f9619dc93",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "host": "deno",
+        "step": 3,
+        "exit": 0,
+        "stdout_sha256": "b8a9e1923777acafe4164083c1eeb13195ca866e596de8a4244abe79be66022e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "host": "deno",
+        "step": 4,
+        "exit": 0,
+        "stdout_sha256": "1aff81019efeaacbf2dc6d8d7a588a93d3757e8680f988571f5f23d8024c5baa",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "host": "deno",
+        "step": 5,
+        "exit": 0,
+        "stdout_sha256": "e4eace4fdd09028ccae3e28495b191bd2e19d33b1df0f9ea7672a504c1ec4ccd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     ],
-    "compile": true,
-    "compile_output_bytes": 44,
-    "instantiate": true,
-    "oracle_args": [
-      6,
-      18
-    ],
-    "oracle_export": "run",
-    "oracle_result": 42,
-    "self_test": true,
-    "wasm_validate": true
-  },
-  "host": {
-    "hostname": "youdeMac-mini.local",
-    "uname": "Darwin 25.6.0 arm64"
-  },
-  "output_bytes": 44,
-  "runtime": "deno",
-  "runtime_version": "deno 2.9.4 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3",
-  "schema": "wasmc.runtime-js-self-test/v0",
-  "source_free_package": {
-    "archive_sha256": "0a468ec9fb403ed9c7bab63d431d0cf92588c210813998ba616eac058f0ca75a",
-    "git_metadata_present": false,
-    "origin": "Exact public carrier commit Runtime subset Git archive.",
-    "private_source_checked_out": false
-  },
-  "tool_source": {
-    "command": "deno",
-    "executable_sha256": "433088c827fa0e39ff162ab0e475f1fd4c7690eaedec500cf678edc3865e9287",
-    "provider": "local-executable"
+    "branch_source_sha256": "3885b5732580f6cb4116250a8632f1bdc37fc3e8062c96601d4f7d0ee1334de8"
   }
 }
