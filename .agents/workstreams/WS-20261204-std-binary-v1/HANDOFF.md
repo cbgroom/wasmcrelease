@@ -392,10 +392,14 @@ and appended bytes. The Component oracle used JCO 1.43.0 to transpile the
 exact installed Component.
 
 For formal successor readback, run
-`node scripts/validate-lib-install.mjs github --component-jco JCO_CLI JCO_CLI_SHA256 --rustc RUSTC`,
+`node scripts/validate-lib-install.mjs github --component-jco JCO_CLI JCO_CLI_SHA256 --rustc RUSTC --rust-core-preparer PREPARER PREPARER_SHA256`,
 then repeat against `jsdelivr`. Use a reviewed JCO installation and supply
 its CLI entrypoint file and SHA256. Use the actual `rustc` binary from
-`rustup which rustc` with the `wasm32-unknown-unknown` target. One installer
+`rustup which rustc` with the `wasm32-unknown-unknown` target. Build the
+preparer from the admitted Source producer. It takes the installed Root's
+canonical path, manifest SHA256, raw caller path and fresh output path.
+The installed runner verifies the preparer's SHA256 before invoking it.
+One installer
 invocation supplies the ordinary, direct Core, Component and generated
 Rust Core SDK checks, including the direct profile memory controls.
 The six-file local fixture contains the executable Component and linked Core
@@ -501,6 +505,15 @@ Std element-type export. The checked-in work-branch surface validator
 still binds v0.0.35 catalog source pins to successor Std source files
 until the catalog and release projection are staged together. The
 private Source claims and formal publication remain open.
+
+The successor's release inputs now pin the Rust bulk consumer fixture.
+The installed Rust gate retains the no-allocator Base64 control and also
+compiles and adapts that fixture against the installed SDK. It verifies
+16,777,219 input bytes, both byte orders, bounds and staged allocation
+failure, temporary list cleanup, and retry. The gate passed from the
+same local Git transport installation. Missing and changed preparer pins
+were rejected. The frozen v0.0.35 path continues to use the original
+Base64 gate without a preparer.
 
 The 1,803,396-byte successor compiler passed all 15 steps on each of two
 byte-identical archive builds. The Runtime archive SHA256 is

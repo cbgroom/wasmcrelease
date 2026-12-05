@@ -24,8 +24,8 @@ const lockPins=new Map([
 ]);
 if(!replacingStd&&hash(lockBytes)!==lockPins.get(catalog.version))throw Error('independent approved Std lock drift');
 const [mirror='github',...options]=process.argv.slice(2);
-const usage='usage: validate-lib-install.mjs MIRROR [--component-jco JCO_CLI JCO_CLI_SHA256] [--rustc RUSTC]';
-let componentArgs,rustcPath;
+const usage='usage: validate-lib-install.mjs MIRROR [--component-jco JCO_CLI JCO_CLI_SHA256] [--rustc RUSTC [--rust-core-preparer PREPARER PREPARER_SHA256]]';
+let componentArgs,rustcPath,rustPreparerArgs;
 while(options.length){
  const [option,tool]=options.splice(0,2);
  assert.ok(tool&&!tool.startsWith('--'),usage);
@@ -34,11 +34,17 @@ while(options.length){
   assert.match(sha??'',/^[0-9a-f]{64}$/,usage);
   componentArgs=[resolve(tool),sha];
  }else if(option==='--rustc'&&!rustcPath)rustcPath=resolve(tool);
- else assert.fail(usage);
+ else if(option==='--rust-core-preparer'&&!rustPreparerArgs){
+  const sha=options.shift();
+  assert.match(sha??'',/^[0-9a-f]{64}$/,usage);
+  rustPreparerArgs=[resolve(tool),sha];
+ }else assert.fail(usage);
 }
 const host=globalThis.Bun?'bun':globalThis.Deno?'deno':'node';
 if(componentArgs)assert.ok(replacingStd&&host==='node','the Std replacement Component check uses Node');
 if(rustcPath)assert.equal(host,'node','the installed Rust Core SDK check uses Node');
+if(rustPreparerArgs)assert.ok(replacingStd&&rustcPath,'the Rust Core caller preparer requires the successor Std and --rustc');
+if(replacingStd&&rustcPath)assert.ok(rustPreparerArgs,'the successor Rust Core SDK check requires --rust-core-preparer');
 const fixture=mkdtempSync(join(tmpdir(),'wasmc-current-live-install-'));
 const run=(script,args,permissions,engineFlags=[])=>{
  let result;
@@ -70,7 +76,7 @@ try{
    }
   }
  }else execution=run('examples/base64/run.mjs',['--installed',destination],['--allow-read']);
- const rustCore=rustcPath?run('scripts/verify-installed-std-rust-core.mjs',[...args,rustcPath],[]):null;
+ const rustCore=rustcPath?run('scripts/verify-installed-std-rust-core.mjs',[...args,rustcPath,...(rustPreparerArgs??[])],[]):null;
  console.log(JSON.stringify({accepted:true,host,mirror,lock_sha256:hash(lockBytes),receipt,execution,
    ...(memoryControl?{memory_control:memoryControl,core,core_memory:coreMemory}:{}),
    ...(component?{component,component_memory:componentMemory}:{}),...(rustCore?{rust_core:rustCore}:{}),
