@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 
 function patch(version) {
   assert.equal(typeof version, 'string');
@@ -22,6 +23,18 @@ export const requiresCanonicalCheckedResultsQualification = version => patch(ver
 export const currentCheckedQualificationScript = version => patch(version) >= 31 ? 'scripts/test-canonical-checked-results-v031.mjs' : 'scripts/test-canonical-checked-results.mjs';
 export const requiresStringStorageQualification = version => patch(version) >= 30;
 export const currentStringQualificationScript = version => patch(version) >= 31 ? 'scripts/test-current-string-support-v031.mjs' : 'scripts/test-current-string-support.mjs';
+export const usesManifestCoreLibQualification = version => patch(version) >= 36;
+export const managedCoreLibAbi = 'wasmc:lib/wasmc.lib_managed_object_heap@4.9.0';
+
+export function compilerQualificationCoreLib(manifest) {
+  const artifacts = manifest.artifacts.filter(row => row.path === 'current/lib_core.wasm');
+  assert.equal(artifacts.length, 1, 'one default CoreLib in the compiler manifest');
+  const [artifact] = artifacts;
+  assert.match(artifact.sha256, /^[0-9a-f]{64}$/);
+  assert.ok(Number.isSafeInteger(artifact.bytes) && artifact.bytes > 0);
+  return artifact;
+}
+
 export function currentCompatibilityPath(version) {
   assert.ok(usesCurrentProductV3(version), 'current v3 product version required');
   return `compatibility/core-artifacts-v0${patch(version)}.json`;
@@ -29,7 +42,7 @@ export function currentCompatibilityPath(version) {
 
 // Verify the complete recorded compiler cohort. This does not run tests or
 // establish whole-product, platform, live-model or publication acceptance.
-export function assertCompilerQualification(q, version, compilerSha256, manifestSha256) {
+export function assertCompilerQualification(q, version, compilerSha256, manifestSha256, manifestBytes) {
   assert.ok(usesCurrentProductV3(version));
   for (const value of [compilerSha256, manifestSha256]) assert.match(value, /^[0-9a-f]{64}$/);
   assert.equal(q.schema, 'wasmc.current-compiler-qualification/v1');
@@ -37,6 +50,16 @@ export function assertCompilerQualification(q, version, compilerSha256, manifest
   assert.equal(q.compiler_sha256, compilerSha256);
   assert.equal(q.product_manifest_sha256, manifestSha256);
   assert.equal(q.source_free, true); assert.equal(q.compiler_private_source_present, false);
+  let successorCoreLib;
+  if(usesManifestCoreLibQualification(version)){
+    assert.ok(manifestBytes instanceof Uint8Array, 'successor qualification requires the exact compiler manifest');
+    assert.equal(createHash('sha256').update(manifestBytes).digest('hex'),manifestSha256,'compiler manifest identity');
+    const manifest=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(manifestBytes));
+    assert.equal(manifest.schema,'wasmc.current-compiler/v2');
+    assert.equal(manifest.version,version);
+    assert.equal(manifest.compiler.sha256,compilerSha256);
+    successorCoreLib=compilerQualificationCoreLib(manifest);
+  }
   const helpers = requiresPrivateHelperQualification(version);
   const commands = ['scripts/test-current-compiler.mjs', 'examples/current/standard.mjs',
     'scripts/test-current-lib-api-v021.mjs', ...(helpers ? ['scripts/test-current-private-helpers.mjs'] : []),
@@ -68,8 +91,15 @@ export function assertCompilerQualification(q, version, compilerSha256, manifest
     const std = result(commands[1]);
     assert.equal(std.standard_lib, 'wasmc:std@1.4.1'); assert.equal(std.functions, 73); assert.equal(std.consumer_calls, 7680);
     const managed = result(commands[2]);
-    assert.equal(managed.provider, patch(version)>=31 ? '4.12.0-candidate.1' : requiresStringStorageQualification(version) ? '4.11.0-candidate.2' : requiresCheckedChunkQualification(version) ? '4.11.0-candidate.1' : requiresCanonicalHostQualification(version) ? '4.9.1' : '4.9.0'); assert.equal(managed.compileLib_oracles, 3);
-    if(requiresCheckedChunkQualification(version))assert.equal(managed.provider_sha256,patch(version)>=31?'8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e':requiresStringStorageQualification(version)?'1fac280b1d3f2d82399e61e49fcb47f1c6ffc6c3d5b3b27e5d98059952fefabd':'b06eb9a32dddb75e278cd8aa9b1126f6e4b51e885a83897c80f7b5da85b81c3f');
+    if(successorCoreLib){
+      assert.equal(managed.provider,managedCoreLibAbi);
+      assert.equal(managed.abi_namespace,managedCoreLibAbi);
+      assert.equal(managed.provider_sha256,successorCoreLib.sha256,'qualified CoreLib must match the candidate carrier');
+    }else{
+      assert.equal(managed.provider,patch(version)>=31?'4.12.0-candidate.1':requiresStringStorageQualification(version)?'4.11.0-candidate.2':requiresCheckedChunkQualification(version)?'4.11.0-candidate.1':requiresCanonicalHostQualification(version)?'4.9.1':'4.9.0');
+      if(requiresCheckedChunkQualification(version))assert.equal(managed.provider_sha256,patch(version)>=31?'8231aba425ef1bb0aa07a760ff4c77917e247382ef73a41408db6b6b1cb40b1e':requiresStringStorageQualification(version)?'1fac280b1d3f2d82399e61e49fcb47f1c6ffc6c3d5b3b27e5d98059952fefabd':'b06eb9a32dddb75e278cd8aa9b1126f6e4b51e885a83897c80f7b5da85b81c3f');
+    }
+    assert.equal(managed.compileLib_oracles,3);
     assert.equal(managed.instantiateLib_oracles, 3); assert.equal(managed.calls, 768); assert.equal(managed.old_provider_fallback, false);
     if (patch(version) >= 31) {
       const lengths = [96, 97, 128, 129, 10000, 7];

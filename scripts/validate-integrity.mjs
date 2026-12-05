@@ -148,7 +148,9 @@ if(usesCurrentProductV3(release.version)) {
   await execFileAsync(process.execPath,[join(root,'scripts/current-compiler-integrity.mjs'),'--require-qualification']);
   await execFileAsync(process.execPath,[join(root,'scripts/validate-license-policy.mjs')]);
   const q=await json('current/qualification.json');
-  assertCompilerQualification(q,release.version,sha(await readFile(join(root,'current/wasmc_compiler.wasm'))),sha(await readFile(join(root,'current/compiler-release.json'))));
+  const compilerManifest=await readFile(join(root,'current/compiler-release.json'));
+  assertCompilerQualification(q,release.version,sha(await readFile(join(root,'current/wasmc_compiler.wasm'))),
+    sha(compilerManifest),compilerManifest);
 }
 
 const runtime = await json('runtime/wasmc-runtime-v0/manifest.json');

@@ -7,7 +7,8 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = p => readFileSync(new URL('../' + p, import.meta.url));
 const q = JSON.parse(read('current/qualification.json'));
 const compiler = JSON.parse(read('current/compiler-release.json'));
-const check = value => assertCompilerQualification(value, compiler.version, compiler.compiler.sha256, hash(read('current/compiler-release.json')));
+const compilerManifest = read('current/compiler-release.json');
+const check = value => assertCompilerQualification(value, compiler.version, compiler.compiler.sha256, hash(compilerManifest), compilerManifest);
 assert.equal(check(q), true);
 // Validator-only synthetic successor: real execution receipts are produced separately.
 const successor = structuredClone(q); successor.version = '0.0.31';
@@ -52,6 +53,32 @@ assert.throws(()=>checkSuccessor(badSuccessor));
 const badHostSuccessor = structuredClone(successor);
 badHostSuccessor.runs.find(r=>r.engine==='node' && r.args.at(-1)==='scripts/test-canonical-host-sdk-v031.mjs').result.native_parity = '91209ccc10ac3e2d7864498492164838b2d966f4116cbfa3c6d12befe9333af1';
 assert.throws(()=>checkSuccessor(badHostSuccessor));
+
+// Validator control only. Keep the sealed Host profile independent of the
+// default managed CoreLib carrier, with each receipt pinned to its own bytes.
+if (compiler.version === '0.0.35') {
+  const next = structuredClone(q);
+  const newerManifest = structuredClone(compiler);
+  next.version = newerManifest.version = '0.0.36';
+  next.rejection_controls.result.actual_rejections = 6;
+  const provider = newerManifest.artifacts.find(row => row.path === 'current/lib_core.wasm');
+  provider.sha256 = hash('successor-provider-control');
+  const manifestBytes = Buffer.from(JSON.stringify(newerManifest));
+  next.product_manifest_sha256 = hash(manifestBytes);
+  const verifyNext = (receipt, bytes = manifestBytes) =>
+    assertCompilerQualification(receipt, next.version, compiler.compiler.sha256, next.product_manifest_sha256, bytes);
+  const managed = next.runs.filter(run => run.args.at(-1) === 'scripts/test-current-lib-api-v021.mjs');
+  for (const { result } of managed) {
+    result.provider = result.abi_namespace;
+    result.provider_sha256 = provider.sha256;
+  }
+  assert.equal(verifyNext(next), true);
+  assert.throws(() => verifyNext(next, compilerManifest), /compiler manifest identity/);
+  assert.throws(() => assertCompilerQualification(next, next.version, compiler.compiler.sha256, next.product_manifest_sha256),
+    /requires the exact compiler manifest/);
+  managed[0].result.provider_sha256 = compiler.artifacts.find(row => row.path === 'current/lib_core.wasm').sha256;
+  assert.throws(() => verifyNext(next), /qualified CoreLib must match/);
+}
 
 assert.equal(usesCurrentProductV3('0.0.20'), false);
 for(const p of ['scripts/update-current-corelib.mjs','scripts/corelib-abi.mjs','scripts/test-current-string-support-v031.mjs','scripts/test-canonical-checked-results-v031.mjs','scripts/test-canonical-host-sdk-v031.mjs','scripts/test-canonical-host-import-demand-v031.mjs']) {

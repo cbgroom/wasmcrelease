@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {compilerQualificationCoreLib, managedCoreLibAbi, usesManifestCoreLibQualification} from './current-release-version.mjs';
 import * as sidecar from '../current/index.mjs';
 import * as single from '../current/wasmc.mjs';
 (0,eval)(readFileSync(new URL('../current/wasmc.global.js',import.meta.url),'utf8'));
 const authority=JSON.parse(readFileSync(new URL('../current/compiler-release.json',import.meta.url),'utf8'));
 const checked=Number(authority.version.split('.')[2])>=27;
-const providerVersion=Number(authority.version.split('.')[2])>=31?'4.12.0-candidate.1':Number(authority.version.split('.')[2])>=30?'4.11.0-candidate.2':checked?'4.11.0-candidate.1':'4.9.1';
-const providerPin=authority.artifacts.find(x=>x.path==='current/lib_core.wasm').sha256;
+const providerVersion=usesManifestCoreLibQualification(authority.version)?managedCoreLibAbi:
+ Number(authority.version.split('.')[2])>=31?'4.12.0-candidate.1':Number(authority.version.split('.')[2])>=30?'4.11.0-candidate.2':checked?'4.11.0-candidate.1':'4.9.1';
+const providerPin=compilerQualificationCoreLib(authority).sha256;
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const source='package local:current_lib_api; interface api {run: func() -> u32 {let mut values: list<u32> = list.new(); values.push(7); return values.len();}} world app {export api;}';
 let oracles=0,calls=0;
@@ -83,4 +85,4 @@ world app { export api; }
   capacity.collection_capacity = results;
 }
 
-console.log(JSON.stringify({accepted:true,provider:providerVersion,provider_sha256:providerPin,abi_namespace:'wasmc:lib/wasmc.lib_managed_object_heap@4.9.0',compileLib_oracles:oracles,instantiateLib_oracles:oracles,calls,boolean_conditional_calls:booleanCalls,boolean_numeric_rejections:booleanTypeNegatives,old_provider_fallback:false,...capacity}));
+console.log(JSON.stringify({accepted:true,provider:providerVersion,provider_sha256:providerPin,abi_namespace:managedCoreLibAbi,compileLib_oracles:oracles,instantiateLib_oracles:oracles,calls,boolean_conditional_calls:booleanCalls,boolean_numeric_rejections:booleanTypeNegatives,old_provider_fallback:false,...capacity}));

@@ -322,3 +322,24 @@ before candidate freeze. Incomplete flags and a wrong catalog pin were
 rejected. The offline candidate Source receipt check rejected missing
 custody and a changed producer SHA256. A complete Std successor candidate
 still requires the successful dual-SDK refresh.
+
+## Compiler qualification and CoreLib identities
+
+The successor managed-App qualification reads the default CoreLib pin
+from the independently digested compiler manifest. The test verifies the
+actual CoreLib used by sidecar ESM, embedded ESM and the classic carrier.
+Historical qualification receipts keep their original provider checks.
+The sealed Canonical Host string fixture binds the successor compiler
+and keeps its historical CoreLib at the digest-addressed companion path
+in that compiler manifest. This preserves the fixture's original provider
+identity while the managed App exercises the default successor carrier.
+
+On the staged source-free carriers, Node, Bun and Deno passed 2,304
+managed calls with successor CoreLib SHA256
+`7b343d7cafa41c74fd446cc4194953b239665de73c085a7dea92a29f4bd7d00d`.
+The same compiler and frozen fixture provider passed Canonical Host
+string compile checks on all three engines and 1,168 Guest calls on
+Node and Deno. The manifest-binding controls reject a stale default
+CoreLib digest, a missing manifest, and a mismatched manifest identity.
+The rehearsal ran with temporary stage metadata and leaves the formal
+compiler qualification receipt pending.
