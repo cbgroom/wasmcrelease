@@ -12,6 +12,7 @@ const manifestSha = surface.manifest_sha256;
 const {sdk,root: sdkRoot} = verifyMemoryBrowserSdk(read,manifestSha);
 const payload = file => read(`${sdkRoot}/${file}`);
 assert.equal(payload(sdk.component).subarray(0,8).toString('hex'),'0061736d0d000100');
+assert.equal(payload(sdk.wit).toString().match(/^package ([^;]+);/m)?.[1],sdk.wit_route);
 for (const file of [sdk.component,sdk.browser_entry,sdk.host_git_reader]) {
   assert.doesNotMatch(payload(file).toString(),/\/(?:Users|home)\/[^\s/]+\//);
 }
@@ -41,6 +42,7 @@ assert.equal(hit.tag,'ok');
 assert.equal(hit.value.length,1);
 assert.equal(hit.value[0].identity,`${sdk.id}@${sdk.version}`);
 assert.equal(hit.value[0].source_path,`${sdkRoot}/${sdk.wit}`);
+assert.equal(hit.value[0].wit_route,sdk.wit_route);
 assert.equal(hit.value[0].delivery.manifest_sha256,manifestSha);
 assert.equal(hit.value[0].delivery.kind,'browser-sdk');
 assert.deepEqual(browser('git','backup','--offset','1').result.value,[]);

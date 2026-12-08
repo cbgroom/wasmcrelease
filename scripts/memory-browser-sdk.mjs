@@ -62,7 +62,9 @@ export function searchMemoryBrowserSdk(read, catalog, catalogSha, manifestSha, s
       // below carries the verified SDK WIT path and browser-specific delivery.
       source_path: `libspec/${sdk.id}/lib.wit`,
       wit_sha256: sdk.files[sdk.wit].sha256,
-      wit_route: sdk.wit_route,
+      // LibSearch requires its index route version to match the delivery
+      // version. The browser package and public WIT version independently.
+      wit_route: sdk.wit_route.replace(/@\d+\.\d+\.\d+$/, `@${sdk.version}`),
       description: sdk.description,
       delivery: null,
       apis: [],
@@ -76,6 +78,7 @@ export function searchMemoryBrowserSdk(read, catalog, catalogSha, manifestSha, s
     result.value = result.value.map(hit => ({
       ...hit,
       source_path: `${root}/${sdk.wit}`,
+      wit_route: sdk.wit_route,
       delivery: {
         kind: 'browser-sdk',
         manifest: `${root}/sdk.json`,
