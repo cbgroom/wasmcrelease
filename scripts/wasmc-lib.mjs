@@ -49,13 +49,25 @@ try{
     const selection={text:words.join(' '),package_id:v['--package']??null,
       profile:v['--profile']??null,bound_only:v['--bound-only']==='true'};
     const offset=Number(v['--offset']??0),limit=Number(v['--limit']??64);
-    if(v['--browser-sdk-sha256']){
+    const {browser_sdk: browserSurface} = JSON.parse(read('release-surfaces.json'));
+    const browserPin = v['--browser-sdk-sha256'] ??
+      (browserSurface?.library_deliveries && selection.package_id === 'mcpgit-resident-memory-browser'
+        ? browserSurface.manifest_sha256
+        : null);
+    if(browserPin){
       policy.verify(bytes,catalogSha,read,currentProductPaths(root));
       const {searchMemoryBrowserSdk}=await import('./memory-browser-sdk.mjs');
       output=searchMemoryBrowserSdk(read,checkedCurrentCatalog(bytes,catalogSha),catalogSha,
-        v['--browser-sdk-sha256'],selection,offset,limit);
+        browserPin,selection,offset,limit);
     }else{
       output=policy.search(bytes,catalogSha,read,selection,offset,limit,currentProductPaths(root));
+      const memory = output.result.tag === 'ok' && output.result.value.find(hit =>
+        hit.kind === 'package' && hit.package_id === 'mcpgit-resident-memory');
+      if(memory && browserSurface?.library_deliveries){
+        const {verifyMemoryLibraryDeliveries}=await import('./memory-browser-sdk.mjs');
+        const catalog=checkedCurrentCatalog(bytes,catalogSha);
+        memory.deliveries=verifyMemoryLibraryDeliveries(read,catalog,browserSurface);
+      }
     }
   }else if(command==='resolve'){
     const [id,version,...options]=args,v=flags(options,['--catalog-sha256','--manifest-sha256','--root-inventory-sha256']);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {currentProductReader,hash} from './current-lib-release-v3.mjs';
-import {verifyMemoryBrowserSdk} from './memory-browser-sdk.mjs';
+import {verifyMemoryBrowserSdk,verifyMemoryLibraryDeliveries} from './memory-browser-sdk.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = currentProductReader(root);
@@ -12,6 +12,7 @@ const manifestSha = surface.manifest_sha256;
 const {sdk,root: sdkRoot} = verifyMemoryBrowserSdk(read,manifestSha);
 const payload = file => read(`${sdkRoot}/${file}`);
 assert.equal(payload(sdk.component).subarray(0,8).toString('hex'),'0061736d0d000100');
+assert.equal(payload(sdk.wit).toString().match(/^package ([^;]+);/m)?.[1],sdk.wit_route);
 for (const file of [sdk.component,sdk.browser_entry,sdk.host_git_reader]) {
   assert.doesNotMatch(payload(file).toString(),/\/(?:Users|home)\/[^\s/]+\//);
 }
@@ -41,6 +42,7 @@ assert.equal(hit.tag,'ok');
 assert.equal(hit.value.length,1);
 assert.equal(hit.value[0].identity,`${sdk.id}@${sdk.version}`);
 assert.equal(hit.value[0].source_path,`${sdkRoot}/${sdk.wit}`);
+assert.equal(hit.value[0].wit_route,sdk.wit_route);
 assert.equal(hit.value[0].delivery.manifest_sha256,manifestSha);
 assert.equal(hit.value[0].delivery.kind,'browser-sdk');
 assert.deepEqual(browser('git','backup','--offset','1').result.value,[]);
@@ -52,7 +54,23 @@ const altered = path => path === `${sdkRoot}/${sdk.browser_entry}`
   : read(path);
 assert.throws(() => verifyMemoryBrowserSdk(altered,manifestSha),/browser SDK hash/);
 
+const defaultBrowser = cli('git','backup','--package',sdk.id,'--bound-only','true');
+assert.deepEqual(defaultBrowser.result, hit);
+assert.deepEqual(cli('--package',sdk.id,'--offset','1').result.value,[]);
+assert.deepEqual(cli('unrelated','--package',sdk.id).result.value,[]);
+
 const existing = cli('--package','mcpgit-resident-memory').result.value;
+const packageHit = existing.find(row => row.kind === 'package');
+assert.deepEqual(packageHit.deliveries.map(row => [row.kind,row.version]), [
+  ['core','0.2.0'],['component','0.2.0'],['browser-sdk','0.2.0'],
+]);
+assert.equal(packageHit.deliveries[2].manifest.sha256,manifestSha);
 assert.ok(existing.some(row => row.identity === 'mcpgit-resident-memory@0.2.0' &&
   row.delivery.artifact_kind === 'wasm-core-component'));
+const catalog = JSON.parse(read('catalog/libs-current-v2.json'));
+const alteredDeliveries = path => path === surface.library_deliveries.path
+  ? Buffer.from('{}')
+  : read(path);
+assert.throws(() => verifyMemoryLibraryDeliveries(alteredDeliveries,catalog,surface),
+  /Memory library deliveries hash/);
 console.log(JSON.stringify({passed:true, identity:hit.value[0].identity, manifest_sha256:manifestSha}));

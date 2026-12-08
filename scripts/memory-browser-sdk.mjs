@@ -37,6 +37,47 @@ export function verifyMemoryBrowserSdk(read, expectedSha256) {
   return {sdk, root};
 }
 
+export function verifyMemoryLibraryDeliveries(read, catalog, surface) {
+  const libraryId = 'mcpgit-resident-memory';
+  const deliveryPath = `libs/${libraryId}/deliveries.json`;
+  assert.equal(surface.library_deliveries.path, deliveryPath);
+  const bytes = read(deliveryPath);
+  assert.equal(hash(bytes), surface.library_deliveries.sha256, 'Memory library deliveries hash');
+  const index = JSON.parse(bytes);
+  assert.equal(index.schema, 'wasmc.library-deliveries/v1');
+  assert.equal(index.library_id, libraryId);
+  assert.deepEqual(index.deliveries.map(row => row.kind), ['core', 'component', 'browser-sdk']);
+
+  const [core, component, browser] = index.deliveries;
+  const root = catalog.packages.find(row => row.id === libraryId);
+  assert.ok(root, 'Memory library catalog Root');
+  for (const [delivery, key] of [[core, 'artifact'], [component, 'component']]) {
+    assert.equal(delivery.package_id, root.id);
+    assert.equal(delivery.version, root.version);
+    assert.equal(delivery.manifest.path, `${root.root}/lib.json`);
+    assert.equal(delivery.manifest.sha256, root.manifest_sha256);
+    const pin = root.delivery[key];
+    assert.deepEqual(delivery.entry, {...pin, path: `${root.root}/${pin.path}`});
+  }
+
+  const {sdk, root: sdkRoot} = verifyMemoryBrowserSdk(read, surface.manifest_sha256);
+  assert.equal(browser.package_id, sdk.id);
+  assert.equal(browser.version, sdk.version);
+  assert.equal(browser.wit_package, sdk.wit_route);
+  assert.equal(browser.manifest.release_path, surface.manifest);
+  assert.equal(browser.manifest.sha256, surface.manifest_sha256);
+  assert.equal(browser.manifest.bytes, read(surface.manifest).length);
+  for (const [key, file] of [['entry', sdk.browser_entry], ['component', sdk.component],
+    ['host_git_reader', sdk.host_git_reader]]) {
+    assert.deepEqual(browser[key], {
+      path: `libs/${libraryId}/browser/${sdk.version}/${file}`,
+      ...sdk.files[file],
+      release_path: `${sdkRoot}/${file}`,
+    });
+  }
+  return index.deliveries;
+}
+
 export function searchMemoryBrowserSdk(read, catalog, catalogSha, manifestSha, selection, offset, limit) {
   const {sdk, root} = verifyMemoryBrowserSdk(read, manifestSha);
   const search = catalog.packages.find(row => row.id === 'wasmc-lib-search');
@@ -62,7 +103,9 @@ export function searchMemoryBrowserSdk(read, catalog, catalogSha, manifestSha, s
       // below carries the verified SDK WIT path and browser-specific delivery.
       source_path: `libspec/${sdk.id}/lib.wit`,
       wit_sha256: sdk.files[sdk.wit].sha256,
-      wit_route: sdk.wit_route,
+      // LibSearch requires its index route version to match the delivery
+      // version. The browser package and public WIT version independently.
+      wit_route: sdk.wit_route.replace(/@\d+\.\d+\.\d+$/, `@${sdk.version}`),
       description: sdk.description,
       delivery: null,
       apis: [],
@@ -76,6 +119,7 @@ export function searchMemoryBrowserSdk(read, catalog, catalogSha, manifestSha, s
     result.value = result.value.map(hit => ({
       ...hit,
       source_path: `${root}/${sdk.wit}`,
+      wit_route: sdk.wit_route,
       delivery: {
         kind: 'browser-sdk',
         manifest: `${root}/sdk.json`,
