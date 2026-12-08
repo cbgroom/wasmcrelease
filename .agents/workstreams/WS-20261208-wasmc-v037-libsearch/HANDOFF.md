@@ -47,3 +47,24 @@ smoke expected two commands in its first shell block. CI now selects the
 Browser smoke from the candidate closure, and the two new package commands
 have their own example. Both regression checks pass.
 The retained Std Root installed and executed from both GitHub and jsDelivr.
+
+## Development prerelease
+
+Frozen product commit 3c263b2d48da08d702f11a343c37d336523f37d4, product set
+003cfff8eacf55a0aa6ba7c83e6b7bf72ed5849ad1084186b4ea849bd7418f59.
+Public v0.0.37-dev.1 dereferences to 3c06e560b5a321decfda5596df91fb6f12c42deb.
+The anonymous Release asset matches the local candidate SHA256. jsDelivr
+returned the correct delivery index, SDK manifest, ESM, Component and Git
+reader bytes. All 21 local candidate checks passed.
+
+- LibSearch portable equivalence 48020943030 passed all 11 jobs.
+- Normal source-free qualification 48020942944 has 19 passing jobs. Job
+  147321600477 (macOS, Node, GitHub mirror) awaited a runner at 08:49 UTC.
+- The six retained Native archives match v0.0.36. The downloaded arm64 macOS
+  package passed actual portable, Native and managed execution checks.
+- The Browser SDK archive is byte-identical to the published standalone
+  0.2.0 asset and matches all 15 files in the release root.
+
+Formal promotion awaits the remaining consumer result and exact production
+rehearsal with both live Pi models and independent review. GitHub Latest
+remains v0.0.36.
