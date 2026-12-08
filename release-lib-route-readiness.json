@@ -17,22 +17,22 @@
     "identity": "wasmc:lib-search@0.6.0",
     "states": {
       "qualified": true,
-      "admitted": false,
+      "admitted": true,
       "included_in_product": true,
       "qualified_before_freeze": true,
       "admitted_before_freeze": false
     },
     "api_routes": 3,
-    "lifecycle_status": "dev-candidate"
+    "lifecycle_status": "main-candidate"
   },
   "lifecycle_authority": {
     "current_release": "release.json",
     "stages": "channels/dev.json, channels/main.json, channels/prod.json",
     "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-    "status": "dev-candidate"
+    "status": "main-candidate"
   },
   "valid_resolution_count": 1,
-  "only_valid_closure": "Verify all 44 Roots, 326 API routes and 370 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
+  "only_valid_closure": "Verify all 44 Roots, 345 API routes and 389 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
   "forbidden_shortcuts": [
     "treat admission as release",
     "infer lifecycle state from product presence or an admission snapshot",
@@ -118,12 +118,12 @@
       "current_source_custody_verified": true,
       "authority": "channels/candidates/0.0.37.json",
       "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
-      "rule": "The pinned producer refreshed Std and the catalog retained 43 qualified predecessor Roots."
+      "rule": "This release retains all 44 Roots and the verified Std producer from v0.0.36 and refreshes Resident Memory delivery discovery."
     },
     "lifecycle": {
-      "status": "dev-candidate",
+      "status": "main-candidate",
       "authority": "release.json and channels/prod.json",
-      "rule": "This candidate uses the development channel. The prod channel identifies the current release."
+      "rule": "This candidate uses the main channel. The prod channel identifies the current release."
     }
   },
   "pending_candidate_verification": {
@@ -142,6 +142,6 @@
     "current_source_custody_verified": true,
     "authority": "channels/candidates/0.0.37.json",
     "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
-    "rule": "The pinned producer refreshed Std and the catalog retained 43 qualified predecessor Roots."
+    "rule": "This release retains all 44 Roots and the verified Std producer from v0.0.36 and refreshes Resident Memory delivery discovery."
   }
 }
