@@ -20,6 +20,7 @@ function currentProductControls() {
     if(candidate.schema!=='wasmc.release-product-candidate/v3'||candidate.version!==catalog.version||candidate.current_catalog?.path!=='catalog/libs-current-v2.json'||candidate.current_catalog.sha256!==digest)throw Error('CI overlay candidate catalog identity drift');
     return {product:'scripts/test-json-overlay-product-ci-v1.mjs',license:'scripts/test-json-overlay-product-ci-v1.mjs',
       catalog:digest,overlayNotices:stdReplacement?'std-replacement-declared-notice-bytes':'json-overlay-declared-notice-bytes',
+      memoryBrowserDiscovery:!!candidate.current_release_closure?.browser_sdk?.deliveries,
       stdReplacement,jsonDerived:schema==='wasmc.json-derived-overlay-cohort/v1',cryptoAdditive:schema==='wasmc.crypto-additive-overlay-cohort/v1'};
   }
   if(schema==='wasmc.mixed-current-cohort/v1'){
@@ -110,7 +111,7 @@ export function suiteCases(family,runtime='node',mirror='github') {
     ...(current.cryptoAdditive?[item('crypto-additive-catalog-negatives','scripts/test-crypto-additive-overlay-v1.mjs'),
       item('canonical-host-crypto-ordinary-source','scripts/test-canonical-host-crypto-v033.mjs',runtime==='bun'?['--compiler-only']:[])]:[]),
     item('current-v3-product-identity','scripts/current-release-identity.mjs'),
-    ...(JSON.parse(readFileSync(join(root,'release-surfaces.json'))).browser_sdk?.library_deliveries
+    ...(current.memoryBrowserDiscovery
       ? [item('resident-memory-delivery-discovery','scripts/test-memory-browser-sdk.mjs')] : []),
     item('current-complete-product-reopen-negatives',current.product,['--product','.', '--catalog-sha256',current.catalog,'--out','target/ci/current-product-controls'],fixturePermissions),
     noticeCheck,

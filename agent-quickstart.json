@@ -93,7 +93,7 @@
       "check_commands": [
         "node scripts/lib-route-closure.mjs --check",
         "node scripts/current-compiler-integrity.mjs --require-qualification",
-        "node scripts/release-candidate.mjs verify channels/candidates/0.0.37.json --candidate-sha256 a3afb0d8c8bbb7b7dfaf59b07f35b5154fb6ea844f8f885663863bec314da01a"
+        "node scripts/release-candidate.mjs verify channels/candidates/0.0.37.json --candidate-sha256 1bb5814b981bbbdf674df34c4f16659a9b1670f057f7127c3b504f2d84f1722d"
       ],
       "required_additional_reads": [
         "release-lib-route-readiness.json"
@@ -101,7 +101,7 @@
       "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
       "pending_candidate_verification": {
         "path": "channels/candidates/0.0.37.json",
-        "candidate_sha256": "a3afb0d8c8bbb7b7dfaf59b07f35b5154fb6ea844f8f885663863bec314da01a",
+        "candidate_sha256": "1bb5814b981bbbdf674df34c4f16659a9b1670f057f7127c3b504f2d84f1722d",
         "status": "verified-exact-frozen-candidate",
         "rule": "Use this complete independent candidate SHA256; stage promotions must preserve its product set."
       },

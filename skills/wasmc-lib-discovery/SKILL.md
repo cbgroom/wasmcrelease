@@ -21,6 +21,11 @@ Run from the verified immutable product or tooling root:
 ```sh
 node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8
 node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8
+```
+
+Find Resident Memory delivery profiles with either exact package ID.
+
+```sh
 node scripts/wasmc-lib.mjs search --package mcpgit-resident-memory --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655
 node scripts/wasmc-lib.mjs search --package mcpgit-resident-memory-browser --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655
 ```

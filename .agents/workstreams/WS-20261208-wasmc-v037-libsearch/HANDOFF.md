@@ -40,3 +40,10 @@ passed 15 actual steps across the same three hosts. The archive SHA256 was
 d815a33684e512b90f634013324772ef128c2b9ec11fb1dda72e67163d284f63. Runtime
 carrier inputs retain those exact bytes in the successor. The three
 public receipts omit the local machine hostname.
+
+The first local candidate job found two integration regressions in the test
+harness. The routing fixture lacked release-surfaces metadata and the teaching
+smoke expected two commands in its first shell block. CI now selects the
+Browser smoke from the candidate closure, and the two new package commands
+have their own example. Both regression checks pass.
+The retained Std Root installed and executed from both GitHub and jsDelivr.
