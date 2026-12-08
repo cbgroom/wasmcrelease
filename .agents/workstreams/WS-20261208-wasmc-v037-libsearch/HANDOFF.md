@@ -68,3 +68,17 @@ reader bytes. All 21 local candidate checks passed.
 Formal promotion awaits the remaining consumer result and exact production
 rehearsal with both live Pi models and independent review. GitHub Latest
 remains v0.0.36.
+
+## Production publication
+
+The macOS job was cancelled before runner assignment. The job-level rerun
+used the same development commit and both public workflow aggregates passed.
+The first Pi cohort recorded a GLM identity-reporting failure. A complete
+same-tree retry and independent review passed both models and all six cases.
+The production tag is v0.0.37 at 8cbeefcb730b005aa153c68bc4f1a7ea22936cf5.
+
+GitHub Latest and the default package index both point to 0.0.37. All 23
+official assets were anonymously downloaded and verified. Both installation
+mirrors and the official arm64 macOS Native package executed successfully.
+The tagged jsDelivr SDK manifest route returned its 50 MB size-limit response.
+The exact-commit SDK routes and the GitHub Raw manifest were verified.
