@@ -1,11 +1,11 @@
 {
   "schema": "wasmc-public-release/v2",
   "name": "wasmc",
-  "version": "0.0.36",
-  "tag": "v0.0.36",
+  "version": "0.0.37",
+  "tag": "v0.0.37",
   "stage": "prod",
   "lib_source_authority": "c71f525478ba2c02bf3b743bb0088826d2f046be",
-  "staged_product_manifest": "channels/candidates/0.0.36.json",
+  "staged_product_manifest": "channels/candidates/0.0.37.json",
   "staged_qualification": "channels/main.json",
   "source_available": false,
   "compiler_source_available": false,
@@ -20,7 +20,7 @@
   },
   "source_commit": "c71f525478ba2c02bf3b743bb0088826d2f046be",
   "source_tree": "fb112a4f0c50693d4516f8bcda2845016edc6955",
-  "cdn": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@v0.0.36",
+  "cdn": "https://cdn.jsdelivr.net/gh/cbgroom/wasmcrelease@v0.0.37",
   "capabilities": [
     "package-manager-free Runtime compiler bootstrap on Node/Deno/Bun adapters",
     "compiler-owned structured diagnostics for Runtime repair loops",
@@ -58,7 +58,8 @@
     "Memory-next browser OPFS and IndexedDB with Git archive backup and verified restore",
     "Native managed run and configurable source, output, memory, and fuel budgets",
     "Bound LibSearch JSON and UTF-8 discovery hints",
-    "Std 1.6.0 ordinary bytes, Core and Component support bulk operations and both byte orders through one pinned Root and generated Rust 2024 SDKs."
+    "Std 1.6.0 ordinary bytes, Core and Component support bulk operations and both byte orders through one pinned Root and generated Rust 2024 SDKs.",
+    "Resident Memory LibSearch discovery reports Core, Component and browser delivery profiles and selects Browser SDK 0.2.0."
   ],
   "nonclaims": [
     "private compiler source",
@@ -86,10 +87,10 @@
     "registry": "runtime/registry-v0",
     "compiler_bytes": 1803355,
     "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
-    "product_candidate_commit": "853ddef87456a49e364d5acdbfdb9620d0fe61dc",
+    "product_candidate_commit": "c61783fe1cc7e832612a2b7653fce23bc4277aef",
     "product_candidate_repository": "cbgroom/wasmcrelease",
-    "evidence_commit": "ec415459eea0697b11479e14f016c0b2fc6ebfea",
-    "source_free_archive_sha256": "55d6de7d5c280b72adf84f95e8cb7566b8df8221ebaa2348824fbdbc2ca574c4",
+    "evidence_commit": "2f0a3c8a5bbc923a64eeb07490b3e9a911d5b481",
+    "source_free_archive_sha256": "d815a33684e512b90f634013324772ef128c2b9ec11fb1dda72e67163d284f63",
     "host_providers": [
       "node",
       "bun",
@@ -100,16 +101,16 @@
     "python_active_tree_allowed": false,
     "archive_scope": "Exact source-free Runtime subset archive; 15 actual Runtime steps; formal whole-public archive is independently verified after publication"
   },
-  "release_date": "2026-12-05",
+  "release_date": "2026-12-08",
   "artifact_inventory": {
     "path": "manifest.json",
     "integrity": "SHA256SUMS",
-    "artifacts": 1756
+    "artifacts": 1784
   },
-  "product_candidate_commit": "6a6e8bab5d6c6c5f9a09a3d9569d1440b0ed2b31",
-  "evidence_commit": "ec415459eea0697b11479e14f016c0b2fc6ebfea",
+  "product_candidate_commit": "3c263b2d48da08d702f11a343c37d336523f37d4",
+  "evidence_commit": "2f0a3c8a5bbc923a64eeb07490b3e9a911d5b481",
   "compiler_delivery": {
-    "preparation_receipt": "current/compiler-delivery-v036.json",
+    "preparation_receipt": "current/compiler-delivery-v037.json",
     "compatibility": "wasm2",
     "wasm": {
       "path": "wasmc_compiler.wasm",
@@ -126,11 +127,15 @@
     }
   },
   "browser_sdk": {
-    "path": "sdk/mcpgit-resident-memory-browser/0.1.0/sdk.json",
-    "sha256": "df2576c7de42cf93e8714ed874abca34d5efbe54919881c3743657b9f8497a3e",
-    "identity": "mcpgit-resident-memory-browser@0.1.0",
-    "release_asset": "mcpgit-resident-memory-browser-v0.1.0.tar.gz",
-    "archive_sha256": "f2db41b7c340626a6a2e9d37656b157b402685632e936cbc20af291517bff370"
+    "path": "sdk/mcpgit-resident-memory-browser/0.2.0/sdk.json",
+    "sha256": "e9c32349241e89fd6aaddf5de371bfc73327839adcdf1e5297578c8d062a772b",
+    "identity": "mcpgit-resident-memory-browser@0.2.0",
+    "release_asset": "mcpgit-resident-memory-browser-v0.2.0.tar.gz",
+    "archive_sha256": "6abde9b6e29abc0a6a1117998e1104b0e7f51562d03f2ee026bd6b687ba039b1",
+    "deliveries": {
+      "path": "libs/mcpgit-resident-memory/deliveries.json",
+      "sha256": "192a32096018701cd901878e0623f7b5c7e057299b3cac5deadb4f21512dcf76"
+    }
   },
   "stdlib": {
     "id": "wasmc-std",
