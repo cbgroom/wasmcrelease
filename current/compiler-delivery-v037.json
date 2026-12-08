@@ -1,0 +1,38 @@
+{
+  "schema": "wasmc.compiler-delivery-preparation/v1",
+  "source": {
+    "bytes": 2051979,
+    "sha256": "edb7589a5100b56a43e32e96150ce322872da5fec9a9aab4b1beb67455b2c12f"
+  },
+  "compiler": {
+    "path": "wasmc_compiler.wasm",
+    "bytes": 1803355,
+    "sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
+    "imports": 0,
+    "exports": 19
+  },
+  "gzip": {
+    "path": "wasmc_compiler.wasm.gz",
+    "bytes": 671237,
+    "sha256": "99aa5002ad2daf1006dd6cd0259230e2bbd318c31d9707d4dac57565fcc12a9c",
+    "decoded_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3"
+  },
+  "compatibility": "wasm2",
+  "toolchain": {
+    "binaryen": "wasm-opt version 126",
+    "flags": [
+      "-Oz",
+      "--mvp-features",
+      "--enable-mutable-globals",
+      "--enable-sign-ext",
+      "--enable-nontrapping-float-to-int",
+      "--enable-bulk-memory",
+      "--enable-reference-types",
+      "--enable-multivalue",
+      "--enable-simd"
+    ],
+    "validator": "wasm-tools 1.255.0",
+    "gzip_level": 9,
+    "zlib": "1.2.12"
+  }
+}

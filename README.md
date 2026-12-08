@@ -1,11 +1,9 @@
-# WAsmC 0.0.36
+# WAsmC 0.0.37
 
-WAsmC v0.0.36 adds bulk byte operations and fixed-width endian access through
-Std 1.6.0. The ordinary `bytes::` route and the generated Rust SDKs use
-the same Std Root and checked CoreLib transport. The compiler is delivered
-as Wasm and gzip after Wasm 2.0-compatible Binaryen `-Oz`.
-The catalog retains the published JSON 0.2.4 and crypto 0.0.2 Roots.
-Runtime memory budgets and explicit Host input bounds apply.
+WAsmC v0.0.37 refreshes Resident Memory discovery. The default library search
+reports Core, Component and Browser SDK delivery profiles. The Browser SDK
+entry selects Memory-next 0.2.0. The WAsmC compiler and the published Std
+1.6.0 and LibSearch 0.6.0 binaries retain their previous bytes.
 
 Start with [AGENTS.md](AGENTS.md) or [agent-quickstart.json](agent-quickstart.json).
 Read [agent-release-orientation.json](agent-release-orientation.json) and run its
@@ -45,7 +43,7 @@ The pinned catalog owns complete Roots, WIT, SDK views and dependency notices.
 Its 44 package routes and 345 API routes give 389 exact search entries.
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874 --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8
 node examples/base64/run.mjs
 ```
 
@@ -81,4 +79,4 @@ capability. System Telemetry supports its declared Component resource view;
 ordinary-source direct resource methods remain unsupported. Client Foundation
 and Gateway remain incubating.
 
-See the [v0.0.36 delivery notes](docs/RELEASE_V036.md) and the [v0.0.33 crypto admission](docs/RELEASE_V033.md).
+See the [v0.0.37 delivery notes](docs/RELEASE_V037.md) and the [v0.0.33 crypto admission](docs/RELEASE_V033.md).

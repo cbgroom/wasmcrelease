@@ -110,6 +110,8 @@ export function suiteCases(family,runtime='node',mirror='github') {
     ...(current.cryptoAdditive?[item('crypto-additive-catalog-negatives','scripts/test-crypto-additive-overlay-v1.mjs'),
       item('canonical-host-crypto-ordinary-source','scripts/test-canonical-host-crypto-v033.mjs',runtime==='bun'?['--compiler-only']:[])]:[]),
     item('current-v3-product-identity','scripts/current-release-identity.mjs'),
+    ...(JSON.parse(readFileSync(join(root,'release-surfaces.json'))).browser_sdk?.library_deliveries
+      ? [item('resident-memory-delivery-discovery','scripts/test-memory-browser-sdk.mjs')] : []),
     item('current-complete-product-reopen-negatives',current.product,['--product','.', '--catalog-sha256',current.catalog,'--out','target/ci/current-product-controls'],fixturePermissions),
     noticeCheck,
     item('library-first-teaching-and-routes','scripts/test-library-first.mjs'),

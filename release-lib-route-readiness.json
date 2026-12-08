@@ -1,33 +1,35 @@
 {
   "schema": "wasmc.release-lib-route-readiness/v1",
   "route": "release-lib-route-readiness",
-  "request": "does this v0.0.36 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
+  "request": "does this v0.0.37 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
   "product": {
-    "version": "0.0.36",
+    "version": "0.0.37",
     "package_routes": 44,
     "api_routes": 345,
     "candidate_extras": 0,
-    "formal_release_ready": true,
-    "blocking_conditions": [],
+    "formal_release_ready": false,
+    "blocking_conditions": [
+      "public qualification and production admission pending"
+    ],
     "index_entries": 389
   },
   "active_search": {
     "identity": "wasmc:lib-search@0.6.0",
     "states": {
       "qualified": true,
-      "admitted": true,
+      "admitted": false,
       "included_in_product": true,
       "qualified_before_freeze": true,
       "admitted_before_freeze": false
     },
     "api_routes": 3,
-    "lifecycle_status": "prod-view"
+    "lifecycle_status": "dev-candidate"
   },
   "lifecycle_authority": {
     "current_release": "release.json",
     "stages": "channels/dev.json, channels/main.json, channels/prod.json",
     "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-    "status": "prod-view"
+    "status": "dev-candidate"
   },
   "valid_resolution_count": 1,
   "only_valid_closure": "Verify all 44 Roots, 326 API routes and 370 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -38,7 +40,7 @@
     "rewrite any immutable release or prerelease tag"
   ],
   "authorities": [
-    "channels/candidates/0.0.36.json",
+    "channels/candidates/0.0.37.json",
     "catalog/libs-current-v2.json",
     "catalog/lib-route-closure.json",
     "release.json",
@@ -49,26 +51,26 @@
   "check_commands": [
     "node scripts/lib-route-closure.mjs --check",
     "node scripts/current-compiler-integrity.mjs --require-qualification",
-    "node scripts/release-candidate.mjs verify channels/candidates/0.0.36.json --candidate-sha256 f1ba1429c7adceb4d5e48ac15dd2d74f3d20f958ee7a1f84ced7600e26dc852d"
+    "node scripts/release-candidate.mjs verify channels/candidates/0.0.37.json --candidate-sha256 a3afb0d8c8bbb7b7dfaf59b07f35b5154fb6ea844f8f885663863bec314da01a"
   ],
   "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
   "current_product": {
-    "version": "0.0.36",
+    "version": "0.0.37",
     "compiler": {
       "path": "current/wasmc_compiler.wasm",
       "bytes": 1803355,
       "sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
       "source_commit": "c71f525478ba2c02bf3b743bb0088826d2f046be",
-      "source_build_receipt_sha256": "f8c15a7fc1ea0b82ce510959dec3a0c2b42dd855bf962da89af9cacaf7436a0b",
+      "source_build_receipt_sha256": "09a5c4147b577c5d2f87443a3ace37e0f0caa3e3cab7ae31e50a559cc61f9890",
       "imports": 0,
       "source_free_qualification": {
         "path": "current/qualification.json",
         "bytes": 25431,
-        "sha256": "6414bf7eb6c02c5ba95f297b625aecaa4b5214bccdef964cdcb13cf09f2f847d",
+        "sha256": "3da9d26062429fd08f35a166445e6b56e3fa22b07dad3f36267f4477b07d563c",
         "accepted": true,
         "runs": 30,
         "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
-        "product_manifest_sha256": "ae1b6a82f3ec04780b681f3df6d1dc4520e6b4aef4de9849e15c1471a8597afa",
+        "product_manifest_sha256": "ba5121d9d5a34527ee118eb37eb802fb15b82c74c80049a402eedf4103afb49c",
         "not_whole42_Q0": true,
         "not_controlled_model_pair_qualification": true
       },
@@ -81,7 +83,7 @@
     },
     "catalog": {
       "path": "catalog/libs-current-v2.json",
-      "sha256": "cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874",
+      "sha256": "7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655",
       "package_routes": 44,
       "api_routes": 345,
       "entries": 389
@@ -104,7 +106,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": true
+      "released": false
     },
     "qualification": {
       "kind": "scoped-std-replacement",
@@ -114,19 +116,19 @@
       "retained_packages": 43,
       "fresh_full_q0": false,
       "current_source_custody_verified": true,
-      "authority": "channels/candidates/0.0.36.json",
+      "authority": "channels/candidates/0.0.37.json",
       "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
       "rule": "The pinned producer refreshed Std and the catalog retained 43 qualified predecessor Roots."
     },
     "lifecycle": {
-      "status": "prod-rehearsal-view",
+      "status": "dev-candidate",
       "authority": "release.json and channels/prod.json",
-      "rule": "The exact production rehearsal requires independent Pi approval and publication."
+      "rule": "This candidate uses the development channel. The prod channel identifies the current release."
     }
   },
   "pending_candidate_verification": {
-    "path": "channels/candidates/0.0.36.json",
-    "candidate_sha256": "f1ba1429c7adceb4d5e48ac15dd2d74f3d20f958ee7a1f84ced7600e26dc852d",
+    "path": "channels/candidates/0.0.37.json",
+    "candidate_sha256": "a3afb0d8c8bbb7b7dfaf59b07f35b5154fb6ea844f8f885663863bec314da01a",
     "status": "verified-exact-frozen-candidate",
     "rule": "Use this complete independent candidate SHA256; stage promotions must preserve its product set."
   },
@@ -138,7 +140,7 @@
     "retained_packages": 43,
     "fresh_full_q0": false,
     "current_source_custody_verified": true,
-    "authority": "channels/candidates/0.0.36.json",
+    "authority": "channels/candidates/0.0.37.json",
     "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
     "rule": "The pinned producer refreshed Std and the catalog retained 43 qualified predecessor Roots."
   }

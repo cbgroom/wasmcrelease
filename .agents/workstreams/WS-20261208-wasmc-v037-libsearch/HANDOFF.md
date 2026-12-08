@@ -22,3 +22,21 @@ and manifest, payload and delivery-index tampering.
 
 This checkpoint is discovery source. Its v0.0.36 channels describe the
 predecessor and it has no v0.0.37 product candidate, promotion or publication.
+
+## Candidate qualification
+
+The v0.0.37 manifest uses the published v0.0.36 candidate as its retained
+producer receipt. Its validator compares the complete catalog apart from
+the release version and verifies the retained Root, input, and binary hashes.
+
+Node, Bun, and Deno passed 30 source-free compiler checks and seven negative
+controls. During rehearsal the successor Std fixture and the checked-profile
+digest needed version-specific projections. A second preflight reached the
+negative controls and found the predecessor qualification still in the
+disposable archive. The passing run used the intended clean archive.
+
+A source-free Runtime test of carrier c61783fe1cc7e832612a2b7653fce23bc4277aef
+passed 15 actual steps across the same three hosts. The archive SHA256 was
+d815a33684e512b90f634013324772ef128c2b9ec11fb1dda72e67163d284f63. Runtime
+carrier inputs retain those exact bytes in the successor. The three
+public receipts omit the local machine hostname.

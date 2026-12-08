@@ -16,7 +16,7 @@ import {all18Targets,needsFutureLibLicenseGate,validateFutureLibLicenses} from '
 import {historicalNoticeProductInputs} from './current-license-policy-v3.mjs';
 import {validateJsonDerivedSourceAdmission} from './json-derived-source-admission-v1.mjs';
 import {verifyCompilerDelivery} from './compiler-delivery-integrity.mjs';
-import {verifyMemoryBrowserSdk} from './memory-browser-sdk.mjs';
+import {verifyMemoryBrowserSdk,verifyMemoryLibraryDeliveries} from './memory-browser-sdk.mjs';
 import {verifyMixedFromCatalog} from './mixed-current-product-v1.mjs';
 import {verifyPublicJsonOverlayPinned} from './json-overlay-public-v1.mjs';
 import {verifyCurrentOverlayPinned,verifyCryptoAdditiveOverlayPinned,cryptoOverlayPaths,priorRelease as cryptoPriorRelease,added as cryptoAdded} from './crypto-additive-overlay-v1.mjs';
@@ -479,6 +479,7 @@ export function currentV3ProductInputsForVersion(version){
   return [...currentV3ProductInputs,currentCompatibilityPath(version),
     ...(compilerDeliveryReceiptPath(version)?['scripts/prepare-compiler-delivery.mjs','scripts/compiler-delivery-integrity.mjs','scripts/test-compiler-delivery.mjs','docs/RELEASE_V034.md']:[]),
     ...(version==='0.0.35'?['libspec/discovery-hints.json','scripts/test-glue-lib-discovery.mjs','scripts/test-memory-browser-sdk.mjs']:[]),
+    ...(version==='0.0.37'?['channels/candidates/0.0.36.json','libs/mcpgit-resident-memory/deliveries.json']:[]),
     ...(Number(version.split('.')[2])>=30?['scripts/ci-rust-search-recovery.mjs','admission/string-storage-v030.json','admission/string-text-v030/options-v2.json','admission/string-text-v030/previous-cohort-v1.json']:[]),
     ...(usesSuccessorCompilerCarrier(version)?['scripts/test-current-compiler-byte-boundary-v031.mjs','scripts/materialize-canonical-host-v031.mjs','scripts/test-canonical-host-capacity-v031.mjs']:[]),
     ...(Number(version.split('.')[2])>=31?['scripts/current-normal-core-sdk-quota-check.mjs','scripts/test-current-normal-core-sdk-quota-check.mjs','scripts/update-current-corelib.mjs','scripts/corelib-abi.mjs','scripts/test-current-string-support-v031.mjs','scripts/test-canonical-checked-results-v031.mjs','scripts/test-canonical-host-sdk-v031.mjs','scripts/test-canonical-host-import-demand-v031.mjs','scripts/mixed-current-product-v1.mjs','scripts/project-frozen-search-index-v1.mjs']:[]),
@@ -593,6 +594,13 @@ export function currentCandidateClosure(candidate,read){
   const variant=currentProductVariant(catalogBytes,candidate.current_catalog.sha256,exact);
   if(variant==='json-derived'||variant==='crypto-additive')validateJsonDerivedSourceAdmission(candidate.derived_source_admission);
   if(variant==='std-replacement')validateStdCandidateSource(candidate,catalog,JSON.parse(exact(catalog.cohort.path)));
+  if(candidate.version==='0.0.37'){
+    assert.equal(variant,'std-replacement');
+    const prior=retainedDiscoveryPredecessor(candidate,catalog,exact);
+    for(const row of prior.product_files.filter(row=>retainedDiscoveryInput(row.path))){
+      assert.equal(hash(exact(row.path)),row.sha256,'retained input '+row.path);
+    }
+  }
   for(const path of currentProductInputsForVersion(candidate.version,variant))exact(path);
   validateCurrentCIProductInputs(candidate,read);
   if(catalog.version!==candidate.version)throw Error('current catalog release version drift');
@@ -646,7 +654,17 @@ export function currentCandidateClosure(candidate,read){
     ['json-overlay','json-derived','crypto-additive'].includes(variant)?
       verifyCurrentOverlayPinned(catalogBytes,candidate.current_catalog.sha256,exact,rootPaths):
       verifier(catalogBytes,candidate.current_catalog.sha256,exact,[...rows.keys()]);
-  if(candidate.version==='0.0.35'||variant==='std-replacement'){
+  if(candidate.version==='0.0.37'){
+    const path='sdk/mcpgit-resident-memory-browser/0.2.0/sdk.json';
+    const manifestSha=hash(exact(path));
+    const surface=JSON.parse(read('release-surfaces.json')).browser_sdk;
+    assert.equal(surface.manifest,path);
+    assert.equal(surface.manifest_sha256,manifestSha);
+    const deliveries=verifyMemoryLibraryDeliveries(
+      path=>path==='release-surfaces.json'?read(path):exact(path),catalog,surface);
+    closure.browser_sdk={path,sha256:manifestSha,deliveries:surface.library_deliveries,
+      wit_package:deliveries.find(row=>row.kind==='browser-sdk').wit_package};
+  }else if(candidate.version==='0.0.35'||variant==='std-replacement'){
     const path='sdk/mcpgit-resident-memory-browser/0.1.0/sdk.json';
     const manifestSha=hash(exact(path));
     const {sdk}=verifyMemoryBrowserSdk(path=>path==='release-surfaces.json'?read(path):exact(path),manifestSha);
@@ -682,6 +700,10 @@ export async function currentCandidateArguments(argv){
       options[key]=value;
     }
     return options;
+  }
+  if(argv[0]==='--retain-v036-libs'){
+    assert.equal(argv.length,1,'qualified predecessor identity is built into the discovery version');
+    return {kind:'retain-v036-libs'};
   }
   if(argv[0]==='--retain-v034-libs'){
     assert.equal(argv.length,2,'one frozen v0.0.34 checkout required');
@@ -865,12 +887,31 @@ function retainV033Libs(repo,checkout,version,libSource){
     public_input_paths:retained.map(row=>row.path),derived:previous.derived_source_admission};
 }
 
+const retainedDiscoveryManifest = 'channels/candidates/0.0.36.json';
+const retainedDiscoveryManifestSha = 'f1ba1429c7adceb4d5e48ac15dd2d74f3d20f958ee7a1f84ced7600e26dc852d';
+const retainedDiscoveryInput = path => /^(?:current-libs\/|libspec\/|licenses\/|standard\/|sdk\/wasmc-core-runtime\/|admission\/(?:std-|crypto-|json-overlay-)|catalog\/current-index-v2\.json$|current\/(?:lib_core\.wasm$|wasmc_compiler\.wasm(?:\.gz)?$|corelib\/))/.test(path);
+
+function retainedDiscoveryPredecessor(candidate,catalog,read){
+  const bytes=read(retainedDiscoveryManifest);
+  assert.equal(hash(bytes),retainedDiscoveryManifestSha,'immutable v0.0.36 candidate pin');
+  const prior=JSON.parse(bytes);
+  const oldCatalog=Buffer.from(JSON.stringify({...catalog,version:'0.0.36'},null,2)+'\n');
+  assert.equal(hash(oldCatalog),prior.current_catalog.sha256,'unchanged v0.0.36 catalog inputs');
+  assert.equal(candidate.compiler_source_authority,prior.compiler_source_authority);
+  assert.equal(candidate.lib_source_authority,prior.lib_source_authority);
+  assert.deepEqual(candidate.std_source_admission,prior.std_source_admission);
+  assert.deepEqual(candidate.derived_source_admission,prior.derived_source_admission);
+  return prior;
+}
+
 export async function createCurrentCandidate(repo,{compilerSource,libSource,version,currentOptions}){
   const mixed=currentOptions?.kind==='mixed'?await verifyCurrentCandidateMixed(repo,currentOptions):null;
   const std=currentOptions?.kind==='std-replacement'?
     await verifyStdCandidatePreflight(repo,currentOptions,libSource,version):null;
   let jsonOverlay=null;
   let derivedSource=std?.derivedSource??null;
+  const retainDiscovery=currentOptions?.kind==='retain-v036-libs';
+  if(retainDiscovery)assert.equal(version,'0.0.37');
   if(['retain-v033-libs','retain-v034-libs'].includes(currentOptions?.kind)){
     assert.equal(version,currentOptions.kind==='retain-v034-libs'?'0.0.35':'0.0.34');
     jsonOverlay=retainV033Libs(repo,currentOptions.checkout,version,libSource);
@@ -908,7 +949,7 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
   }
   const composed=currentOptions&&Object.hasOwn(currentOptions,'composition_cohort_sha256')
     ?verifyCurrentCandidateComposition(repo,currentOptions):null;
-  if(!composed&&!mixed&&!jsonOverlay&&!std){const {requireCurrentReleaseCohort}=await import('./lib-current-release-preflight.mjs');
+  if(!composed&&!mixed&&!jsonOverlay&&!std&&!retainDiscovery){const {requireCurrentReleaseCohort}=await import('./lib-current-release-preflight.mjs');
     await requireCurrentReleaseCohort(repo,currentOptions);}
   const read=path=>readFileSync(resolve(repo,path));
   const walk=p=>readdirSync(resolve(repo,p)).sort().flatMap(n=>{
@@ -919,6 +960,8 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
   });
   const catalogBytes=read('catalog/libs-current-v2.json'),catalog=checkedCurrentCatalog(catalogBytes,hash(catalogBytes));
   const variant=currentProductVariant(catalogBytes,hash(catalogBytes),read);
+  const retained=retainDiscovery?JSON.parse(read(retainedDiscoveryManifest)):null;
+  if(retained)assert.equal(variant,'std-replacement');
   if(mixed){assert.equal(variant,'mixed');assert.equal(mixed.qualification.catalog_sha256,hash(catalogBytes));}
   if(jsonOverlay){assert.equal(variant,currentOptions.kind==='retain-v031-libs'?'json-derived':['retain-v032-catalog','retain-v033-libs','retain-v034-libs'].includes(currentOptions.kind)?'crypto-additive':currentOptions.kind);assert.equal(jsonOverlay.catalog_sha256,hash(catalogBytes));}
   const directories=['current','dist','package','examples/current','examples/base64','examples/agent-quickstart','examples/lib-search','examples/agent-start','standard','sdk','runtime',...((composed||mixed||jsonOverlay||std)?catalog.packages.map(row=>row.root):['current-libs']),'licenses',
@@ -928,7 +971,7 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
   const compiler=JSON.parse(read('current/compiler-release.json'));
   assert.equal(compiler.version,version);assert.equal(compiler.source_commit,compilerSource);
   const compilerPaths=compiler.artifacts.map(row=>{assert.ok(safe(row.path),'unsafe compiler product input');return row.path;});
-  const paths=new Set([...(Number(version.split('.')[2])>=29?['lib-releases/wasmc-json/0.0.7/cold/canonical-template.json']:[]),...currentProductInputsForVersion(version,variant),...(composed?.product_inputs??[]),...(mixed?.product_inputs??[]),...(jsonOverlay?.public_input_paths??[]),...(std?.paths??[]),...compilerPaths,...directories.flatMap(walk),
+  const paths=new Set([...(Number(version.split('.')[2])>=29?['lib-releases/wasmc-json/0.0.7/cold/canonical-template.json']:[]),...currentProductInputsForVersion(version,variant),...(composed?.product_inputs??[]),...(mixed?.product_inputs??[]),...(jsonOverlay?.public_input_paths??[]),...(std?.paths??[]),...(retained?.product_files.filter(row=>retainedDiscoveryInput(row.path)).map(row=>row.path)??[]),...compilerPaths,...directories.flatMap(walk),
     'AGENTS.md','README.md','HOSTING.md','LANGUAGE.md','LIB.md','license-policy.json',
     '.github/workflows/lib-search.yml','.github/workflows/agent-discovery.yml','.github/workflows/source-free-consumer.yml','.github/workflows/host-lib-e2e.yml',
     'agent-evaluation/fresh-agent-learning-v2.json','docs/AGENT_DECISION_MODEL.md',`docs/RELEASE_V${version.split('.').slice(1).join('')}.md`,'scripts/release-candidate.mjs']);
@@ -952,6 +995,10 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
     product_files,product_set_sha256:hash(JSON.stringify(product_files))};
   if(derivedSource)candidate.derived_source_admission=derivedSource;
   if(std)candidate.std_source_admission=std.admission;
+  if(retained){
+    candidate.std_source_admission=retained.std_source_admission;
+    candidate.derived_source_admission=retained.derived_source_admission;
+  }
   candidate.current_release_closure=currentCandidateClosure(candidate,read);
   if(composed)assert.deepEqual(composed.closure,verifyCurrentRelease(catalogBytes,currentOptions.catalog_sha256,read,[...paths]),'composition creation read fence');
   else if(mixed){assert.deepEqual(candidate.current_release_closure,mixed.closure,'mixed creation read fence');}
@@ -960,8 +1007,8 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
     assert.deepEqual(closure,std.closure,'Std replacement creation read fence');
   }
   else if(jsonOverlay){assert.equal(candidate.current_release_closure.catalog_sha256,jsonOverlay.catalog_sha256);assert.equal(candidate.current_release_closure.index_entries,jsonOverlay.index_entries);}
-  else if(candidate.current_release_closure.refresh_receipt_sha256!==currentOptions.receipt_sha256||
-     candidate.current_release_closure.producer_sha256!==currentOptions.producer_sha256)throw Error('independent creation cohort identity drift');
+  else if(!retained&&(candidate.current_release_closure.refresh_receipt_sha256!==currentOptions.receipt_sha256||
+     candidate.current_release_closure.producer_sha256!==currentOptions.producer_sha256))throw Error('independent creation cohort identity drift');
   validateCandidate(candidate,read);return candidate;
 }
 

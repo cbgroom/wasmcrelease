@@ -7,7 +7,7 @@ metadata:
 
 # Library-first discovery
 
-Use the v0.0.36 product’s `catalog/libs-current-v2.json`, independently pinned
+Use the v0.0.37 product’s `catalog/libs-current-v2.json`, independently pinned
 below. It binds 44 complete current package Roots, including 17 native-source
 packages. LibSearch 0.6.0 executes lookup and paginated search over 44 package and
 345 API routes. A search result establishes discovery; channel authorities
@@ -19,18 +19,24 @@ physical-device support.
 Run from the verified immutable product or tooling root:
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874 --limit 8
-node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 cb30b31f7660c4e5d680d1c593229993bb56b83506f135e373248ff6e24e0874 --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8
+node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8
+node scripts/wasmc-lib.mjs search --package mcpgit-resident-memory --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655
+node scripts/wasmc-lib.mjs search --package mcpgit-resident-memory-browser --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655
 ```
 
 The first query returns identity
 `wasmc-std@1.6.0/base64#try-decode-standard` and WIT route
 `wasmc:std@1.6.0/base64#try-decode-standard`. The response has schema
-`wasmc.public-current-lib-search/json-overlay-v1` and `result.tag=ok`; results are in
+`wasmc.public-current-lib-search/std-replacement-v1` and `result.tag=ok`; results are in
 `result.value`. Each hit contains identity, package_id, version, profile,
 source_path, wit_route and exact delivery pins. Read the corresponding catalog
 row's `root`, then its pinned `lib.json`, Skill and WIT. Relative artifact paths
 belong to that Root. Do not infer old hit fields or reconstruct an SDK path.
+
+The Resident Memory package hit lists all three delivery profiles. Use the
+Browser SDK package query for its ES module and exact WIT identity. The browser
+package is delivered as an SDK while the Core and Component share a Lib Root.
 
 All query tokens must match with ASCII case folding and stable identity order.
 Use explicit `--offset N --limit N` pagination. The default page size is 64. Package/profile
