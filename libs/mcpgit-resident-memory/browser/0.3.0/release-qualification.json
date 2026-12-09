@@ -1,0 +1,104 @@
+{
+  "source_commit": "4881fde036f6d47ab4063bd785a672bdb6d23a85",
+  "full_gate": "pass",
+  "component_compatibility": {
+    "oldConstructorAndPublish": true,
+    "openPackedAndPublish": true,
+    "malformedPackedRejected": true,
+    "extractedWitExact": true
+  },
+  "browser_recovery": {
+    "opfs": {
+      "reopen": {
+        "passed": true,
+        "backend": "opfs",
+        "indexed": true,
+        "rows": 1000000,
+        "batch": 16000,
+        "phase": "reopen",
+        "firstWrite": {
+          "openMs": 58.6700000166893,
+          "checkpointKernelMs": 0.824999988079071,
+          "historyDeferredBefore": true,
+          "historyDeferredAfter": true,
+          "commitMs": 14.224999964237213,
+          "navigationToAckMs": 243.010009765625,
+          "backend": "opfs",
+          "revision": "9306f7f1640345d506df79cfcba48b83cff02475",
+          "replayedDeltas": 1,
+          "mode": "paged",
+          "incrementalCheckpoint": true,
+          "checkpointSequence": 67
+        }
+      },
+      "verify": {
+        "passed": true,
+        "backend": "opfs",
+        "indexed": true,
+        "rows": 1000000,
+        "batch": 16000,
+        "phase": "verify",
+        "verifiedFirstWrite": {
+          "revision": "9306f7f1640345d506df79cfcba48b83cff02475",
+          "replayedDeltas": 4,
+          "receiptAndHistory": true,
+          "retainedSuffixReceipts": 3,
+          "retainedTargetVersions": [
+            1,
+            2,
+            3
+          ],
+          "workspaceChanges": true,
+          "duplicateReplay": true,
+          "staleRejected": true
+        }
+      }
+    },
+    "indexeddb": {
+      "reopen": {
+        "passed": true,
+        "backend": "indexeddb",
+        "indexed": true,
+        "rows": 1000000,
+        "batch": 16000,
+        "phase": "reopen",
+        "firstWrite": {
+          "openMs": 72.875,
+          "checkpointKernelMs": 0.8199999928474426,
+          "historyDeferredBefore": true,
+          "historyDeferredAfter": true,
+          "commitMs": 14.495000004768372,
+          "navigationToAckMs": 235.26513671875,
+          "backend": "indexeddb",
+          "revision": "9306f7f1640345d506df79cfcba48b83cff02475",
+          "replayedDeltas": 1,
+          "mode": "paged",
+          "incrementalCheckpoint": true,
+          "checkpointSequence": 67
+        }
+      },
+      "verify": {
+        "passed": true,
+        "backend": "indexeddb",
+        "indexed": true,
+        "rows": 1000000,
+        "batch": 16000,
+        "phase": "verify",
+        "verifiedFirstWrite": {
+          "revision": "9306f7f1640345d506df79cfcba48b83cff02475",
+          "replayedDeltas": 4,
+          "receiptAndHistory": true,
+          "retainedSuffixReceipts": 3,
+          "retainedTargetVersions": [
+            1,
+            2,
+            3
+          ],
+          "workspaceChanges": true,
+          "duplicateReplay": true,
+          "staleRejected": true
+        }
+      }
+    }
+  }
+}

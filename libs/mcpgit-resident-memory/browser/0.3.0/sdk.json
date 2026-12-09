@@ -1,0 +1,87 @@
+{
+  "schema": "wasmc.browser-sdk/v1",
+  "id": "mcpgit-resident-memory-browser",
+  "version": "0.3.0",
+  "candidate_release": "0.3.0",
+  "source_commit": "4881fde036f6d47ab4063bd785a672bdb6d23a85",
+  "target": "wasm32-wasip2",
+  "wit_route": "mcpgit:resident-memory@0.1.0",
+  "description": "Memory-next Browser SDK with AgentIR, durable scalar indexes, paged checkpoint recovery, OPFS and IndexedDB, WebOS workspace ports, Git backup and verified restore.",
+  "browser_entry": "resident.mjs",
+  "host_git_reader": "workspace-git-reader.mjs",
+  "component": "component.wasm",
+  "wit": "lib.wit",
+  "index_workers": {
+    "indexeddb": "indexeddb-index-worker.mjs",
+    "opfs": "opfs-index-worker.mjs"
+  },
+  "receipt": "chrome-git-receipt.json",
+  "qualification": "release-qualification.json",
+  "release_tag": "memory-next-browser-v0.3.0",
+  "files": {
+    ".gitattributes": {
+      "bytes": 24,
+      "sha256": "a6aca0bc53f2f83f47d5a3a4d260082db6016f87b942c6b20553f1add764b129"
+    },
+    "LICENSE": {
+      "bytes": 3823,
+      "sha256": "7bca2d5818178e0bc14546700d39bf113d15139b1c3b6d1e62f621d4a276d6e3"
+    },
+    "README.md": {
+      "bytes": 832,
+      "sha256": "5c21c6fa2d6c78e800e8f9fb70d79e405c9390de91b01c0f95267b5424e3800b"
+    },
+    "SHA256SUMS": {
+      "bytes": 506,
+      "sha256": "6012ab9e4b7188a7eb06c41797bdfb7684a834a76bde5bcb429348da90d33bb8"
+    },
+    "chrome-git-receipt.json": {
+      "bytes": 1026,
+      "sha256": "a7589f23f2ac41a90751c4e5a33c4f7605031aa5dfd3e7f8f7d46ace65ddb34e"
+    },
+    "component.wasm": {
+      "bytes": 705930,
+      "sha256": "cad42526ad16df715a7f92b39a5f1815430257136b57f1dc5b906d9d00f5ee63"
+    },
+    "indexeddb-index-worker.mjs": {
+      "bytes": 10113,
+      "sha256": "158ea3de5aa0d501c5e341d5fe88a0df738c00d5b01fc6fc36d4c541a636d04d"
+    },
+    "lib.wit": {
+      "bytes": 3992,
+      "sha256": "75c78c90743a9d9849cb173de3ee6f9c43aebc2f285e1944327fdd6ac3b999d5"
+    },
+    "licenses/cargo-dependency-notices.txt": {
+      "bytes": 559706,
+      "sha256": "1bdfbbfd849e535e57cb3e6a491908556b7cbda24a14da658e7eaa2dc01f6112"
+    },
+    "licenses/jco-transpile.txt": {
+      "bytes": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "licenses/preview2-shim.txt": {
+      "bytes": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5"
+    },
+    "licenses/rust-library.html": {
+      "bytes": 1499465,
+      "sha256": "5647be074c8edf7339fd863055923a8fc80bc5610a8d4661ec3b767b9d392c27"
+    },
+    "opfs-index-worker.mjs": {
+      "bytes": 9188,
+      "sha256": "b1bf22ce66938b73b390e7f08098ee34ec85337b99560a116418703a7d6104ad"
+    },
+    "release-qualification.json": {
+      "bytes": 2932,
+      "sha256": "9e431a094acbda222084abeb7a585e232ec8197303aa08c2ad52036dc9e837ae"
+    },
+    "resident.mjs": {
+      "bytes": 1256948,
+      "sha256": "17b628d52f8bc3dcaeb00b4a33574b763f0d246c1bf18ed78782a220545cfd54"
+    },
+    "workspace-git-reader.mjs": {
+      "bytes": 1202,
+      "sha256": "4eea1b7bb368091b145f91dcb51db2d00e30a0b7f8ec611fa9ae74e659b7103c"
+    }
+  }
+}

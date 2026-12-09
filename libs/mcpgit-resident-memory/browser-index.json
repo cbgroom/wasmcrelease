@@ -1,0 +1,95 @@
+{
+  "schema": "wasmc.resident-browser-sdk-index/v1",
+  "catalog_sha256": "7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655",
+  "delivery_index": {
+    "schema": "wasmc.library-deliveries/v1",
+    "library_id": "mcpgit-resident-memory",
+    "deliveries": [
+      {
+        "kind": "core",
+        "package_id": "mcpgit-resident-memory",
+        "version": "0.2.0",
+        "release_tag": "v0.0.36",
+        "wit_package": "mcpgit:resident-memory@0.2.0",
+        "manifest": {
+          "path": "current-libs/mcpgit-resident-memory/0.2.0/lib.json",
+          "bytes": 5518,
+          "sha256": "0c4c15c39db528cc2aeb85123fd47964e297ec6153f96ae5f371c4e5a18f5e47"
+        },
+        "entry": {
+          "path": "current-libs/mcpgit-resident-memory/0.2.0/artifact.wasm",
+          "bytes": 171267,
+          "sha256": "f7b6c60eeafbf7ee3fb12c695cb288a26b3e73583da72755c62e93036f724011"
+        }
+      },
+      {
+        "kind": "component",
+        "package_id": "mcpgit-resident-memory",
+        "version": "0.2.0",
+        "release_tag": "v0.0.36",
+        "wit_package": "mcpgit:resident-memory@0.2.0",
+        "manifest": {
+          "path": "current-libs/mcpgit-resident-memory/0.2.0/lib.json",
+          "bytes": 5518,
+          "sha256": "0c4c15c39db528cc2aeb85123fd47964e297ec6153f96ae5f371c4e5a18f5e47"
+        },
+        "entry": {
+          "path": "current-libs/mcpgit-resident-memory/0.2.0/component.wasm",
+          "bytes": 179816,
+          "sha256": "c174b02cb81a65a58f87cfab1d6856d5b0620b5c6b8a0f01de36635fc76e334a"
+        }
+      },
+      {
+        "kind": "browser-sdk",
+        "package_id": "mcpgit-resident-memory-browser",
+        "version": "0.3.0",
+        "release_tag": "memory-next-browser-v0.3.0",
+        "wit_package": "mcpgit:resident-memory@0.1.0",
+        "manifest": {
+          "path": "libs/mcpgit-resident-memory/browser/0.3.0/sdk.json",
+          "bytes": 3111,
+          "sha256": "e5b375134d83c717a97d1e0ba58a65551208faa338e8148c9f707e848da055cf",
+          "release_path": "sdk/mcpgit-resident-memory-browser/0.3.0/sdk.json"
+        },
+        "entry": {
+          "path": "libs/mcpgit-resident-memory/browser/0.3.0/resident.mjs",
+          "bytes": 1256948,
+          "sha256": "17b628d52f8bc3dcaeb00b4a33574b763f0d246c1bf18ed78782a220545cfd54",
+          "release_path": "sdk/mcpgit-resident-memory-browser/0.3.0/resident.mjs"
+        },
+        "component": {
+          "path": "libs/mcpgit-resident-memory/browser/0.3.0/component.wasm",
+          "bytes": 705930,
+          "sha256": "cad42526ad16df715a7f92b39a5f1815430257136b57f1dc5b906d9d00f5ee63",
+          "release_path": "sdk/mcpgit-resident-memory-browser/0.3.0/component.wasm"
+        },
+        "host_git_reader": {
+          "path": "libs/mcpgit-resident-memory/browser/0.3.0/workspace-git-reader.mjs",
+          "bytes": 1202,
+          "sha256": "4eea1b7bb368091b145f91dcb51db2d00e30a0b7f8ec611fa9ae74e659b7103c",
+          "release_path": "sdk/mcpgit-resident-memory-browser/0.3.0/workspace-git-reader.mjs"
+        },
+        "index_workers": {
+          "indexeddb": {
+            "path": "libs/mcpgit-resident-memory/browser/0.3.0/indexeddb-index-worker.mjs",
+            "bytes": 10113,
+            "sha256": "158ea3de5aa0d501c5e341d5fe88a0df738c00d5b01fc6fc36d4c541a636d04d",
+            "release_path": "sdk/mcpgit-resident-memory-browser/0.3.0/indexeddb-index-worker.mjs"
+          },
+          "opfs": {
+            "path": "libs/mcpgit-resident-memory/browser/0.3.0/opfs-index-worker.mjs",
+            "bytes": 9188,
+            "sha256": "b1bf22ce66938b73b390e7f08098ee34ec85337b99560a116418703a7d6104ad",
+            "release_path": "sdk/mcpgit-resident-memory-browser/0.3.0/opfs-index-worker.mjs"
+          }
+        }
+      }
+    ]
+  },
+  "surface": {
+    "candidate_release": "0.3.0",
+    "manifest": "sdk/mcpgit-resident-memory-browser/0.3.0/sdk.json",
+    "manifest_sha256": "e5b375134d83c717a97d1e0ba58a65551208faa338e8148c9f707e848da055cf",
+    "qualification": "node scripts/test-resident-browser-sdk-index.mjs"
+  }
+}
