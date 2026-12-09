@@ -1,0 +1,76 @@
+{
+  "schema": "wasmc.canonical-checked-chunk-admission/v1",
+  "version": "0.0.38",
+  "accepted": true,
+  "scope": "Retain the qualified native frames; recheck the same compiler, provider and checked profile in the v0.0.38 candidate.",
+  "canonical_source": "c71f525478ba2c02bf3b743bb0088826d2f046be",
+  "build_source": "c71f525478ba2c02bf3b743bb0088826d2f046be",
+  "tested_native_source": "f5596196fa6115cdfe93339a92867b1139d45e4e",
+  "compiler": {
+    "path": "current/wasmc_compiler.wasm",
+    "bytes": 1803355,
+    "sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3"
+  },
+  "canonical_provider": {
+    "path": "current/lib_core.wasm",
+    "bytes": 84489,
+    "sha256": "7b343d7cafa41c74fd446cc4194953b239665de73c085a7dea92a29f4bd7d00d"
+  },
+  "profile_map": {
+    "path": "examples/current/canonical-host-v031/checked-chunk-profile.json",
+    "bytes": 4461,
+    "sha256": "60af78b36a97cd801e01e249ca4524da4dd5ab29139c10a6cf4278f7b8e91a03"
+  },
+  "native_plan": {
+    "path": "examples/current/canonical-host-v031/producer-assets/caller-plan.json",
+    "bytes": 23993,
+    "sha256": "91c1946f8086f7b08716daae9983b8e850393cc23f0eb3d5f759adcfbf28d76f"
+  },
+  "frame_expected": {
+    "path": "examples/current/canonical-host-v031/expected-frame.json",
+    "bytes": 2317,
+    "sha256": "99ff71a040297a411a58a107cf30ab511f665178e6167a8a414ca4adc8f27dfb"
+  },
+  "native_sealed_modules": 8,
+  "qualification": {
+    "native_frame_and_modules_match": true,
+    "isolated_host": {
+      "accepted": true,
+      "isolated_host": true,
+      "outcomes": [
+        200,
+        403,
+        409,
+        409,
+        200
+      ],
+      "rows": 4,
+      "commits": 2,
+      "transactions": 4,
+      "error_drops": 2,
+      "second_row_conflict_left_first_row_unwritten": true,
+      "explicit_write_import_required": true
+    },
+    "write_profile": {
+      "path": "examples/current/canonical-host-v031/table-transact-profile.json",
+      "bytes": 6290,
+      "sha256": "565bfb8bf15ce5b209aa43db09d00be907db4ffc3be214fa241c730f347a768e"
+    },
+    "read_profile": {
+      "path": "examples/current/canonical-checked-results-v2/checked-profile.json",
+      "bytes": 5455,
+      "sha256": "8cf1f0655b0ca7a24143d3ae3cb6e92222759ee0af743fefc38f037bcd62aaa3"
+    },
+    "exact_portable_replay": {
+      "runtime": "node",
+      "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
+      "compiled_frames": 4,
+      "native_parity": "034eb1a8ecfd6d98461b468ffba1db30786a059188a87c732013b4a7c379f73c",
+      "exact_native_modules": 8
+    },
+    "read_guest_calls": 800
+  },
+  "pending": [
+    "Complete portable compiler cohort, public consumer CI and formal publication"
+  ]
+}

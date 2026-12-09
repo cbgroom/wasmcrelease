@@ -479,7 +479,10 @@ export function currentV3ProductInputsForVersion(version){
   return [...currentV3ProductInputs,currentCompatibilityPath(version),
     ...(compilerDeliveryReceiptPath(version)?['scripts/prepare-compiler-delivery.mjs','scripts/compiler-delivery-integrity.mjs','scripts/test-compiler-delivery.mjs','docs/RELEASE_V034.md']:[]),
     ...(version==='0.0.35'?['libspec/discovery-hints.json','scripts/test-glue-lib-discovery.mjs','scripts/test-memory-browser-sdk.mjs']:[]),
-    ...(version==='0.0.37'?['channels/candidates/0.0.36.json','libs/mcpgit-resident-memory/deliveries.json']:[]),
+    ...(retainedDiscoveryPredecessors[version]?
+      [retainedDiscoveryPredecessors[version].path,'libs/mcpgit-resident-memory/deliveries.json']:[]),
+    ...(version==='0.0.38'?['libs/mcpgit-resident-memory/browser-index.json',
+      'scripts/test-resident-browser-sdk-index.mjs', 'scripts/wasmc-browser-sdk-search.mjs']:[]),
     ...(Number(version.split('.')[2])>=30?['scripts/ci-rust-search-recovery.mjs','admission/string-storage-v030.json','admission/string-text-v030/options-v2.json','admission/string-text-v030/previous-cohort-v1.json']:[]),
     ...(usesSuccessorCompilerCarrier(version)?['scripts/test-current-compiler-byte-boundary-v031.mjs','scripts/materialize-canonical-host-v031.mjs','scripts/test-canonical-host-capacity-v031.mjs']:[]),
     ...(Number(version.split('.')[2])>=31?['scripts/current-normal-core-sdk-quota-check.mjs','scripts/test-current-normal-core-sdk-quota-check.mjs','scripts/update-current-corelib.mjs','scripts/corelib-abi.mjs','scripts/test-current-string-support-v031.mjs','scripts/test-canonical-checked-results-v031.mjs','scripts/test-canonical-host-sdk-v031.mjs','scripts/test-canonical-host-import-demand-v031.mjs','scripts/mixed-current-product-v1.mjs','scripts/project-frozen-search-index-v1.mjs']:[]),
@@ -594,7 +597,7 @@ export function currentCandidateClosure(candidate,read){
   const variant=currentProductVariant(catalogBytes,candidate.current_catalog.sha256,exact);
   if(variant==='json-derived'||variant==='crypto-additive')validateJsonDerivedSourceAdmission(candidate.derived_source_admission);
   if(variant==='std-replacement')validateStdCandidateSource(candidate,catalog,JSON.parse(exact(catalog.cohort.path)));
-  if(candidate.version==='0.0.37'){
+  if(retainedDiscoveryPredecessors[candidate.version]){
     assert.equal(variant,'std-replacement');
     const prior=retainedDiscoveryPredecessor(candidate,catalog,exact);
     for(const row of prior.product_files.filter(row=>retainedDiscoveryInput(row.path))){
@@ -654,8 +657,9 @@ export function currentCandidateClosure(candidate,read){
     ['json-overlay','json-derived','crypto-additive'].includes(variant)?
       verifyCurrentOverlayPinned(catalogBytes,candidate.current_catalog.sha256,exact,rootPaths):
       verifier(catalogBytes,candidate.current_catalog.sha256,exact,[...rows.keys()]);
-  if(candidate.version==='0.0.37'){
-    const path='sdk/mcpgit-resident-memory-browser/0.2.0/sdk.json';
+  if(retainedDiscoveryPredecessors[candidate.version]){
+    const sdkVersion=retainedDiscoveryPredecessors[candidate.version].sdk;
+    const path=`sdk/mcpgit-resident-memory-browser/${sdkVersion}/sdk.json`;
     const manifestSha=hash(exact(path));
     const surface=JSON.parse(read('release-surfaces.json')).browser_sdk;
     assert.equal(surface.manifest,path);
@@ -701,9 +705,9 @@ export async function currentCandidateArguments(argv){
     }
     return options;
   }
-  if(argv[0]==='--retain-v036-libs'){
+  if(['--retain-v036-libs','--retain-v037-libs'].includes(argv[0])){
     assert.equal(argv.length,1,'qualified predecessor identity is built into the discovery version');
-    return {kind:'retain-v036-libs'};
+    return {kind:argv[0].slice(2)};
   }
   if(argv[0]==='--retain-v034-libs'){
     assert.equal(argv.length,2,'one frozen v0.0.34 checkout required');
@@ -887,16 +891,21 @@ function retainV033Libs(repo,checkout,version,libSource){
     public_input_paths:retained.map(row=>row.path),derived:previous.derived_source_admission};
 }
 
-const retainedDiscoveryManifest = 'channels/candidates/0.0.36.json';
-const retainedDiscoveryManifestSha = 'f1ba1429c7adceb4d5e48ac15dd2d74f3d20f958ee7a1f84ced7600e26dc852d';
+const retainedDiscoveryPredecessors = {
+  '0.0.37': { version: '0.0.36', path: 'channels/candidates/0.0.36.json',
+    sha256: 'f1ba1429c7adceb4d5e48ac15dd2d74f3d20f958ee7a1f84ced7600e26dc852d', sdk: '0.2.0' },
+  '0.0.38': { version: '0.0.37', path: 'channels/candidates/0.0.37.json',
+    sha256: '1bb5814b981bbbdf674df34c4f16659a9b1670f057f7127c3b504f2d84f1722d', sdk: '0.3.0' },
+};
 const retainedDiscoveryInput = path => /^(?:current-libs\/|libspec\/|licenses\/|standard\/|sdk\/wasmc-core-runtime\/|admission\/(?:std-|crypto-|json-overlay-)|catalog\/current-index-v2\.json$|current\/(?:lib_core\.wasm$|wasmc_compiler\.wasm(?:\.gz)?$|corelib\/))/.test(path);
 
 function retainedDiscoveryPredecessor(candidate,catalog,read){
-  const bytes=read(retainedDiscoveryManifest);
-  assert.equal(hash(bytes),retainedDiscoveryManifestSha,'immutable v0.0.36 candidate pin');
+  const predecessor=retainedDiscoveryPredecessors[candidate.version];
+  const bytes=read(predecessor.path);
+  assert.equal(hash(bytes),predecessor.sha256,'immutable predecessor candidate pin');
   const prior=JSON.parse(bytes);
-  const oldCatalog=Buffer.from(JSON.stringify({...catalog,version:'0.0.36'},null,2)+'\n');
-  assert.equal(hash(oldCatalog),prior.current_catalog.sha256,'unchanged v0.0.36 catalog inputs');
+  const oldCatalog=Buffer.from(JSON.stringify({...catalog,version:predecessor.version},null,2)+'\n');
+  assert.equal(hash(oldCatalog),prior.current_catalog.sha256,'unchanged predecessor catalog inputs');
   assert.equal(candidate.compiler_source_authority,prior.compiler_source_authority);
   assert.equal(candidate.lib_source_authority,prior.lib_source_authority);
   assert.deepEqual(candidate.std_source_admission,prior.std_source_admission);
@@ -910,8 +919,9 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
     await verifyStdCandidatePreflight(repo,currentOptions,libSource,version):null;
   let jsonOverlay=null;
   let derivedSource=std?.derivedSource??null;
-  const retainDiscovery=currentOptions?.kind==='retain-v036-libs';
-  if(retainDiscovery)assert.equal(version,'0.0.37');
+  const retainedDiscoveryVersion={'retain-v036-libs':'0.0.37','retain-v037-libs':'0.0.38'}[currentOptions?.kind];
+  const retainDiscovery=retainedDiscoveryVersion!==undefined;
+  if(retainDiscovery)assert.equal(version,retainedDiscoveryVersion);
   if(['retain-v033-libs','retain-v034-libs'].includes(currentOptions?.kind)){
     assert.equal(version,currentOptions.kind==='retain-v034-libs'?'0.0.35':'0.0.34');
     jsonOverlay=retainV033Libs(repo,currentOptions.checkout,version,libSource);
@@ -960,7 +970,7 @@ export async function createCurrentCandidate(repo,{compilerSource,libSource,vers
   });
   const catalogBytes=read('catalog/libs-current-v2.json'),catalog=checkedCurrentCatalog(catalogBytes,hash(catalogBytes));
   const variant=currentProductVariant(catalogBytes,hash(catalogBytes),read);
-  const retained=retainDiscovery?JSON.parse(read(retainedDiscoveryManifest)):null;
+  const retained=retainDiscovery?JSON.parse(read(retainedDiscoveryPredecessors[version].path)):null;
   if(retained)assert.equal(variant,'std-replacement');
   if(mixed){assert.equal(variant,'mixed');assert.equal(mixed.qualification.catalog_sha256,hash(catalogBytes));}
   if(jsonOverlay){assert.equal(variant,currentOptions.kind==='retain-v031-libs'?'json-derived':['retain-v032-catalog','retain-v033-libs','retain-v034-libs'].includes(currentOptions.kind)?'crypto-additive':currentOptions.kind);assert.equal(jsonOverlay.catalog_sha256,hash(catalogBytes));}

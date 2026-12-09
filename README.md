@@ -1,8 +1,8 @@
-# WAsmC 0.0.37
+# WAsmC 0.0.38
 
-WAsmC v0.0.37 refreshes Resident Memory discovery. The default library search
+WAsmC v0.0.38 refreshes Resident Memory discovery. The default library search
 reports Core, Component and Browser SDK delivery profiles. The Browser SDK
-entry selects Memory-next 0.2.0. The WAsmC compiler and the published Std
+entry selects Memory-next 0.3.0. The WAsmC compiler and the published Std
 1.6.0 and LibSearch 0.6.0 binaries retain their previous bytes.
 
 Start with [AGENTS.md](AGENTS.md) or [agent-quickstart.json](agent-quickstart.json).
@@ -43,7 +43,7 @@ The pinned catalog owns complete Roots, WIT, SDK views and dependency notices.
 Its 44 package routes and 345 API routes give 389 exact search entries.
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688 --limit 8
 node examples/base64/run.mjs
 ```
 
@@ -79,4 +79,4 @@ capability. System Telemetry supports its declared Component resource view;
 ordinary-source direct resource methods remain unsupported. Client Foundation
 and Gateway remain incubating.
 
-See the [v0.0.37 delivery notes](docs/RELEASE_V037.md) and the [v0.0.33 crypto admission](docs/RELEASE_V033.md).
+See the [v0.0.38 delivery notes](docs/RELEASE_V037.md) and the [v0.0.33 crypto admission](docs/RELEASE_V033.md).

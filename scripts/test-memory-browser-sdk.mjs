@@ -16,7 +16,7 @@ assert.equal(payload(sdk.wit).toString().match(/^package ([^;]+);/m)?.[1],sdk.wi
 for (const file of [sdk.component,sdk.browser_entry,sdk.host_git_reader]) {
   assert.doesNotMatch(payload(file).toString(),/\/(?:Users|home)\/[^\s/]+\//);
 }
-const checksums = [sdk.component,sdk.wit,sdk.browser_entry,sdk.host_git_reader]
+const checksums = [sdk.component,sdk.wit,sdk.browser_entry,...Object.values(sdk.index_workers ?? {}),sdk.host_git_reader]
   .map(file => `${hash(payload(file))}  ${file}\n`).join('');
 assert.equal(payload('SHA256SUMS').toString(),checksums);
 
@@ -62,9 +62,23 @@ assert.deepEqual(cli('unrelated','--package',sdk.id).result.value,[]);
 const existing = cli('--package','mcpgit-resident-memory').result.value;
 const packageHit = existing.find(row => row.kind === 'package');
 assert.deepEqual(packageHit.deliveries.map(row => [row.kind,row.version]), [
-  ['core','0.2.0'],['component','0.2.0'],['browser-sdk','0.2.0'],
+  ['core','0.2.0'],['component','0.2.0'],['browser-sdk',sdk.version],
 ]);
 assert.equal(packageHit.deliveries[2].manifest.sha256,manifestSha);
+if (sdk.index_workers) {
+  assert.deepEqual(hit.value[0].delivery.index_workers, Object.fromEntries(
+    Object.entries(sdk.index_workers).map(([backend, file]) => [backend, `${sdkRoot}/${file}`]),
+  ));
+  for (const [backend, file] of Object.entries(sdk.index_workers)) {
+    assert.deepEqual(packageHit.deliveries[2].index_workers[backend], {
+      path: `libs/mcpgit-resident-memory/browser/${sdk.version}/${file}`,
+      ...sdk.files[file], release_path: `${sdkRoot}/${file}`,
+    });
+    const tampered = path => path === `${sdkRoot}/${file}` ?
+      Buffer.from(payload(file)).fill(0,0,1) : read(path);
+    assert.throws(() => verifyMemoryBrowserSdk(tampered,manifestSha),/browser SDK hash/);
+  }
+}
 assert.ok(existing.some(row => row.identity === 'mcpgit-resident-memory@0.2.0' &&
   row.delivery.artifact_kind === 'wasm-core-component'));
 const catalog = JSON.parse(read('catalog/libs-current-v2.json'));

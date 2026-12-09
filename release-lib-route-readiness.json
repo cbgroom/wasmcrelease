@@ -3,31 +3,33 @@
   "route": "release-lib-route-readiness",
   "request": "does this v0.0.37 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
   "product": {
-    "version": "0.0.37",
+    "version": "0.0.38",
     "package_routes": 44,
     "api_routes": 345,
     "candidate_extras": 0,
-    "formal_release_ready": true,
-    "blocking_conditions": [],
+    "formal_release_ready": false,
+    "blocking_conditions": [
+      "public qualification and production admission pending"
+    ],
     "index_entries": 389
   },
   "active_search": {
     "identity": "wasmc:lib-search@0.6.0",
     "states": {
       "qualified": true,
-      "admitted": true,
+      "admitted": false,
       "included_in_product": true,
       "qualified_before_freeze": true,
       "admitted_before_freeze": false
     },
     "api_routes": 3,
-    "lifecycle_status": "prod-view"
+    "lifecycle_status": "dev-candidate"
   },
   "lifecycle_authority": {
     "current_release": "release.json",
     "stages": "channels/dev.json, channels/main.json, channels/prod.json",
     "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-    "status": "prod-view"
+    "status": "dev-candidate"
   },
   "valid_resolution_count": 1,
   "only_valid_closure": "Verify all 44 Roots, 345 API routes and 389 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -38,7 +40,7 @@
     "rewrite any immutable release or prerelease tag"
   ],
   "authorities": [
-    "channels/candidates/0.0.37.json",
+    "channels/candidates/0.0.38.json",
     "catalog/libs-current-v2.json",
     "catalog/lib-route-closure.json",
     "release.json",
@@ -49,7 +51,7 @@
   "check_commands": [
     "node scripts/lib-route-closure.mjs --check",
     "node scripts/current-compiler-integrity.mjs --require-qualification",
-    "node scripts/release-candidate.mjs verify channels/candidates/0.0.37.json --candidate-sha256 1bb5814b981bbbdf674df34c4f16659a9b1670f057f7127c3b504f2d84f1722d"
+    "node scripts/release-candidate.mjs verify channels/candidates/0.0.38.json --candidate-sha256 f8550d0a1fd0bb1b0e5f0d1449598eafe53248bdb9e588ee21fe73076a031cbf"
   ],
   "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
   "current_product": {
@@ -114,7 +116,7 @@
       "retained_packages": 43,
       "fresh_full_q0": false,
       "current_source_custody_verified": true,
-      "authority": "channels/candidates/0.0.37.json",
+      "authority": "channels/candidates/0.0.38.json",
       "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
       "rule": "This release retains all 44 Roots and the verified Std producer from v0.0.36 and refreshes Resident Memory delivery discovery."
     },
@@ -125,8 +127,8 @@
     }
   },
   "pending_candidate_verification": {
-    "path": "channels/candidates/0.0.37.json",
-    "candidate_sha256": "1bb5814b981bbbdf674df34c4f16659a9b1670f057f7127c3b504f2d84f1722d",
+    "path": "channels/candidates/0.0.38.json",
+    "candidate_sha256": "f8550d0a1fd0bb1b0e5f0d1449598eafe53248bdb9e588ee21fe73076a031cbf",
     "status": "verified-exact-frozen-candidate",
     "rule": "Use this complete independent candidate SHA256; stage promotions must preserve its product set."
   },
@@ -138,7 +140,7 @@
     "retained_packages": 43,
     "fresh_full_q0": false,
     "current_source_custody_verified": true,
-    "authority": "channels/candidates/0.0.37.json",
+    "authority": "channels/candidates/0.0.38.json",
     "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
     "rule": "This release retains all 44 Roots and the verified Std producer from v0.0.36 and refreshes Resident Memory delivery discovery."
   }

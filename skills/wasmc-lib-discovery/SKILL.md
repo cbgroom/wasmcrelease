@@ -7,7 +7,7 @@ metadata:
 
 # Library-first discovery
 
-Use the v0.0.37 product’s `catalog/libs-current-v2.json`, independently pinned
+Use the v0.0.38 product’s `catalog/libs-current-v2.json`, independently pinned
 below. It binds 44 complete current package Roots, including 17 native-source
 packages. LibSearch 0.6.0 executes lookup and paginated search over 44 package and
 345 API routes. A search result establishes discovery; channel authorities
@@ -19,15 +19,15 @@ physical-device support.
 Run from the verified immutable product or tooling root:
 
 ```sh
-node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8
-node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8
+node scripts/wasmc-lib.mjs search "base64 decode" --catalog-sha256 14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688 --limit 8
+node scripts/wasmc-lib.mjs search "counter" --catalog-sha256 14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688 --limit 8
 ```
 
 Find Resident Memory delivery profiles with either exact package ID.
 
 ```sh
-node scripts/wasmc-lib.mjs search --package mcpgit-resident-memory --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655
-node scripts/wasmc-lib.mjs search --package mcpgit-resident-memory-browser --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655
+node scripts/wasmc-lib.mjs search --package mcpgit-resident-memory --catalog-sha256 14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688
+node scripts/wasmc-lib.mjs search --package mcpgit-resident-memory-browser --catalog-sha256 14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688
 ```
 
 The first query returns identity

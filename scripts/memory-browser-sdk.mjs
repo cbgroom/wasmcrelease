@@ -34,6 +34,14 @@ export function verifyMemoryBrowserSdk(read, expectedSha256) {
   ]) {
     assert.ok(Object.hasOwn(sdk.files, file), `required browser SDK file ${file}`);
   }
+  if (sdk.index_workers !== undefined) {
+    assert.deepEqual(sdk.index_workers, {
+      indexeddb: 'indexeddb-index-worker.mjs', opfs: 'opfs-index-worker.mjs',
+    });
+    for (const file of Object.values(sdk.index_workers)) {
+      assert.ok(Object.hasOwn(sdk.files, file), `required browser index worker ${file}`);
+    }
+  }
   return {sdk, root};
 }
 
@@ -74,6 +82,15 @@ export function verifyMemoryLibraryDeliveries(read, catalog, surface) {
       ...sdk.files[file],
       release_path: `${sdkRoot}/${file}`,
     });
+  }
+  if (sdk.index_workers !== undefined) {
+    assert.deepEqual(browser.index_workers, Object.fromEntries(
+      Object.entries(sdk.index_workers).map(([backend, file]) => [backend, {
+        path: `libs/${libraryId}/browser/${sdk.version}/${file}`,
+        ...sdk.files[file],
+        release_path: `${sdkRoot}/${file}`,
+      }]),
+    ));
   }
   return index.deliveries;
 }
@@ -126,6 +143,8 @@ export function searchMemoryBrowserSdk(read, catalog, catalogSha, manifestSha, s
         manifest_sha256: manifestSha,
         browser_entry: `${root}/${sdk.browser_entry}`,
         host_git_reader: `${root}/${sdk.host_git_reader}`,
+        ...(sdk.index_workers && {index_workers: Object.fromEntries(
+          Object.entries(sdk.index_workers).map(([backend, file]) => [backend, `${root}/${file}`]))}),
       },
     }));
   }
