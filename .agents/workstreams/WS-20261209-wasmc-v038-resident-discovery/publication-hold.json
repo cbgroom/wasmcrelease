@@ -1,0 +1,65 @@
+{
+  "schema": "wasmc.v038-publication-hold/v1",
+  "recorded_utc": "2026-12-09T03:18:13.594193+00:00",
+  "rehearsal_commit": "9c1b4a5fba8a58ad37cd7d34723d6eede341bf83",
+  "main_candidate_commit": "6ae587ece60ed13a7bb0fedbf8c50c077f481eed",
+  "formal_publication": false,
+  "github_latest_observed": "v0.0.37",
+  "ci": {
+    "normal": {
+      "run": 48217643376,
+      "passed": 21
+    },
+    "libsearch": {
+      "run": 48217647731,
+      "passed": 12
+    }
+  },
+  "whole_release_integrity": "PASS",
+  "pi_models": [
+    {
+      "identity": "deepseek-v4.1-flash",
+      "cases": 6,
+      "accepted": false,
+      "total_output_tokens": 0,
+      "local_receipt_sha256": "d2930b0dfb9d2333515195cebfacca87aa60d80ab3dbbac76fc8cbe77951b3a6",
+      "fresh_minimal_probe_http": 404
+    },
+    {
+      "identity": "glm-5.3-flash",
+      "cases": 6,
+      "accepted": false,
+      "total_output_tokens": 0,
+      "local_receipt_sha256": "7f2fd29c9b19d4f99d0b4912e6c1a1a6cec5c2a35ea13dccdffbcdf1039defc0",
+      "fresh_minimal_probe_http": 404
+    }
+  ],
+  "blocking_operation": "formal publication pending exact-tree live Pi qualification and independent review",
+  "mirror_readback": {
+    "dev-jsdelivr": {
+      "matched": 5,
+      "files": 5
+    },
+    "rehearsal-github": {
+      "matched": 9,
+      "files": 9
+    },
+    "rehearsal-jsdelivr": {
+      "matched": 8,
+      "files": 9
+    },
+    "sdk-tag-jsdelivr": {
+      "matched": 5,
+      "files": 5
+    }
+  },
+  "rehearsal_mirror_failures": [
+    {
+      "route": "rehearsal-jsdelivr",
+      "path": "sdk/mcpgit-resident-memory-browser/0.3.0/indexeddb-index-worker.mjs",
+      "http": 403,
+      "accepted": false,
+      "diagnostic": "Package size exceeded the configured limit of 50 MB. Try https://github.com/cbgroom/wasmcrelease/tre"
+    }
+  ]
+}
