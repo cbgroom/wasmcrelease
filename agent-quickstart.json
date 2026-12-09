@@ -39,7 +39,7 @@
       ],
       "required_additional_reads": [],
       "final_answer_policy": "After agent-release-orientation.json passes its named check, report four fields and stop: the immutable tag, AGENTS.md as entrypoint, agent-release-orientation.json as authority, and the compiler path with its complete compiler.sha256. This check is sufficient even when the question asks what to verify before compiling. Run no second check and read no compiler inventory when it passes. A build source commit is provenance; its value is not needed to pin the public tag.",
-      "lifecycle_status": "main-candidate"
+      "lifecycle_status": "prod-view"
     },
     "release-lib-route-readiness": {
       "authority_file": "release-lib-route-readiness.json",
@@ -49,10 +49,8 @@
         "package_routes": 44,
         "api_routes": 345,
         "candidate_extras": 0,
-        "formal_release_ready": false,
-        "blocking_conditions": [
-          "public qualification and production admission pending"
-        ],
+        "formal_release_ready": true,
+        "blocking_conditions": [],
         "index_entries": 389
       },
       "active_search": {
@@ -65,13 +63,13 @@
           "admitted_before_freeze": false
         },
         "api_routes": 3,
-        "lifecycle_status": "main-candidate"
+        "lifecycle_status": "prod-view"
       },
       "lifecycle_authority": {
         "current_release": "release.json",
         "stages": "channels/dev.json, channels/main.json, channels/prod.json",
         "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-        "status": "main-candidate"
+        "status": "prod-view"
       },
       "valid_resolution_count": 1,
       "only_valid_closure": "Verify all 44 Roots, 345 API routes and 389 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -162,8 +160,8 @@
         "ordinary_source_u64": "supported",
         "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
         "compiler_source_authority": "c71f525478ba2c02bf3b743bb0088826d2f046be",
-        "lifecycle_status": "main-candidate",
-        "released": false
+        "lifecycle_status": "prod-view",
+        "released": true
       },
       "u32": "included in the v0.0.38 product compiler; no repair was required",
       "char": "not implemented on the cited producer authority and not released; arbitrary u32 is not a char substitute",
@@ -268,9 +266,9 @@
       "states": {
         "qualified": true,
         "admitted": true,
-        "released": false,
-        "discoverable": false,
-        "installable": false
+        "released": true,
+        "discoverable": true,
+        "installable": true
       },
       "catalog_snapshot_boundary": "The v0.0.38 catalog binds 44 complete Roots including Std 1.6.0. The release channel and immutable assets establish publication.",
       "exact_report": {
@@ -333,9 +331,9 @@
           "installed_root_verified": false
         },
         "lifecycle_authority": "release.json and channels/prod.json",
-        "released": false
+        "released": true
       },
-      "lifecycle_status": "main-candidate"
+      "lifecycle_status": "prod-view"
     },
     "host-authority-boundary": {
       "decision": "Inspect every generated import before instantiation and compare module, name, kind and signature with an application-owned exact allowlist.",
@@ -402,7 +400,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": false
+      "released": true
     },
     "qualification": {
       "kind": "scoped-std-replacement",
@@ -417,9 +415,9 @@
       "rule": "This release retains all 44 Roots from v0.0.37 and selects Resident Browser SDK 0.3.0 in default LibSearch."
     },
     "lifecycle": {
-      "status": "main-candidate",
+      "status": "prod-rehearsal-view",
       "authority": "release.json and channels/prod.json",
-      "rule": "This candidate uses the main channel. The prod channel identifies the current release."
+      "rule": "The exact production rehearsal requires independent Pi approval and publication."
     }
   }
 }

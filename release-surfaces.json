@@ -57,7 +57,7 @@
   "consumer_surfaces": [
     {
       "id": "lib-package",
-      "status": "candidate",
+      "status": "published",
       "roots": [
         "current-libs"
       ],
@@ -69,7 +69,7 @@
     },
     {
       "id": "host-sdk",
-      "status": "candidate",
+      "status": "published",
       "roots": [
         "sdk/wasmc-host",
         "sdk/wasmc-core-runtime"
@@ -84,7 +84,7 @@
     },
     {
       "id": "integrated-runtime-cli",
-      "status": "candidate",
+      "status": "published",
       "roots": [
         "runtime/wasmc-runtime-v0",
         "sdk/wasmc-native-compiler"
@@ -212,21 +212,21 @@
       "core-runtime-sdk": {
         "root": "sdk/wasmc-core-runtime",
         "skill": "sdk/wasmc-core-runtime/SKILL.md",
-        "release_status": "candidate",
+        "release_status": "published",
         "immutable_example": "v0.0.38",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
       },
       "host-sdk": {
         "root": "sdk/wasmc-host",
         "skill": "sdk/wasmc-host/SKILL.md",
-        "release_status": "candidate",
+        "release_status": "published",
         "immutable_example": "v0.0.38",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
       },
       "native-cli": {
         "root": "sdk/wasmc-native-compiler",
         "skill": "sdk/wasmc-native-compiler/SKILL.md",
-        "release_status": "candidate",
+        "release_status": "published",
         "immutable_example": "v0.0.38",
         "binary_packaging": "Use the checksum-verified Native CLI assets on the exact GitHub Release. GitHub Actions artifacts are not immutable release assets.",
         "immutable_example_scope": "Exact-tree Pi qualification and independent review authorize this release; the immutable tag and public asset readback are recorded separately."
@@ -332,7 +332,7 @@
         ]
       },
       "u64_ordinary_source": {
-        "status": "qualified-product-capability",
+        "status": "released",
         "positions": [
           "local",
           "parameter",
@@ -474,8 +474,8 @@
       "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
       "ordinary_source_u64": "supported",
       "reason": "The v0.0.38 compiler carries the qualified full-width ordinary-source u64 contract.",
-      "released": false,
-      "lifecycle_status": "main-candidate"
+      "released": true,
+      "lifecycle_status": "prod-view"
     },
     "adjacent_type_decisions": {
       "u32": "included in the v0.0.38 product compiler; no repair was required",
@@ -552,10 +552,8 @@
         "package_routes": 44,
         "api_routes": 345,
         "candidate_extras": 0,
-        "formal_release_ready": false,
-        "blocking_conditions": [
-          "public qualification and production admission pending"
-        ],
+        "formal_release_ready": true,
+        "blocking_conditions": [],
         "index_entries": 389
       },
       "active_search": {
@@ -815,15 +813,15 @@
         "identity": "wasmc-system-telemetry@0.0.1",
         "qualified": true,
         "admitted": true,
-        "released": false,
-        "discoverable": false,
-        "installable": false,
+        "released": true,
+        "discoverable": true,
+        "installable": true,
         "supported_routes": [
           "source-free-rust-component",
           "public-rust-host-sdk",
           "linux-explicit-generic-resource-acquisition"
         ],
-        "lifecycle_status": "main-candidate"
+        "lifecycle_status": "prod-view"
       }
     }
   },
@@ -880,7 +878,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": false
+      "released": true
     },
     "qualification": {
       "kind": "scoped-std-replacement",
@@ -895,9 +893,9 @@
       "rule": "This release retains all 44 Roots from v0.0.37 and selects Resident Browser SDK 0.3.0 in default LibSearch."
     },
     "lifecycle": {
-      "status": "main-candidate",
+      "status": "prod-rehearsal-view",
       "authority": "release.json and channels/prod.json",
-      "rule": "This candidate uses the main channel. The prod channel identifies the current release."
+      "rule": "The exact production rehearsal requires independent Pi approval and publication."
     }
   }
 }
