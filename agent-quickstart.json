@@ -39,7 +39,7 @@
       ],
       "required_additional_reads": [],
       "final_answer_policy": "After agent-release-orientation.json passes its named check, report four fields and stop: the immutable tag, AGENTS.md as entrypoint, agent-release-orientation.json as authority, and the compiler path with its complete compiler.sha256. This check is sufficient even when the question asks what to verify before compiling. Run no second check and read no compiler inventory when it passes. A build source commit is provenance; its value is not needed to pin the public tag.",
-      "lifecycle_status": "dev-candidate"
+      "lifecycle_status": "main-candidate"
     },
     "release-lib-route-readiness": {
       "authority_file": "release-lib-route-readiness.json",
@@ -59,19 +59,19 @@
         "identity": "wasmc:lib-search@0.6.0",
         "states": {
           "qualified": true,
-          "admitted": false,
+          "admitted": true,
           "included_in_product": true,
           "qualified_before_freeze": true,
           "admitted_before_freeze": false
         },
         "api_routes": 3,
-        "lifecycle_status": "dev-candidate"
+        "lifecycle_status": "main-candidate"
       },
       "lifecycle_authority": {
         "current_release": "release.json",
         "stages": "channels/dev.json, channels/main.json, channels/prod.json",
         "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-        "status": "dev-candidate"
+        "status": "main-candidate"
       },
       "valid_resolution_count": 1,
       "only_valid_closure": "Verify all 44 Roots, 345 API routes and 389 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -115,7 +115,7 @@
         "current_source_custody_verified": true,
         "authority": "channels/candidates/0.0.38.json",
         "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
-        "rule": "This release retains all 44 Roots and the verified Std producer from v0.0.36 and refreshes Resident Memory delivery discovery."
+        "rule": "This release retains all 44 Roots from v0.0.37 and selects Resident Browser SDK 0.3.0 in default LibSearch."
       }
     },
     "position-aware-capability-negative": {
@@ -162,7 +162,7 @@
         "ordinary_source_u64": "supported",
         "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
         "compiler_source_authority": "c71f525478ba2c02bf3b743bb0088826d2f046be",
-        "lifecycle_status": "dev-candidate",
+        "lifecycle_status": "main-candidate",
         "released": false
       },
       "u32": "included in the v0.0.38 product compiler; no repair was required",
@@ -268,9 +268,9 @@
       "states": {
         "qualified": true,
         "admitted": true,
-        "released": true,
-        "discoverable": true,
-        "installable": true
+        "released": false,
+        "discoverable": false,
+        "installable": false
       },
       "catalog_snapshot_boundary": "The v0.0.38 catalog binds 44 complete Roots including Std 1.6.0. The release channel and immutable assets establish publication.",
       "exact_report": {
@@ -333,9 +333,9 @@
           "installed_root_verified": false
         },
         "lifecycle_authority": "release.json and channels/prod.json",
-        "released": true
+        "released": false
       },
-      "lifecycle_status": "prod-view"
+      "lifecycle_status": "main-candidate"
     },
     "host-authority-boundary": {
       "decision": "Inspect every generated import before instantiation and compare module, name, kind and signature with an application-owned exact allowlist.",
@@ -357,16 +357,16 @@
       "bytes": 1803355,
       "sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
       "source_commit": "c71f525478ba2c02bf3b743bb0088826d2f046be",
-      "source_build_receipt_sha256": "09a5c4147b577c5d2f87443a3ace37e0f0caa3e3cab7ae31e50a559cc61f9890",
+      "source_build_receipt_sha256": "45f68ebf30fe34b04a1de241960be22ed0757bd65e870d402ad8185e85b80f8a",
       "imports": 0,
       "source_free_qualification": {
         "path": "current/qualification.json",
         "bytes": 25431,
-        "sha256": "3da9d26062429fd08f35a166445e6b56e3fa22b07dad3f36267f4477b07d563c",
+        "sha256": "994183c891dd5d0cc409646517371d8b440912322c76b43ca8665b9527333e17",
         "accepted": true,
         "runs": 30,
         "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
-        "product_manifest_sha256": "ba5121d9d5a34527ee118eb37eb802fb15b82c74c80049a402eedf4103afb49c",
+        "product_manifest_sha256": "7d206bb19839381f626df0920c1affe494fb8e15eedaa96c8cd575ce7baea780",
         "not_whole42_Q0": true,
         "not_controlled_model_pair_qualification": true
       },
@@ -402,7 +402,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": true
+      "released": false
     },
     "qualification": {
       "kind": "scoped-std-replacement",
@@ -414,12 +414,12 @@
       "current_source_custody_verified": true,
       "authority": "channels/candidates/0.0.38.json",
       "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
-      "rule": "This release retains all 44 Roots and the verified Std producer from v0.0.36 and refreshes Resident Memory delivery discovery."
+      "rule": "This release retains all 44 Roots from v0.0.37 and selects Resident Browser SDK 0.3.0 in default LibSearch."
     },
     "lifecycle": {
-      "status": "prod-rehearsal-view",
+      "status": "main-candidate",
       "authority": "release.json and channels/prod.json",
-      "rule": "The exact production rehearsal requires independent Pi approval and publication."
+      "rule": "This candidate uses the main channel. The prod channel identifies the current release."
     }
   }
 }

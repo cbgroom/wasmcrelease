@@ -1,7 +1,7 @@
 {
   "schema": "wasmc.release-lib-route-readiness/v1",
   "route": "release-lib-route-readiness",
-  "request": "does this v0.0.37 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
+  "request": "does this v0.0.38 product set bind every included Lib package and API route, and where is its lifecycle stage decided",
   "product": {
     "version": "0.0.38",
     "package_routes": 44,
@@ -17,19 +17,19 @@
     "identity": "wasmc:lib-search@0.6.0",
     "states": {
       "qualified": true,
-      "admitted": false,
+      "admitted": true,
       "included_in_product": true,
       "qualified_before_freeze": true,
       "admitted_before_freeze": false
     },
     "api_routes": 3,
-    "lifecycle_status": "dev-candidate"
+    "lifecycle_status": "main-candidate"
   },
   "lifecycle_authority": {
     "current_release": "release.json",
     "stages": "channels/dev.json, channels/main.json, channels/prod.json",
     "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-    "status": "dev-candidate"
+    "status": "main-candidate"
   },
   "valid_resolution_count": 1,
   "only_valid_closure": "Verify all 44 Roots, 345 API routes and 389 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -55,22 +55,22 @@
   ],
   "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
   "current_product": {
-    "version": "0.0.37",
+    "version": "0.0.38",
     "compiler": {
       "path": "current/wasmc_compiler.wasm",
       "bytes": 1803355,
       "sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
       "source_commit": "c71f525478ba2c02bf3b743bb0088826d2f046be",
-      "source_build_receipt_sha256": "09a5c4147b577c5d2f87443a3ace37e0f0caa3e3cab7ae31e50a559cc61f9890",
+      "source_build_receipt_sha256": "45f68ebf30fe34b04a1de241960be22ed0757bd65e870d402ad8185e85b80f8a",
       "imports": 0,
       "source_free_qualification": {
         "path": "current/qualification.json",
         "bytes": 25431,
-        "sha256": "3da9d26062429fd08f35a166445e6b56e3fa22b07dad3f36267f4477b07d563c",
+        "sha256": "994183c891dd5d0cc409646517371d8b440912322c76b43ca8665b9527333e17",
         "accepted": true,
         "runs": 30,
         "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
-        "product_manifest_sha256": "ba5121d9d5a34527ee118eb37eb802fb15b82c74c80049a402eedf4103afb49c",
+        "product_manifest_sha256": "7d206bb19839381f626df0920c1affe494fb8e15eedaa96c8cd575ce7baea780",
         "not_whole42_Q0": true,
         "not_controlled_model_pair_qualification": true
       },
@@ -83,7 +83,7 @@
     },
     "catalog": {
       "path": "catalog/libs-current-v2.json",
-      "sha256": "7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655",
+      "sha256": "14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688",
       "package_routes": 44,
       "api_routes": 345,
       "entries": 389
@@ -106,7 +106,7 @@
         "installed_root_verified": false
       },
       "lifecycle_authority": "release.json and channels/prod.json",
-      "released": true
+      "released": false
     },
     "qualification": {
       "kind": "scoped-std-replacement",
@@ -118,12 +118,12 @@
       "current_source_custody_verified": true,
       "authority": "channels/candidates/0.0.38.json",
       "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
-      "rule": "This release retains all 44 Roots and the verified Std producer from v0.0.36 and refreshes Resident Memory delivery discovery."
+      "rule": "This release retains all 44 Roots from v0.0.37 and selects Resident Browser SDK 0.3.0 in default LibSearch."
     },
     "lifecycle": {
-      "status": "prod-rehearsal-view",
+      "status": "main-candidate",
       "authority": "release.json and channels/prod.json",
-      "rule": "The exact production rehearsal requires independent Pi approval and publication."
+      "rule": "This candidate uses the main channel. The prod channel identifies the current release."
     }
   },
   "pending_candidate_verification": {
@@ -142,6 +142,6 @@
     "current_source_custody_verified": true,
     "authority": "channels/candidates/0.0.38.json",
     "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
-    "rule": "This release retains all 44 Roots and the verified Std producer from v0.0.36 and refreshes Resident Memory delivery discovery."
+    "rule": "This release retains all 44 Roots from v0.0.37 and selects Resident Browser SDK 0.3.0 in default LibSearch."
   }
 }

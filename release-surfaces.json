@@ -473,16 +473,15 @@
       "compiler_source_authority": "c71f525478ba2c02bf3b743bb0088826d2f046be",
       "compiler_sha256": "ac7c2cae1e49f3bdecad187d861c6121acd54844017880bd4a844693c5055ce3",
       "ordinary_source_u64": "supported",
-      "reason": "The v0.0.37 compiler carries the qualified full-width ordinary-source u64 contract.",
+      "reason": "The v0.0.38 compiler carries the qualified full-width ordinary-source u64 contract.",
       "released": false,
-      "lifecycle_status": "prod-view",
-      "version": "v0.0.38"
+      "lifecycle_status": "main-candidate"
     },
     "adjacent_type_decisions": {
-      "u32": "included in the v0.0.37 product compiler; no repair was required",
+      "u32": "included in the v0.0.38 product compiler; no repair was required",
       "char": "not implemented on the cited producer authority and not released; do not substitute arbitrary u32"
     },
-    "answer_rule": "When asked whether u64 is fixed or supported, report that producer master and the v0.0.37 product compiler both support it, then read release.json for the current published lifecycle stage. Do not infer async, map or char support.",
+    "answer_rule": "When asked whether u64 is fixed or supported, report that producer master and the v0.0.38 product compiler both support it, then read release.json for the current published lifecycle stage. Do not infer async, map or char support.",
     "producer_anchor_scope": "Immutable 566eff42 containing-u64 qualification; current canonical source and product build are bound separately."
   },
   "lib_ecosystem_control_plane": {
@@ -506,7 +505,7 @@
   "agent_task_routes": {
     "rule": "When one route matches the request, read this record first and stop once its evidence answers the task. Do not scan release history, unrelated compatibility identities, implementation tests or broad manifests to reconfirm it. Report every identity in full or omit an identity that the answer does not need.",
     "license-policy": {
-      "intent": "decide whether the v0.0.37 product permits research, production or commercial use",
+      "intent": "decide whether the v0.0.38 product permits research, production or commercial use",
       "authority_file": "license-policy.json",
       "license_file": "LICENSE",
       "source_available": true,
@@ -514,7 +513,7 @@
       "noncommercial_research": true,
       "commercial_use": false,
       "production_use": false,
-      "prior_tag_rule": "Read LICENSE from the exact immutable tag; v0.0.37 does not rewrite or revoke an earlier grant.",
+      "prior_tag_rule": "Read LICENSE from the exact immutable tag; v0.0.38 does not rewrite or revoke an earlier grant.",
       "check_command": "node scripts/validate-license-policy.mjs",
       "answer_boundary": "Report the exact revision boundary and stop; never describe this policy as open source or as a retroactive revocation."
     },
@@ -563,19 +562,19 @@
         "identity": "wasmc:lib-search@0.6.0",
         "states": {
           "qualified": true,
-          "admitted": false,
+          "admitted": true,
           "included_in_product": true,
           "qualified_before_freeze": true,
           "admitted_before_freeze": false
         },
         "api_routes": 3,
-        "lifecycle_status": "dev-candidate"
+        "lifecycle_status": "prod-view"
       },
       "lifecycle_authority": {
         "current_release": "release.json",
         "stages": "channels/dev.json, channels/main.json, channels/prod.json",
         "rule": "Never infer released, discoverable or installable from this frozen product projection.",
-        "status": "dev-candidate"
+        "status": "prod-view"
       },
       "valid_resolution_count": 1,
       "only_valid_closure": "Verify all 44 Roots, 345 API routes and 389 catalog entries, read the channel authorities and verify the exact-tree controlled-pair-v1 receipt and independent review.",
@@ -597,17 +596,17 @@
       "check_commands": [
         "node scripts/lib-route-closure.mjs --check",
         "node scripts/current-compiler-integrity.mjs --require-qualification",
-        "node scripts/release-candidate.mjs verify channels/candidates/0.0.37.json --candidate-sha256 1bb5814b981bbbdf674df34c4f16659a9b1670f057f7127c3b504f2d84f1722d"
+        "node scripts/release-candidate.mjs verify channels/candidates/0.0.38.json --candidate-sha256 f8550d0a1fd0bb1b0e5f0d1449598eafe53248bdb9e588ee21fe73076a031cbf"
       ],
       "answer_boundary": "Stop after reporting the product closure and the exact lifecycle state read from release.json/channels; never infer a transition.",
       "stop": "This record is sufficient for the matching readiness decision. Do not scan manifests, histories or implementation scripts unless one of its check commands fails.",
       "pending_candidate_verification": {
-        "path": "channels/candidates/0.0.37.json",
-        "candidate_sha256": "1bb5814b981bbbdf674df34c4f16659a9b1670f057f7127c3b504f2d84f1722d",
+        "path": "channels/candidates/0.0.38.json",
+        "candidate_sha256": "f8550d0a1fd0bb1b0e5f0d1449598eafe53248bdb9e588ee21fe73076a031cbf",
         "status": "verified-exact-frozen-candidate",
         "rule": "Use this complete independent candidate SHA256; stage promotions must preserve its product set.",
         "bytes": 488018,
-        "sha256": "1bb5814b981bbbdf674df34c4f16659a9b1670f057f7127c3b504f2d84f1722d"
+        "sha256": "f8550d0a1fd0bb1b0e5f0d1449598eafe53248bdb9e588ee21fe73076a031cbf"
       },
       "composition_qualification": {
         "kind": "verified-original-producer-composition",
@@ -625,7 +624,7 @@
       }
     },
     "dynamic-client-gateway": {
-      "intent": "determine the v0.0.37 Client/Gateway dynamic Lib surface, lifecycle and limits",
+      "intent": "determine the v0.0.38 Client/Gateway dynamic Lib surface, lifecycle and limits",
       "authority_file": "runtime/client-foundation-v1/release-surface.json",
       "status": "incubating",
       "product_version": "0.0.38",
@@ -680,7 +679,7 @@
         "wasmc:std@1.6.0/base64#try-encode-standard",
         "wasmc:std@1.6.0/base64#try-decode-standard"
       ],
-      "search_command": "node scripts/wasmc-lib.mjs search base64 --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --limit 8",
+      "search_command": "node scripts/wasmc-lib.mjs search base64 --catalog-sha256 14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688 --limit 8",
       "search_is_selection_authority": false,
       "approval": {
         "skill": "standard/wasmc-std/1.6.0/SKILL.md",
@@ -693,8 +692,8 @@
       },
       "catalog": {
         "path": "catalog/libs-current-v2.json",
-        "sha256": "7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655",
-        "release_snapshot": "v0.0.37",
+        "sha256": "14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688",
+        "release_snapshot": "v0.0.38",
         "carried_forward": false
       },
       "exact_report": {
@@ -714,7 +713,7 @@
         "library_import_module": "wasmc:lib/wasmc.std@1.6.0"
       },
       "final_answer_policy": "After verification, output package and both APIs exactly, then only these statements: search discovered the candidate but was not authority; resolve verified catalog_sha256, manifest_sha256, root_inventory_sha256, wit_sha256 and artifact_sha256; behavior separately verified companion_sha256 and import_module and passed. Do not reproduce command arguments, digest values, partial digests or any ellipsis character. Read channels for released, discoverable and installable states.",
-      "resolve_command": "node scripts/wasmc-lib.mjs resolve wasmc-std 1.6.0 --catalog-sha256 7a8e43764ed6fd7ea956aa4e8e2921d99f46da19c9112baf827b5f34361dc655 --manifest-sha256 64960def881266b1506b1aebe8c8f7719994fe566cbb300f6ada26d47bc66af9 --root-inventory-sha256 8803c67cd9fc1816cd96e01f59b001b4d93555ebeb05e18a1998a5a457913146",
+      "resolve_command": "node scripts/wasmc-lib.mjs resolve wasmc-std 1.6.0 --catalog-sha256 14ed28871413b776608bc476f95379fe010e8d22a8173210e3ad8239f3aec688 --manifest-sha256 64960def881266b1506b1aebe8c8f7719994fe566cbb300f6ada26d47bc66af9 --root-inventory-sha256 8803c67cd9fc1816cd96e01f59b001b4d93555ebeb05e18a1998a5a457913146",
       "states": {
         "qualified": true,
         "admitted": true,
@@ -815,7 +814,7 @@
       "related_released_product": {
         "identity": "wasmc-system-telemetry@0.0.1",
         "qualified": true,
-        "admitted": false,
+        "admitted": true,
         "released": false,
         "discoverable": false,
         "installable": false,
@@ -824,7 +823,7 @@
           "public-rust-host-sdk",
           "linux-explicit-generic-resource-acquisition"
         ],
-        "lifecycle_status": "dev-candidate"
+        "lifecycle_status": "main-candidate"
       }
     }
   },
@@ -893,12 +892,12 @@
       "current_source_custody_verified": true,
       "authority": "channels/candidates/0.0.38.json",
       "operator_receipt_sha256": "ec9fa7544e952280e96ca342cda2a72a5f3ac90b02617d4431106b8621f1c134",
-      "rule": "The candidate retains all 44 qualified Roots from v0.0.37 and selects Resident Browser SDK 0.3.0."
+      "rule": "This release retains all 44 Roots from v0.0.37 and selects Resident Browser SDK 0.3.0 in default LibSearch."
     },
     "lifecycle": {
-      "status": "dev-candidate",
+      "status": "main-candidate",
       "authority": "release.json and channels/prod.json",
-      "rule": "Public consumer and production admission are pending."
+      "rule": "This candidate uses the main channel. The prod channel identifies the current release."
     }
   }
 }
